@@ -1,7 +1,7 @@
 {
   "source": "https://aws.amazon.com/ko/events/summits/seoul/agenda/",
   "api": "https://aws.amazon.com/api/dirs/items/search?item.directoryId=events-cards-interactive-summits-seoul-2026&item.locale=ko_KR&sort_by=item.additionalFields.publishedDate&sort_order=asc&size=200",
-  "extractedAt": "2026-05-15T03:20:45Z",
+  "extractedAt": "2026-05-15T04:12:40Z",
   "verification": {
     "totalHits": 127,
     "fetched": 127,
@@ -37,7 +37,7 @@
     ],
     "officialDuplicateCards": [],
     "browserRenderNote": {
-      "observedAt": "2026-05-15T03:20:45Z",
+      "observedAt": "2026-05-15T04:12:40Z",
       "pageStatus": "1 - 127 (127) 표시",
       "issue": "browser-rendered cards showed DVT204 twice and did not show CMP201, while the official API returns CMP201 and no duplicate DVT204",
       "resolution": "Use official agenda API rows as source of truth."
