@@ -1,7 +1,7 @@
 {
   "source": "https://aws.amazon.com/ko/events/summits/seoul/agenda/",
   "api": "https://aws.amazon.com/api/dirs/items/search?item.directoryId=events-cards-interactive-summits-seoul-2026&item.locale=ko_KR&sort_by=item.additionalFields.publishedDate&sort_order=asc&size=200",
-  "extractedAt": "2026-05-15T03:00:57Z",
+  "extractedAt": "2026-05-15T03:20:45Z",
   "verification": {
     "totalHits": 127,
     "fetched": 127,
@@ -37,7 +37,7 @@
     ],
     "officialDuplicateCards": [],
     "browserRenderNote": {
-      "observedAt": "2026-05-15T03:00:57Z",
+      "observedAt": "2026-05-15T03:20:45Z",
       "pageStatus": "1 - 127 (127) 표시",
       "issue": "browser-rendered cards showed DVT204 twice and did not show CMP201, while the official API returns CMP201 and no duplicate DVT204",
       "resolution": "Use official agenda API rows as source of truth."
@@ -1487,18 +1487,6 @@
     {
       "date": "5월 21일",
       "time": "16:10 - 16:50",
-      "code": "ANT202",
-      "title": "나야, 차세대 OpenSearch: 에이전틱 AI를 곁들인",
-      "org": "AWS",
-      "level": "Intermediate",
-      "language": "Korean",
-      "type": "브레이크아웃 세션",
-      "publishedDate": "2026-05-21T16:10:00Z",
-      "bodyBack": "에이전틱 AI 시대, 검색은 에이전트의 메모리와 추론을 지원하는 핵심 엔진입니다. 본 세션에서는 1조 개 규모의 벡터 검색, 비용 효율적인 GPU 아키텍처, MCP 서버 및 에이전틱 메모리 기능 등 Amazon OpenSearch의 최신 업데이트를 다룹니다. 차세대 AI 에이전트와 결합된 혁신적인 검색 및 관측성 구현 전략을 확인해 보세요!<ul><li>김새름, 테크니컬 어카운트 매니저, AWS </li><li> 이승철, 테크니컬 어카운트 매니저, AWS</li></ul>"
-    },
-    {
-      "date": "5월 21일",
-      "time": "16:10 - 16:50",
       "code": "CMP301",
       "title": "AWS Trainium 기반 LLM 추론 A to Z: Neuron 환경 이해부터 성능 최적화까지",
       "org": "AWS",
@@ -1507,6 +1495,18 @@
       "type": "브레이크아웃 세션",
       "publishedDate": "2026-05-21T16:10:00Z",
       "bodyBack": "생성형 AI의 빠른 확산과 함께 대규모 언어 모델(LLM)의 효율적인 추론은 기업들의 핵심 과제가 되었습니다. 본 세션에서는 AWS 전용 AI 칩인 Trainium과 Neuron SDK 생태계를 활용하여 LLM 추론의 전체 파이프라인을 체계적으로 다룹니다. 실습 데모에서는 Qwen3 모델에 NKI(Neuron Kernel Interface) 최적화 커널을 적용하여 처리량과 지연시간 모두에서 의미 있는 성능 향상을 달성하는 과정을 단계별로 시연합니다. 또한 re:Invent에서 발표된 Neuron Explorer, NKI Library 등 최신 도구들과 실제 고객 사례를 통해 비용 효율적인 LLM 추론 인프라 구축을 위한 실용적인 가이드를 제공합니다.<ul><li>이수지, GTM 가속 컴퓨팅 전문 솔루션즈 아키텍트, AWS </li><li> 차수정, 딥러닝 아키텍트, AWS</li></ul>"
+    },
+    {
+      "date": "5월 21일",
+      "time": "16:10 - 16:50",
+      "code": "ANT202",
+      "title": "나야, 차세대 OpenSearch: 에이전틱 AI를 곁들인",
+      "org": "AWS",
+      "level": "Intermediate",
+      "language": "Korean",
+      "type": "브레이크아웃 세션",
+      "publishedDate": "2026-05-21T16:10:00Z",
+      "bodyBack": "에이전틱 AI 시대, 검색은 에이전트의 메모리와 추론을 지원하는 핵심 엔진입니다. 본 세션에서는 1조 개 규모의 벡터 검색, 비용 효율적인 GPU 아키텍처, MCP 서버 및 에이전틱 메모리 기능 등 Amazon OpenSearch의 최신 업데이트를 다룹니다. 차세대 AI 에이전트와 결합된 혁신적인 검색 및 관측성 구현 전략을 확인해 보세요!<ul><li>김새름, 테크니컬 어카운트 매니저, AWS </li><li> 이승철, 테크니컬 어카운트 매니저, AWS</li></ul>"
     },
     {
       "date": "5월 21일",
