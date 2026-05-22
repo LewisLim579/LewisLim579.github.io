@@ -1,0 +1,124 @@
+---
+import { NAV, SITE } from "@/consts";
+import ThemeToggle from "./ThemeToggle.astro";
+
+const currentPath = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+  if (href === "/") return currentPath === "/";
+  return currentPath.startsWith(href);
+}
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="/" aria-label={SITE.title}>
+      <span class="brand__emoji" aria-hidden="true">📓</span>
+      <span class="brand__text">{SITE.shortTitle}</span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        {NAV.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class={isActive(item.href) ? "is-active" : ""}
+              aria-current={isActive(item.href) ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <ThemeToggle />
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: color-mix(in srgb, var(--color-bg) 85%, transparent);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .site-header__inner {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 0.65rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-fg);
+    letter-spacing: -0.005em;
+    padding: 0.25rem 0.4rem;
+    margin-left: -0.4rem;
+    border-radius: 4px;
+    transition: background-color 0.15s ease;
+  }
+  .brand:hover {
+    background-color: var(--color-bg-subtle);
+  }
+  .brand__emoji {
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+  .primary-nav {
+    margin-left: auto;
+  }
+  .primary-nav ul {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    list-style: none;
+  }
+  .primary-nav a {
+    display: inline-block;
+    padding: 0.4rem 0.7rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-fg-muted);
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+  .primary-nav a:hover {
+    color: var(--color-fg);
+    background-color: var(--color-bg-subtle);
+  }
+  .primary-nav a.is-active {
+    color: var(--color-fg);
+    background-color: var(--color-bg-subtle);
+  }
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  @media (max-width: 540px) {
+    .site-header__inner {
+      padding: 0.55rem 1rem;
+      gap: 0.4rem;
+    }
+    .brand__text {
+      display: none;
+    }
+    .primary-nav a {
+      padding: 0.4rem 0.55rem;
+      font-size: 0.82rem;
+    }
+  }
+</style>

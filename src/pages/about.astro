@@ -1,0 +1,185 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { AUTHOR, SOCIALS } from "@/consts";
+---
+
+<BaseLayout
+  title="About"
+  description="Lewis Tech Blog 소개 — 무엇을 쓰고, 무엇을 쓰지 않는가."
+>
+  <div class="page">
+    <header class="page__header">
+      <p class="page__emoji" aria-hidden="true">👋</p>
+      <h1 class="page__title">About</h1>
+      <p class="page__subtitle">“{AUTHOR.bio}”</p>
+    </header>
+
+    <section class="block">
+      <h2 class="block__h">
+        <span aria-hidden="true">📓</span> 이 블로그는
+      </h2>
+      <p>
+        관심 가는 <strong>기술 트렌드를 직접 정리하는 노트</strong>입니다.
+        어딘가에서 본 글을 그대로 옮기기보다, 한 번 곱씹어 본 결과를 짧게라도 남겨두려고 합니다.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2 class="block__h">
+        <span aria-hidden="true">🛠</span> 이 사이트는
+      </h2>
+      <p>
+        Astro 5로 만들어졌고, GitHub Pages에서 정적으로 호스팅됩니다.
+        글은 모두 마크다운으로 작성하며, 다크/라이트 테마와 RSS 피드를 지원합니다.
+        소스 코드는 <a class="link" href="https://github.com/LewisLim579/LewisLim579.github.io" target="_blank" rel="noopener noreferrer">LewisLim579/LewisLim579.github.io</a>에서 볼 수 있어요.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2 class="block__h">
+        <span aria-hidden="true">📋</span> 정보
+      </h2>
+      <div class="props">
+        <div class="prop">
+          <span class="prop__key">위치</span>
+          <span class="prop__value">{AUTHOR.location}</span>
+        </div>
+        <div class="prop">
+          <span class="prop__key">다루는 것</span>
+          <span class="prop__value"><span class="tag tag--blue">기술 트렌드 노트</span></span>
+        </div>
+        {SOCIALS.map((s) => (
+          <div class="prop">
+            <span class="prop__key">{s.name}</span>
+            <span class="prop__value">
+              <a class="link link--mono"
+                href={s.url}
+                target={s.url.startsWith("http") ? "_blank" : undefined}
+                rel={s.url.startsWith("http") ? "noopener noreferrer" : undefined}
+              >{s.url.replace(/^https?:\/\//, "")}</a>
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 2rem;
+  }
+  .page__header {
+    padding-bottom: 1.75rem;
+    margin-bottom: 1rem;
+  }
+  .page__emoji {
+    font-size: 3.5rem;
+    line-height: 1;
+    margin: 0 0 1rem;
+  }
+  .page__title {
+    font-size: clamp(2rem, 4.5vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--color-fg);
+    margin: 0 0 0.6rem;
+  }
+  .page__subtitle {
+    color: var(--color-fg-muted);
+    font-size: 1rem;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .block {
+    margin-top: 1.5rem;
+  }
+  .block__h {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-fg);
+    margin: 0 0 0.55rem;
+    letter-spacing: -0.005em;
+  }
+  .block p {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-fg);
+    margin: 0;
+  }
+  .block strong {
+    font-weight: 700;
+  }
+
+  .link {
+    color: var(--color-fg);
+    background-image: linear-gradient(
+      transparent calc(100% - 2px),
+      color-mix(in srgb, var(--color-accent) 35%, transparent) calc(100% - 2px)
+    );
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    padding-bottom: 1px;
+    transition: color 0.15s ease;
+  }
+  .link:hover {
+    color: var(--color-accent);
+  }
+  .link--mono {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+  }
+
+  .props {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.4rem 0;
+    margin-top: 0.5rem;
+  }
+  .prop {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.45rem 0;
+    font-size: 0.875rem;
+  }
+  .prop__key {
+    color: var(--color-fg-subtle);
+    font-weight: 500;
+  }
+  .prop__value {
+    color: var(--color-fg);
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1rem 0.5rem;
+    border-radius: 3px;
+    background-color: var(--color-bg-subtle);
+    color: var(--color-fg-muted);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+  .tag--blue {
+    background-color: var(--color-accent-soft);
+    color: var(--color-callout-info-text);
+  }
+  @media (max-width: 540px) {
+    .prop {
+      grid-template-columns: 5.5rem 1fr;
+      font-size: 0.82rem;
+    }
+  }
+</style>

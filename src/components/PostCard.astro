@@ -1,0 +1,104 @@
+---
+export interface Props {
+  href: string;
+  title: string;
+  description?: string;
+  date: Date;
+  category?: string;
+  tags?: readonly string[];
+  readingMinutes?: number;
+}
+
+const {
+  href,
+  title,
+  description,
+  date,
+  category,
+  tags = [],
+  readingMinutes,
+} = Astro.props;
+
+const formatter = new Intl.DateTimeFormat("ko-KR", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+const dateLabel = formatter.format(date);
+const isoDate = date.toISOString();
+---
+
+<article class="post-card">
+  <a class="post-card__link" href={href} aria-label={title}>
+    <div class="post-card__meta">
+      <time datetime={isoDate}>{dateLabel}</time>
+      {category && <><span aria-hidden="true">·</span><span class="post-card__cat">{category}</span></>}
+      {readingMinutes && (
+        <><span aria-hidden="true">·</span><span>{readingMinutes}분 분량</span></>
+      )}
+    </div>
+    <h3 class="post-card__title">{title}</h3>
+    {description && <p class="post-card__excerpt">{description}</p>}
+    {tags.length > 0 && (
+      <ul class="post-card__tags">
+        {tags.slice(0, 5).map((t) => <li>#{t}</li>)}
+      </ul>
+    )}
+  </a>
+</article>
+
+<style>
+  .post-card {
+    border-top: 1px solid var(--color-border);
+    transition: background-color 0.15s ease;
+  }
+  .post-card:hover {
+    background-color: var(--color-bg-subtle);
+  }
+  .post-card__link {
+    display: block;
+    padding: 1.75rem 0.5rem;
+  }
+  .post-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: 0.8125rem;
+    color: var(--color-fg-subtle);
+    margin-bottom: 0.5rem;
+  }
+  .post-card__cat {
+    color: var(--color-fg-muted);
+  }
+  .post-card__title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-fg);
+    margin: 0 0 0.5rem;
+    line-height: 1.35;
+  }
+  .post-card:hover .post-card__title {
+    color: var(--color-accent);
+  }
+  .post-card__excerpt {
+    color: var(--color-fg-muted);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    margin: 0 0 0.75rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .post-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-fg-subtle);
+  }
+</style>

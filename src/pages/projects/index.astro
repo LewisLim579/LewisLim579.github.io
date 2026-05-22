@@ -1,0 +1,204 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const projects = (await getCollection("projects"))
+  .filter((p) => !p.id.startsWith("_"))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const rendered = await Promise.all(
+  projects.map(async (p) => {
+    const { Content } = await render(p);
+    return { project: p, Content };
+  }),
+);
+---
+
+<BaseLayout
+  title="Projects"
+  description="Lewis Hyeonwoo Lim의 진행/완료 프로젝트 목록."
+>
+  <section class="page-head">
+    <p class="page-head__eyebrow">Projects</p>
+    <h1 class="page-head__title">프로젝트</h1>
+    <p class="page-head__lead">
+      개인적으로 만들거나 일에서 의미가 컸던 프로젝트를 모아두는 공간입니다.
+    </p>
+  </section>
+
+  {projects.length === 0 ? (
+    <section class="empty">
+      <div class="empty__card">
+        <h2>곧 채워질 자리입니다</h2>
+        <p>
+          <code>src/content/projects/</code> 폴더에 <code>.md</code> 또는
+          <code>.mdx</code> 파일을 추가하면 이 페이지에 자동으로 나타납니다.
+          예시 템플릿은 <code>_template.md</code>를 참고하세요.
+        </p>
+        <ul class="empty__schema">
+          <li><strong>title</strong> · 프로젝트 이름</li>
+          <li><strong>summary</strong> · 한 줄 요약</li>
+          <li><strong>stack</strong> · 사용 기술 배열</li>
+          <li><strong>link / repo</strong> · 외부 링크</li>
+          <li><strong>featured / order</strong> · 정렬·강조 옵션</li>
+        </ul>
+      </div>
+    </section>
+  ) : (
+    <ul class="project-list">
+      {rendered.map(({ project, Content }) => (
+        <li class="project-item">
+          <div class="project-item__head">
+            <h2 class="project-item__title">
+              {project.data.link ? (
+                <a href={project.data.link} target="_blank" rel="noopener noreferrer">{project.data.title} ↗</a>
+              ) : project.data.title}
+            </h2>
+            {project.data.period && (
+              <p class="project-item__period">{project.data.period}</p>
+            )}
+          </div>
+          <p class="project-item__summary">{project.data.summary}</p>
+          {project.data.stack.length > 0 && (
+            <ul class="project-item__stack">
+              {project.data.stack.map((s) => <li>{s}</li>)}
+            </ul>
+          )}
+          <div class="project-item__body prose">
+            <Content />
+          </div>
+          {project.data.repo && (
+            <p class="project-item__links">
+              <a href={project.data.repo} target="_blank" rel="noopener noreferrer">Repository →</a>
+            </p>
+          )}
+        </li>
+      ))}
+    </ul>
+  )}
+</BaseLayout>
+
+<style>
+  .page-head {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 4rem 1.25rem 2rem;
+  }
+  .page-head__eyebrow {
+    color: var(--color-fg-subtle);
+    font-size: 0.8125rem;
+    font-family: var(--font-mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .page-head__title {
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin: 0 0 0.75rem;
+  }
+  .page-head__lead {
+    color: var(--color-fg-muted);
+    line-height: 1.65;
+    margin: 0;
+    max-width: 36rem;
+  }
+  .empty {
+    max-width: 48rem;
+    margin: 1.5rem auto 0;
+    padding: 0 1.25rem 4rem;
+  }
+  .empty__card {
+    border: 1px dashed var(--color-border-strong);
+    border-radius: 12px;
+    padding: 2rem;
+    background: var(--color-bg-subtle);
+    color: var(--color-fg-muted);
+  }
+  .empty__card h2 {
+    margin: 0 0 0.75rem;
+    color: var(--color-fg);
+    font-size: 1.25rem;
+  }
+  .empty__card p {
+    margin: 0 0 1rem;
+    line-height: 1.6;
+  }
+  .empty__card code {
+    font-family: var(--font-mono);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+  }
+  .empty__schema {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.875rem;
+  }
+  .empty__schema strong {
+    color: var(--color-fg);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+  .project-list {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 1rem 1.25rem 3rem;
+    list-style: none;
+  }
+  .project-item {
+    border-top: 1px solid var(--color-border);
+    padding: 2rem 0;
+  }
+  .project-item__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .project-item__title {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .project-item__period {
+    margin: 0;
+    color: var(--color-fg-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+  .project-item__summary {
+    color: var(--color-fg-muted);
+    margin: 0 0 0.75rem;
+    line-height: 1.6;
+  }
+  .project-item__stack {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-fg-subtle);
+  }
+  .project-item__stack li {
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+  }
+  .project-item__links a {
+    color: var(--color-accent);
+    font-size: 0.875rem;
+  }
+</style>

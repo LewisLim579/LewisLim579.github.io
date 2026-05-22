@@ -1,0 +1,54 @@
+---
+import { getCollection } from "astro:content";
+
+/**
+ * Backwards-compatibility redirector. Old Hexo URLs (e.g.
+ *   /2018/04/18/seminar18-4-2/
+ * ) are declared as `aliases` in each post's frontmatter. This route turns
+ * those declarations into static HTML pages with a meta-refresh + canonical
+ * redirect to the new URL, so existing inbound links keep working.
+ */
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts", ({ data }) => !data.draft);
+  const paths: { params: { alias: string }; props: { target: string } }[] = [];
+
+  for (const post of posts) {
+    for (const alias of post.data.aliases ?? []) {
+      // Strip leading/trailing slashes so the catch-all parameter behaves.
+      const clean = alias.replace(/^\/+|\/+$/g, "");
+      if (!clean) continue;
+      paths.push({
+        params: { alias: clean },
+        props: { target: `/posts/${post.id}/` },
+      });
+    }
+  }
+
+  return paths;
+}
+
+const { target } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>이동 중...</title>
+    <link rel="canonical" href={target} />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <meta name="robots" content="noindex" />
+    <style>
+      body { font-family: system-ui, sans-serif; padding: 4rem 1.5rem; text-align: center; color: #525252; }
+      a { color: #2563eb; }
+    </style>
+  </head>
+  <body>
+    <p>이 글은 새 주소로 이동했어요.</p>
+    <p><a href={target}>{target}</a></p>
+    <script is:inline define:vars={{ target }}>
+      window.location.replace(target);
+    </script>
+  </body>
+</html>

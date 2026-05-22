@@ -1,0 +1,245 @@
+/* AWS Summit Seoul 2026 정리 글 본문 (set:html로 주입되는 raw HTML 대상)
+   - 컴포넌트 scoped 스타일은 set:html 자식에 적용되지 않으므로
+     반드시 글로벌 CSS로 정의해야 한다. .aws-summit prefix로 격리. */
+
+.aws-summit {
+  margin-top: 2.25rem;
+  color: var(--color-fg);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+.aws-summit h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 2.25rem 0 0.75rem;
+  color: var(--color-fg);
+  scroll-margin-top: 80px;
+}
+.aws-summit p {
+  margin: 0 0 0.85rem;
+}
+.aws-summit ul {
+  margin: 0 0 1rem;
+  padding-left: 1.4rem;
+  list-style: disc;
+}
+.aws-summit li {
+  margin: 0.25rem 0;
+}
+.aws-summit a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.aws-summit a:hover {
+  text-decoration: underline;
+}
+.aws-summit code {
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.86em;
+  color: var(--color-fg);
+  font-family: var(--font-mono);
+}
+
+.aws-summit .verify-box,
+.aws-summit .toc-box,
+.aws-summit .slot-summary {
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid #ff9900;
+  padding: 14px 16px;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+.aws-summit .verify-box strong,
+.aws-summit .toc-box strong,
+.aws-summit .slot-summary strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--color-fg);
+}
+.aws-summit .verify-box ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.aws-summit .toc-box a {
+  display: inline-block;
+  margin: 4px 12px 4px 0;
+  font-weight: 600;
+}
+.aws-summit .slot-summary a {
+  display: inline-block;
+  margin: 4px 8px 4px 0;
+  color: var(--color-fg);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.82rem;
+}
+.aws-summit .slot-summary a:hover {
+  border-color: var(--color-border-strong);
+  text-decoration: none;
+}
+.aws-summit .slot-summary a b {
+  color: var(--color-accent);
+  margin-left: 4px;
+  font-weight: 700;
+}
+
+.aws-summit .timeline {
+  margin-top: 1rem;
+}
+.aws-summit .slot-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  margin: 1rem 0 1.5rem;
+  overflow: hidden;
+  scroll-margin-top: 80px;
+}
+.aws-summit .slot-card h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 16px;
+  background: linear-gradient(90deg, #232f3e, #37475a);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.aws-summit .slot-time {
+  font-weight: 800;
+}
+.aws-summit .slot-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #ff9900;
+  color: #1f2937;
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+
+.aws-summit .table-wrap {
+  overflow-x: auto;
+  margin: 0;
+}
+.aws-summit table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  margin: 0;
+}
+.aws-summit th,
+.aws-summit td {
+  border: 1px solid var(--color-border);
+  padding: 9px 11px;
+  vertical-align: top;
+  text-align: left;
+  background: var(--color-bg);
+}
+.aws-summit th {
+  background: var(--color-bg-subtle);
+  color: var(--color-fg);
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 0.82rem;
+  border-top: 0;
+}
+.aws-summit tr:nth-child(even) td {
+  background: var(--color-bg-subtle);
+}
+.aws-summit td.title {
+  min-width: 360px;
+  color: var(--color-fg);
+}
+.aws-summit .session-row {
+  scroll-margin-top: 80px;
+}
+.aws-summit .session-title {
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--color-fg);
+}
+
+.aws-summit .session-detail {
+  margin-top: 7px;
+  font-weight: 400;
+}
+.aws-summit .session-detail summary {
+  cursor: pointer;
+  display: inline-block;
+  color: var(--color-callout-info-text);
+  font-weight: 700;
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-soft);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 11.5px;
+  list-style: none;
+}
+.aws-summit .session-detail summary::-webkit-details-marker {
+  display: none;
+}
+.aws-summit .session-detail[open] summary {
+  margin-bottom: 8px;
+}
+.aws-summit .detail-body {
+  margin-top: 8px;
+  padding: 12px 14px;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  color: var(--color-fg);
+  line-height: 1.65;
+}
+.aws-summit .detail-body p {
+  margin: 0 0 10px;
+}
+.aws-summit .detail-sub strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--color-fg);
+}
+.aws-summit .detail-sub ul {
+  margin: 0 0 12px 18px;
+  padding: 0;
+}
+.aws-summit .detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+.aws-summit .detail-grid span {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+.aws-summit .detail-grid b {
+  color: var(--color-fg);
+  margin-right: 4px;
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .aws-summit table {
+    font-size: 0.78rem;
+  }
+  .aws-summit th,
+  .aws-summit td {
+    padding: 8px 10px;
+  }
+  .aws-summit td.title {
+    min-width: 240px;
+  }
+}

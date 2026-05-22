@@ -1,0 +1,295 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import readingTime from "reading-time";
+import awsSummitAgendaHtml from "@/data/aws-summit-2026-agenda.html?raw";
+import "@/styles/aws-summit.css";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts", ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+
+let appendedHtml: string | null = null;
+let wide = false;
+if (post.id === "2026-05-15-aws-summit-seoul-2026-agenda") {
+  appendedHtml = awsSummitAgendaHtml;
+  wide = true;
+}
+
+const dateFmt = new Intl.DateTimeFormat("ko-KR", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+
+const stats = readingTime(post.body ?? "");
+const readMinutes = Math.max(1, Math.round(stats.minutes));
+
+const allPosts = (await getCollection("posts", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const idx = allPosts.findIndex((p) => p.id === post.id);
+const newer = idx > 0 ? allPosts[idx - 1] : null;
+const older = idx >= 0 && idx < allPosts.length - 1 ? allPosts[idx + 1] : null;
+
+const toc = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description ?? post.data.title}
+  article
+  publishedTime={post.data.date}
+>
+  <article class:list={["article", wide && "article--wide"]}>
+    <header class="article__header">
+      <p class="article__emoji" aria-hidden="true">📄</p>
+      <h1 class="article__title">{post.data.title}</h1>
+      {post.data.description && (
+        <p class="article__lead">{post.data.description}</p>
+      )}
+
+      <div class="article__props">
+        <div class="prop">
+          <span class="prop__key">카테고리</span>
+          <span class="prop__value"><span class="tag tag--blue">{post.data.category}</span></span>
+        </div>
+        <div class="prop">
+          <span class="prop__key">날짜</span>
+          <span class="prop__value">{dateFmt.format(post.data.date)}</span>
+        </div>
+        <div class="prop">
+          <span class="prop__key">읽는 시간</span>
+          <span class="prop__value">{readMinutes}분</span>
+        </div>
+        {post.data.tags.length > 0 && (
+          <div class="prop">
+            <span class="prop__key">태그</span>
+            <span class="prop__value">
+              {post.data.tags.map((t: string) => <span class="tag">{t}</span>)}
+            </span>
+          </div>
+        )}
+      </div>
+    </header>
+
+    {toc.length > 2 && (
+      <aside class="article__toc callout" aria-label="목차">
+        <span class="callout__icon">📑</span>
+        <div class="callout__body">
+          <p class="article__toc-title">목차</p>
+          <ol>
+            {toc.map((h) => (
+              <li class={`article__toc-lv-${h.depth}`}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </aside>
+    )}
+
+    <div class="prose article__body">
+      <Content />
+    </div>
+
+    {appendedHtml && (
+      <section class="aws-summit" set:html={appendedHtml} />
+    )}
+
+    <nav class="article__nav" aria-label="이전·다음 글">
+      {older ? (
+        <a class="article__nav-item" href={`/posts/${older.id}/`}>
+          <span class="article__nav-key">← 이전</span>
+          <strong>{older.data.title}</strong>
+        </a>
+      ) : <span class="article__nav-spacer" />}
+      {newer ? (
+        <a class="article__nav-item article__nav-item--next" href={`/posts/${newer.id}/`}>
+          <span class="article__nav-key">다음 →</span>
+          <strong>{newer.data.title}</strong>
+        </a>
+      ) : <span class="article__nav-spacer" />}
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .article {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+  }
+  .article__header {
+    margin-bottom: 2rem;
+  }
+  .article__emoji {
+    font-size: 3.5rem;
+    line-height: 1;
+    margin: 0 0 1rem;
+  }
+  .article__title {
+    font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: var(--color-fg);
+    margin: 0 0 0.75rem;
+  }
+  .article__lead {
+    color: var(--color-fg-muted);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    margin: 0 0 1.5rem;
+  }
+
+  .article__props {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+    padding: 0.5rem 0;
+    margin: 0 0 2rem;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .prop {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.45rem 0;
+    font-size: 0.875rem;
+  }
+  .prop__key {
+    color: var(--color-fg-subtle);
+    font-weight: 500;
+  }
+  .prop__value {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    color: var(--color-fg);
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1rem 0.5rem;
+    border-radius: 3px;
+    background-color: var(--color-bg-subtle);
+    color: var(--color-fg-muted);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+  .tag--blue {
+    background-color: var(--color-accent-soft);
+    color: var(--color-callout-info-text);
+  }
+
+  .article__toc {
+    margin-bottom: 2rem;
+  }
+  .article__toc-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-fg);
+    margin: 0 0 0.5rem;
+    letter-spacing: -0.005em;
+  }
+  .article__toc ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .article__toc a {
+    color: var(--color-fg-muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    display: block;
+    padding: 0.1rem 0;
+    transition: color 0.15s ease;
+    border-bottom: 1px dotted transparent;
+    width: fit-content;
+  }
+  .article__toc a:hover {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+  }
+  .article__toc-lv-3 {
+    padding-left: 1rem;
+  }
+  .article__toc-lv-3 a {
+    font-size: 0.83rem;
+    color: var(--color-fg-subtle);
+  }
+
+  .article__body {
+    margin-top: 1rem;
+  }
+
+  .article__nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border);
+  }
+  .article__nav-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background-color: var(--color-bg);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .article__nav-item:hover {
+    background-color: var(--color-bg-subtle);
+    border-color: var(--color-border-strong);
+  }
+  .article__nav-key {
+    font-size: 0.78rem;
+    color: var(--color-fg-subtle);
+    font-weight: 500;
+  }
+  .article__nav-item strong {
+    font-size: 0.92rem;
+    color: var(--color-fg);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .article__nav-item--next {
+    text-align: right;
+    align-items: flex-end;
+  }
+  .article__nav-spacer {
+    display: block;
+  }
+
+  @media (max-width: 540px) {
+    .prop {
+      grid-template-columns: 5rem 1fr;
+      font-size: 0.82rem;
+    }
+    .article__nav {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .article--wide {
+    max-width: 72rem;
+  }
+</style>

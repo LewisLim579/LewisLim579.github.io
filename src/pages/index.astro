@@ -1,0 +1,307 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { SITE } from "@/consts";
+
+const ARCHIVE_CATEGORY = "세미나/컨퍼런스";
+
+const allPosts = (await getCollection("posts", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const techPosts = allPosts.filter((p) => p.data.category !== ARCHIVE_CATEGORY);
+const archiveTop = allPosts.filter((p) => p.data.category === ARCHIVE_CATEGORY).slice(0, 5);
+
+const dateFmt = new Intl.DateTimeFormat("ko-KR", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+const dateShort = new Intl.DateTimeFormat("ko-KR", {
+  month: "long",
+  day: "numeric",
+});
+---
+
+<BaseLayout>
+  <div class="page">
+    <header class="page__header">
+      <div class="page__cover" aria-hidden="true"></div>
+      <p class="page__emoji">📓</p>
+      <h1 class="page__title">{SITE.shortTitle}</h1>
+      <p class="page__subtitle">{SITE.description}</p>
+    </header>
+
+    <div class="callout callout--info page__callout">
+      <span class="callout__icon">💡</span>
+      <div class="callout__body">
+        <p><strong>{SITE.tagline}</strong></p>
+        <p>관심 가는 기술 트렌드를 한 번 곱씹어 본 결과를 남깁니다.</p>
+      </div>
+    </div>
+
+    <section class="block">
+      <h2 class="block__title">
+        <span class="block__emoji" aria-hidden="true">✏️</span>
+        최근 글
+      </h2>
+      {techPosts.length === 0 ? (
+        <p class="block__empty">아직 새 노트가 없어요. 곧 첫 글이 올라옵니다.</p>
+      ) : (
+        <ul class="card-list">
+          {techPosts.slice(0, 5).map((p) => (
+            <li>
+              <a class="card-list__item" href={`/posts/${p.id}/`}>
+                <span class="card-list__bullet" aria-hidden="true">•</span>
+                <div class="card-list__body">
+                  <p class="card-list__title">{p.data.title}</p>
+                  {p.data.description && (
+                    <p class="card-list__excerpt">{p.data.description}</p>
+                  )}
+                </div>
+                <span class="card-list__date">{dateShort.format(p.data.date)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+
+    {archiveTop.length > 0 && (
+      <section class="block">
+        <h2 class="block__title">
+          <span class="block__emoji" aria-hidden="true">🗂️</span>
+          아카이브 · 컨퍼런스 큐레이션
+        </h2>
+        <p class="block__hint">블로그를 시작했던 2018년 ICT 세미나 글과 2026년 AWS Summit 정리.</p>
+        <ul class="card-list">
+          {archiveTop.map((p) => (
+            <li>
+              <a class="card-list__item" href={`/posts/${p.id}/`}>
+                <span class="card-list__bullet" aria-hidden="true">•</span>
+                <div class="card-list__body">
+                  <p class="card-list__title">{p.data.title}</p>
+                </div>
+                <span class="card-list__date">{dateFmt.format(p.data.date)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a class="block__more" href="/posts/">전체 글 목록 보기 →</a>
+      </section>
+    )}
+
+    <section class="block">
+      <h2 class="block__title">
+        <span class="block__emoji" aria-hidden="true">🔗</span>
+        Links
+      </h2>
+      <ul class="link-list">
+        <li>
+          <a href="https://github.com/LewisLim579" target="_blank" rel="noopener noreferrer">
+            <span class="link-list__name">GitHub</span>
+            <span class="link-list__url">github.com/LewisLim579</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/hyeonwoo-lim-91522214a/" target="_blank" rel="noopener noreferrer">
+            <span class="link-list__name">LinkedIn</span>
+            <span class="link-list__url">linkedin.com/in/hyeonwoo-lim</span>
+          </a>
+        </li>
+        <li>
+          <a href="/rss.xml">
+            <span class="link-list__name">RSS</span>
+            <span class="link-list__url">/rss.xml</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 0 1.5rem 2rem;
+  }
+  .page__header {
+    padding: 3rem 0 2rem;
+    position: relative;
+  }
+  .page__cover {
+    height: 6rem;
+    margin: -1px -1.5rem 2rem;
+    background: linear-gradient(120deg, var(--color-accent-soft) 0%, var(--color-bg-subtle) 100%);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .page__emoji {
+    font-size: 4rem;
+    line-height: 1;
+    margin: -3rem 0 1.25rem;
+    padding: 0;
+    user-select: none;
+  }
+  .page__title {
+    font-size: clamp(2.25rem, 5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--color-fg);
+    margin: 0 0 0.75rem;
+  }
+  .page__subtitle {
+    color: var(--color-fg-muted);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    margin: 0;
+    max-width: 36rem;
+  }
+  .page__callout {
+    margin: 0.5rem 0 2.5rem;
+  }
+  .page__callout strong {
+    font-weight: 600;
+    color: var(--color-callout-info-text);
+  }
+
+  .block {
+    padding: 1.5rem 0 0;
+  }
+  .block__title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-fg);
+    letter-spacing: -0.01em;
+    margin: 0 0 0.85rem;
+  }
+  .block__emoji {
+    font-size: 1.1rem;
+  }
+  .block__hint {
+    color: var(--color-fg-muted);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    margin: 0 0 1rem;
+  }
+  .block__empty {
+    color: var(--color-fg-muted);
+    font-size: 0.9375rem;
+    padding: 0.5rem 0;
+    margin: 0;
+  }
+  .block__more {
+    display: inline-block;
+    margin-top: 1rem;
+    color: var(--color-fg-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: color 0.15s ease;
+  }
+  .block__more:hover {
+    color: var(--color-accent);
+  }
+
+  .card-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .card-list__item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.85rem;
+    padding: 0.55rem 0.5rem;
+    margin: 0 -0.5rem;
+    align-items: baseline;
+    border-radius: 4px;
+    transition: background-color 0.12s ease;
+  }
+  .card-list__item:hover {
+    background-color: var(--color-bg-subtle);
+  }
+  .card-list__bullet {
+    color: var(--color-fg-subtle);
+    line-height: 1;
+    padding-top: 0.3rem;
+    font-size: 1.2rem;
+  }
+  .card-list__body {
+    min-width: 0;
+  }
+  .card-list__title {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-fg);
+    margin: 0;
+    line-height: 1.45;
+    border-bottom: 0.5px solid var(--color-border-strong);
+    display: inline;
+    padding-bottom: 1px;
+  }
+  .card-list__excerpt {
+    color: var(--color-fg-muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin: 0.3rem 0 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card-list__date {
+    color: var(--color-fg-subtle);
+    font-size: 0.8125rem;
+    flex-shrink: 0;
+    align-self: start;
+    padding-top: 0.2rem;
+  }
+
+  .link-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .link-list a {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1rem;
+    padding: 0.55rem 0.5rem;
+    margin: 0 -0.5rem;
+    border-radius: 4px;
+    align-items: baseline;
+    transition: background-color 0.12s ease;
+  }
+  .link-list a:hover {
+    background-color: var(--color-bg-subtle);
+  }
+  .link-list__name {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-fg);
+  }
+  .link-list__url {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-fg-subtle);
+  }
+  .link-list a:hover .link-list__url {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 540px) {
+    .card-list__item {
+      grid-template-columns: auto 1fr;
+    }
+    .card-list__date {
+      grid-column: 2;
+      padding-top: 0;
+    }
+    .link-list a {
+      grid-template-columns: 5rem 1fr;
+    }
+  }
+</style>
