@@ -1,0 +1,50 @@
+---
+import AwsStudyLayout from '../../layouts/AwsStudyLayout.astro';
+import { domains, learningNotes, findNote, base } from '../../lib/aws-study';
+const supplements = learningNotes.filter(n => n.kind === 'supplement');
+---
+<AwsStudyLayout>
+  <header class="study-hero">
+    <p class="eyebrow">AWS AI / 한영 학습 교재</p>
+    <h1>AI를 이해하고,<br/><span>설계의 이유를 설명하기.</span></h1>
+    <p class="hero-lead">AIF의 기초 개념에서 AIP의 시스템 설계까지.<br/>암기할 키워드보다, 선택의 근거와 실패 조건을 깊이 읽습니다.</p>
+    <div class="hero-actions"><a class="primary-btn" href={base + 'aif-overview/'}>AIF부터 시작하기 <span>→</span></a><a class="secondary-btn" href={base + 'aip-overview/'}>AIP로 바로 가기</a></div>
+    <div class="study-stats"><div><strong>02</strong><span>학습 트랙</span></div><div><strong>10</strong><span>영역별 상세노트</span></div><div><strong>{learningNotes.length}</strong><span>주제별 학습 문서</span></div></div>
+  </header>
+  <div class="study-notice"><span aria-hidden="true">ⓘ</span><p><strong>비공식 학습자료입니다.</strong> 원문 대본·기출 문제집이 아니며, 확인된 학습 공백이 남아 있습니다. <a href={base + 'coverage/'}>학습 범위와 한계 →</a></p></div>
+  <section aria-labelledby="practice-title">
+    <div class="section-heading"><h2 id="practice-title">설명한 뒤, 상황에 적용해 보세요</h2></div>
+    <p>공식 가이드의 34개 과업을 학습 목표로 연결하고, 각 영역에 자체 제작 상황형 문제와 모든 선택지의 해설을 넣었습니다. 공식 문제·기출·복원 문제가 아닙니다.</p>
+    <p><a class="secondary-btn" href={base + 'learning-map/'}>학습 목표·약한 부분·34문항 보기 →</a></p>
+    {Object.entries(domains).map(([exam, labels]) => <p><strong>{exam}</strong> {labels.map((label, i) => <a href={base + exam.toLowerCase() + '-domain-' + (i + 1) + '/#self-check'} style="margin-inline-end: 1rem">영역 {i + 1} 자기점검</a>)}</p>)}
+  </section>
+  <section class="search-panel" id="search" aria-labelledby="search-title">
+    <div class="section-heading"><h2 id="search-title">궁금한 개념부터 찾아보세요</h2><span class="small muted">한영 용어·번역 별칭·본문 검색</span></div>
+    <form role="search" id="study-search-form">
+      <label class="sr-only" for="study-query">학습노트 검색어</label>
+      <div class="search-row"><input id="study-query" name="q" type="search" placeholder="예: RAG, 프롬프트 캐싱, 정밀도, 멱등성" autocomplete="off" maxlength="180"/><button type="submit" class="primary-btn">검색</button></div>
+      <div class="search-options"><label>트랙 <select id="study-filter"><option value="all">전체</option><option value="AIF">AIF</option><option value="AIP">AIP</option><option value="COMMON">공통·비교·출처</option></select></label><span class="small muted">여러 단어는 모두 포함된 절을 찾습니다.</span></div>
+    </form>
+    <p role="status" aria-live="polite" id="search-status" class="small muted">검색어를 입력하면 관련 문단으로 바로 이동할 수 있습니다.</p>
+    <ol id="search-results" class="search-results"></ol>
+    <button id="search-more" type="button" hidden>결과 더 보기</button>
+    <noscript><p>검색과 진도 저장에는 JavaScript가 필요합니다. 아래 목차와 모든 학습 본문은 그대로 읽을 수 있습니다.</p></noscript>
+  </section>
+  <section aria-labelledby="paths-title">
+    <div class="section-heading"><h2 id="paths-title">추천 학습 순서</h2><span class="small muted">기초 이해 → 비교 → 설계·구현</span></div>
+    {Object.entries(domains).map(([exam, labels], index) => <div class="track-section">
+      <div class="track-heading"><span class="track-number">0{index + 1}</span><div><p class="eyebrow">{exam}-C01</p><h3>{exam === 'AIF' ? 'AI의 기초와 올바른 선택' : '생성형 AI 시스템의 설계와 운영'}</h3><p>{exam === 'AIF' ? '개념·서비스·평가·책임을 연결해 이해합니다.' : '데이터에서 실행, 안전, 성능, 검증까지 확장합니다.'}</p></div></div>
+      <a class="overview-link" href={base + exam.toLowerCase() + '-overview/'}>먼저 읽기 · {exam} 통합 학습노트 <span>→</span></a>
+      <div class="domain-grid">{labels.map((label, i) => {
+        const note = findNote(exam.toLowerCase() + '-domain-' + (i + 1));
+        return <a class="domain-card" href={note.href} data-note-card={note.slug}><span class="eyebrow">DOMAIN 0{i + 1}</span><h4>{label}</h4><span class="card-bottom">상세 설명 읽기 <span data-card-status>↗</span></span></a>;
+      })}</div>
+      <div class="track-extras">{exam === 'AIF' ? <><a href={base + 'aif-deep-1/'}>영역 1 심화 →</a><a href={base + 'aif-deep-2-5/'}>영역 2–5 심화 →</a><a href={base + 'comparison/'}>용어·서비스 비교 →</a></> : <a href={base + 'aip-technologies/'}>98개 기술별 설계 판단 · 적용 조건 →</a>}</div>
+    </div>)}
+  </section>
+  <section id="supplements" class="supplement-section" aria-labelledby="supplements-title">
+    <div class="section-heading"><h2 id="supplements-title">공식 문서로 더 깊이</h2><span class="small muted">80개 보충 설명</span></div>
+    <p class="muted">공식 문서와 적용 조건을 연결해 읽습니다. 헷갈리는 번역은 <a href={base + 'glossary/'}>한영 용어 사전</a>에서 비교하세요. 공통 자료는 두 트랙에서 활용할 수 있습니다.</p>
+    {['AIF','AIP','COMMON'].map(exam => <details class="supplement-group"><summary>{exam === 'COMMON' ? '공통 서비스·설계' : exam + ' 보충 학습'} <span>{supplements.filter(n => n.exam === exam).length}개</span></summary><ul>{supplements.filter(n => n.exam === exam).map(n => <li><a href={n.href} data-note-card={n.slug}>{n.title}<span data-card-status>→</span></a></li>)}</ul></details>)}
+  </section>
+</AwsStudyLayout>

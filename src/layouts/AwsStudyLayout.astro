@@ -1,0 +1,47 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import '../styles/aws-study.css';
+import { domains, learningNotes, base } from '../lib/aws-study';
+const { title = 'AWS AI 스터디', description = 'AIF 기초부터 AIP 설계까지, 한국어로 깊이 읽는 비공식 AWS AI 학습노트.', active = '' } = Astro.props;
+---
+<BaseLayout title={title} description={description}>
+  <div class="aws-study">
+    <div class="study-topbar">
+      <a class="study-brand" href={base}><span class="study-mark" aria-hidden="true">AI</span> AWS AI <span class="muted">한영 학습 교재</span></a>
+      <nav aria-label="학습 도구"><a href={base + '#search'}>검색</a><a href={base + 'learning-map/'}>학습 목표·문제</a><a href={base + 'glossary/'}>한영 용어</a><a href={base + 'references/'}>출처</a><a href={base + 'coverage/'}>범위·한계</a></nav>
+    </div>
+    <div class="study-layout">
+      <aside class="study-sidebar">
+        <details class="study-menu" open>
+          <summary>학습 목차 <span aria-hidden="true">⌄</span></summary>
+          <nav aria-label="AWS AI 학습 영역">
+            <a class:list={['side-home', { selected: active === '' }]} href={base}>학습 홈</a>
+            {Object.entries(domains).map(([exam, labels], index) => (
+              <div class="side-group">
+                <p><span class="step">0{index + 1}</span> {exam}-C01 <span class="muted">{exam === 'AIF' ? '기초 이해' : '설계와 구현'}</span></p>
+                <a class:list={{ selected: active === exam.toLowerCase() + '-overview' }} href={base + exam.toLowerCase() + '-overview/'}>학습 개요</a>
+                {labels.map((label, i) => <a class:list={{ selected: active === exam.toLowerCase() + '-domain-' + (i + 1) }} aria-current={active === exam.toLowerCase() + '-domain-' + (i + 1) ? 'page' : undefined} href={base + exam.toLowerCase() + '-domain-' + (i + 1) + '/'}><span class="domain-num">{i + 1}</span>{label}</a>)}
+                {exam === 'AIF' ? <><a href={base + 'aif-deep-1/'}>영역 1 심화</a><a href={base + 'aif-deep-2-5/'}>영역 2–5 심화</a></> : <a href={base + 'aip-technologies/'}>98개 기술별 심화</a>}
+              </div>
+            ))}
+            <a href={base + 'learning-map/'}>상황형 자기점검 34문항</a>
+            <a href={base + 'comparison/'}>↔ 용어·서비스 비교</a>
+            <a href={base + '#supplements'}>＋ 보충 설명 80개</a>
+          </nav>
+        </details>
+        <div class="progress-box" data-progress-panel>
+          <p><strong>나의 읽기 기록</strong><span data-progress-count>0 / {learningNotes.length}</span></p>
+          <progress max={learningNotes.length} value="0" aria-label="문서 읽기 진도"></progress>
+          <p class="small muted">이 브라우저에만 저장 · 동기화 안 됨<br/>수료·숙련도와는 별개입니다.</p>
+          <p class="small" data-storage-status role="status"></p>
+          <button type="button" data-reset-progress>기록 초기화</button>
+        </div>
+      </aside>
+      <div class="study-main" id="study-main"><slot /></div>
+    </div>
+    <footer class="study-footer">비공식 독립 학습노트 · AWS의 승인·합격 보장이 아닙니다. <a href={base + 'coverage/'}>학습 범위와 이용 안내 →</a></footer>
+  </div>
+</BaseLayout>
+<script>
+  import '../scripts/aws-study';
+</script>

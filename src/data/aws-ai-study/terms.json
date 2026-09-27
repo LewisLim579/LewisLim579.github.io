@@ -1,0 +1,346 @@
+[
+  {
+    "id": "ai",
+    "ko": "인공 지능",
+    "en": "artificial intelligence, AI",
+    "aliases": [
+      "AI",
+      "인공지능"
+    ]
+  },
+  {
+    "id": "ml",
+    "ko": "기계 학습",
+    "en": "machine learning, ML",
+    "aliases": [
+      "ML",
+      "머신 러닝",
+      "머신러닝"
+    ]
+  },
+  {
+    "id": "deep-learning",
+    "ko": "딥 러닝",
+    "en": "deep learning",
+    "aliases": [
+      "딥러닝"
+    ]
+  },
+  {
+    "id": "generative-ai",
+    "ko": "생성형 AI",
+    "en": "generative AI, GenAI",
+    "aliases": [
+      "GenAI"
+    ]
+  },
+  {
+    "id": "training",
+    "ko": "훈련",
+    "en": "training",
+    "aliases": []
+  },
+  {
+    "id": "inference",
+    "ko": "추론",
+    "en": "inference",
+    "aliases": [
+      "inferencing"
+    ]
+  },
+  {
+    "id": "foundation-model",
+    "ko": "파운데이션 모델",
+    "en": "foundation model, FM",
+    "aliases": [
+      "FM",
+      "기반 모델"
+    ]
+  },
+  {
+    "id": "llm",
+    "ko": "대규모 언어 모델",
+    "en": "large language model, LLM",
+    "aliases": [
+      "LLM"
+    ]
+  },
+  {
+    "id": "nlp",
+    "ko": "자연어 처리",
+    "en": "natural language processing, NLP",
+    "aliases": [
+      "NLP"
+    ]
+  },
+  {
+    "id": "accuracy",
+    "ko": "정확도",
+    "en": "Accuracy",
+    "aliases": []
+  },
+  {
+    "id": "precision",
+    "ko": "정밀도",
+    "en": "Precision",
+    "aliases": []
+  },
+  {
+    "id": "recall",
+    "ko": "재현율",
+    "en": "Recall",
+    "aliases": [
+      "민감도"
+    ]
+  },
+  {
+    "id": "f1",
+    "ko": "F1 점수",
+    "en": "F1 score",
+    "aliases": [
+      "F1"
+    ]
+  },
+  {
+    "id": "mae",
+    "ko": "평균 절대 오차",
+    "en": "mean absolute error, MAE",
+    "aliases": [
+      "MAE"
+    ]
+  },
+  {
+    "id": "mse",
+    "ko": "평균 제곱 오차",
+    "en": "mean squared error, MSE",
+    "aliases": [
+      "MSE"
+    ]
+  },
+  {
+    "id": "rmse",
+    "ko": "평균 제곱근 오차",
+    "en": "root mean squared error, RMSE",
+    "aliases": [
+      "RMSE"
+    ]
+  },
+  {
+    "id": "cross-validation",
+    "ko": "교차 검증",
+    "en": "cross-validation",
+    "aliases": [
+      "K-fold",
+      "K-폴드"
+    ]
+  },
+  {
+    "id": "overfitting",
+    "ko": "과적합",
+    "en": "overfitting",
+    "aliases": [
+      "과대적합",
+      "오버피팅"
+    ]
+  },
+  {
+    "id": "rag",
+    "ko": "검색 증강 생성",
+    "en": "Retrieval Augmented Generation, RAG",
+    "aliases": [
+      "RAG"
+    ]
+  },
+  {
+    "id": "embedding",
+    "ko": "임베딩",
+    "en": "embedding",
+    "aliases": []
+  },
+  {
+    "id": "vector",
+    "ko": "벡터",
+    "en": "vector",
+    "aliases": []
+  },
+  {
+    "id": "chunking",
+    "ko": "청킹",
+    "en": "chunking",
+    "aliases": [
+      "문서 분할"
+    ]
+  },
+  {
+    "id": "fine-tuning",
+    "ko": "미세 조정",
+    "en": "fine-tuning",
+    "aliases": [
+      "미세조정",
+      "파인튜닝"
+    ]
+  },
+  {
+    "id": "supervised-fine-tuning",
+    "ko": "지도 미세 조정",
+    "en": "supervised fine-tuning, SFT",
+    "aliases": [
+      "감독 미세 조정",
+      "SFT"
+    ]
+  },
+  {
+    "id": "reinforcement-fine-tuning",
+    "ko": "강화 미세 조정",
+    "en": "reinforcement fine-tuning, RFT",
+    "aliases": [
+      "RFT"
+    ]
+  },
+  {
+    "id": "distillation",
+    "ko": "증류",
+    "en": "distillation",
+    "aliases": [
+      "모델 증류"
+    ]
+  },
+  {
+    "id": "correctness",
+    "ko": "정확성",
+    "en": "Correctness",
+    "aliases": [
+      "정답성"
+    ]
+  },
+  {
+    "id": "factual-accuracy",
+    "ko": "사실적 정확성",
+    "en": "factual accuracy",
+    "aliases": [
+      "사실 정확성"
+    ]
+  },
+  {
+    "id": "faithfulness",
+    "ko": "충실도",
+    "en": "Faithfulness",
+    "aliases": [
+      "근거 충실도",
+      "충실성"
+    ]
+  },
+  {
+    "id": "grounding",
+    "ko": "근거 연결",
+    "en": "grounding",
+    "aliases": [
+      "그라운딩"
+    ]
+  },
+  {
+    "id": "completeness",
+    "ko": "완전성",
+    "en": "Completeness",
+    "aliases": []
+  },
+  {
+    "id": "relevance",
+    "ko": "관련성",
+    "en": "Relevance",
+    "aliases": []
+  },
+  {
+    "id": "coherence",
+    "ko": "논리적 일관성",
+    "en": "logical coherence",
+    "aliases": [
+      "Coherence"
+    ]
+  },
+  {
+    "id": "llm-judge",
+    "ko": "LLM 평가자",
+    "en": "LLM-as-a-judge",
+    "aliases": [
+      "LLM 심사자",
+      "LLM 심사",
+      "평가형 LLM"
+    ]
+  },
+  {
+    "id": "latency",
+    "ko": "지연 시간",
+    "en": "latency",
+    "aliases": [
+      "레이턴시"
+    ]
+  },
+  {
+    "id": "throughput",
+    "ko": "처리량",
+    "en": "throughput",
+    "aliases": []
+  },
+  {
+    "id": "provisioned-throughput",
+    "ko": "프로비저닝된 처리량",
+    "en": "Provisioned Throughput",
+    "aliases": [
+      "프로비저닝 처리량"
+    ]
+  },
+  {
+    "id": "prompt-caching",
+    "ko": "프롬프트 캐싱",
+    "en": "prompt caching",
+    "aliases": [
+      "프롬프트 캐시"
+    ]
+  },
+  {
+    "id": "responsible-ai",
+    "ko": "책임 있는 AI",
+    "en": "responsible AI",
+    "aliases": [
+      "책임감 있는 AI"
+    ]
+  },
+  {
+    "id": "explainability",
+    "ko": "설명 가능성",
+    "en": "explainability",
+    "aliases": []
+  },
+  {
+    "id": "hallucination",
+    "ko": "할루시네이션",
+    "en": "hallucination",
+    "aliases": [
+      "환각"
+    ]
+  },
+  {
+    "id": "authentication",
+    "ko": "인증",
+    "en": "authentication",
+    "aliases": []
+  },
+  {
+    "id": "authorization",
+    "ko": "인가",
+    "en": "authorization",
+    "aliases": [
+      "권한 부여"
+    ]
+  },
+  {
+    "id": "pii",
+    "ko": "개인 식별 정보",
+    "en": "personally identifiable information, PII",
+    "aliases": [
+      "PII",
+      "개인식별정보"
+    ]
+  }
+]

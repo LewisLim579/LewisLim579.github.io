@@ -1,0 +1,28 @@
+---
+import AwsStudyLayout from '../../layouts/AwsStudyLayout.astro';
+import { notes, learningNotes, base, kindLabel } from '../../lib/aws-study';
+export function getStaticPaths() { return notes.map(note => ({ params: { slug: note.slug }, props: { note } })); }
+const { note } = Astro.props;
+const Content = note.module.Content;
+const headings = note.module.getHeadings().filter((h: any) => h.depth === 2 || h.depth === 3);
+const idx = learningNotes.findIndex(n => n.slug === note.slug);
+const prev = idx > 0 ? learningNotes[idx - 1] : null;
+const next = idx >= 0 && idx < learningNotes.length - 1 ? learningNotes[idx + 1] : null;
+---
+<AwsStudyLayout title={note.title} active={note.slug} description={`${note.title}. 독립적인 한국어 학습 해설과 적용 조건·한계, 공식 문서 연결.`}>
+  <header class="note-header">
+    <nav class="breadcrumbs" aria-label="현재 위치"><a href={base}>학습 홈</a><span>/</span><span>{note.exam === 'COMMON' ? '공통' : note.exam}</span><span>/</span><span>{kindLabel(note.kind)}</span></nav>
+    <p class="eyebrow">{note.exam === 'COMMON' ? '공통 학습' : note.exam + '-C01'} / {kindLabel(note.kind)}</p>
+    <h1>{note.title}</h1>
+    <p class="note-meta">제품 설명 기준 2026.09.20–21 · 한영 용어 대조 2026.09.25{note.chars > 0 && ` · 약 ${Math.max(2, Math.ceil(note.chars / 500))}분 읽기`}</p>
+    <div class="note-actions">{idx >= 0 && <button type="button" class="primary-btn" data-complete-note={note.slug} aria-pressed="false">읽기 완료로 표시</button>}<a href={base + 'references/'}>공식 출처</a><a href={base + 'glossary/'}>한영 용어</a><a href={base + 'coverage/'}>학습 범위</a></div>
+  </header>
+  <div class="study-notice compact"><p>공식 자료를 바탕으로 쓴 비공식 해설입니다. 제품별 지원 조건은 적용 전에 확인하고, 예시 수치는 해당 상황의 설명으로 읽어주세요.</p></div>
+  {headings.length > 0 && <details class="note-toc" open><summary>이 문서의 목차 <span>{headings.length}개 절</span></summary><ul>{headings.map((h: any) => <li class:list={{ nested: h.depth === 3 }}><a href={'#' + h.slug}>{h.text}</a></li>)}</ul></details>}
+  <article class="prose study-prose"><Content /></article>
+  <div class="note-end"><p>학습 기록은 이 브라우저에만 저장되며 동기화되지 않습니다.</p>{idx >= 0 && <button type="button" class="primary-btn" data-complete-note={note.slug} aria-pressed="false">읽기 완료로 표시</button>}</div>
+  <nav class="prev-next" aria-label="이전 다음 학습 문서">
+    {prev ? <a href={prev.href}><span>← 이전 문서</span><strong>{prev.title}</strong></a> : <a href={base}><span>← 학습 홈</span><strong>전체 학습 목차</strong></a>}
+    {next ? <a href={next.href}><span>다음 문서 →</span><strong>{next.title}</strong></a> : <a href={base + '#supplements'}><span>더 읽기 →</span><strong>공식 문서 보충 설명</strong></a>}
+  </nav>
+</AwsStudyLayout>

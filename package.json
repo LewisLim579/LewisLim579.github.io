@@ -8,6 +8,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
+    "test:aws-study": "node scripts/test-aws-study.mjs && node scripts/test-aws-study-client.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

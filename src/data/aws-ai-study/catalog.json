@@ -1,0 +1,770 @@
+[
+  {
+    "slug": "aif-overview",
+    "title": "AIF-C01 — AI 기초부터 책임 있는 활용까지",
+    "kind": "overview",
+    "exam": "AIF",
+    "domain": 0,
+    "chars": 15379
+  },
+  {
+    "slug": "aip-overview",
+    "title": "AIP-C01 — 생성형 AI 시스템 설계와 운영",
+    "kind": "overview",
+    "exam": "AIP",
+    "domain": 0,
+    "chars": 19960
+  },
+  {
+    "slug": "aif-deep-1",
+    "title": "AIF-C01 영역 1 — 개념·서비스 선택·모델 평가 심화",
+    "kind": "advanced",
+    "exam": "AIF",
+    "domain": 0,
+    "chars": 8238
+  },
+  {
+    "slug": "aif-deep-2-5",
+    "title": "AIF-C01 영역 2~5 — 생성형 모델·책임·보안의 판단 기준",
+    "kind": "advanced",
+    "exam": "AIF",
+    "domain": 0,
+    "chars": 11442
+  },
+  {
+    "slug": "aip-technologies",
+    "title": "AIP-C01 기술별 심화 — 98개 기술과 독립 설계 판단",
+    "kind": "advanced",
+    "exam": "AIP",
+    "domain": 0,
+    "chars": 44700
+  },
+  {
+    "slug": "comparison",
+    "title": "AWS AI 핵심 개념과 서비스 선택 비교",
+    "kind": "comparison",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 8776
+  },
+  {
+    "slug": "aif-domain-1",
+    "title": "AIF-C01 영역 1 — 데이터·학습·추론과 서비스 선택",
+    "kind": "advanced",
+    "exam": "AIF",
+    "domain": 1,
+    "chars": 12020
+  },
+  {
+    "slug": "aif-domain-2",
+    "title": "AIF-C01 영역 2 — 생성형 AI의 원리와 활용",
+    "kind": "advanced",
+    "exam": "AIF",
+    "domain": 2,
+    "chars": 9606
+  },
+  {
+    "slug": "aif-domain-3",
+    "title": "AIF-C01 영역 3 — 모델 적응·검색·평가",
+    "kind": "advanced",
+    "exam": "AIF",
+    "domain": 3,
+    "chars": 10495
+  },
+  {
+    "slug": "aif-domain-4",
+    "title": "AIF-C01 영역 4 — 책임 있는 AI의 측정과 운영",
+    "kind": "advanced",
+    "exam": "AIF",
+    "domain": 4,
+    "chars": 6140
+  },
+  {
+    "slug": "aif-domain-5",
+    "title": "AIF-C01 영역 5 — 보안·규정 준수·거버넌스",
+    "kind": "advanced",
+    "exam": "AIF",
+    "domain": 5,
+    "chars": 8820
+  },
+  {
+    "slug": "aip-domain-1",
+    "title": "AIP-C01 영역 1 — 모델 통합·데이터·검색·프롬프트 설계",
+    "kind": "advanced",
+    "exam": "AIP",
+    "domain": 1,
+    "chars": 25558
+  },
+  {
+    "slug": "aip-domain-2",
+    "title": "AIP-C01 영역 2 — 에이전트·배포·기업 시스템 통합",
+    "kind": "advanced",
+    "exam": "AIP",
+    "domain": 2,
+    "chars": 35480
+  },
+  {
+    "slug": "aip-domain-3",
+    "title": "AIP-C01 영역 3 — 안전·프라이버시·거버넌스",
+    "kind": "advanced",
+    "exam": "AIP",
+    "domain": 3,
+    "chars": 38173
+  },
+  {
+    "slug": "aip-domain-4",
+    "title": "AIP-C01 영역 4 — 비용·성능·관찰성 최적화",
+    "kind": "advanced",
+    "exam": "AIP",
+    "domain": 4,
+    "chars": 15927
+  },
+  {
+    "slug": "aip-domain-5",
+    "title": "AIP-C01 영역 5 — 평가·검증·문제 해결",
+    "kind": "advanced",
+    "exam": "AIP",
+    "domain": 5,
+    "chars": 11958
+  },
+  {
+    "slug": "sup-aif-d1-001",
+    "title": "ML 수명 주기",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 1,
+    "chars": 1021
+  },
+  {
+    "slug": "sup-aif-d1-002",
+    "title": "추론 방식 선택",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 1,
+    "chars": 1116
+  },
+  {
+    "slug": "sup-aif-d1-003",
+    "title": "배치 변환",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 1,
+    "chars": 1071
+  },
+  {
+    "slug": "sup-aif-d1-004",
+    "title": "Transcribe 입력·출력과 운영 방식",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 1,
+    "chars": 621
+  },
+  {
+    "slug": "sup-aif-d1-005",
+    "title": "Translate의 역할",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 1,
+    "chars": 625
+  },
+  {
+    "slug": "sup-aif-d1-006",
+    "title": "Comprehend 분석과 사용자 지정",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 1,
+    "chars": 929
+  },
+  {
+    "slug": "sup-aif-d1-007",
+    "title": "Lex V2 대화와 업무 이행",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 1,
+    "chars": 833
+  },
+  {
+    "slug": "sup-aif-d1-008",
+    "title": "Polly와 음성 합성",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 1,
+    "chars": 644
+  },
+  {
+    "slug": "sup-aif-d1-009",
+    "title": "혼동 행렬과 임계값",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 1,
+    "chars": 866
+  },
+  {
+    "slug": "sup-aif-d1-010",
+    "title": "평가 지표와 교차 검증",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 1,
+    "chars": 1192
+  },
+  {
+    "slug": "sup-aif-d1-011",
+    "title": "FM과 과업별 ML 선택",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 1,
+    "chars": 927
+  },
+  {
+    "slug": "sup-aif-d1-012",
+    "title": "전통 ML과 딥 러닝의 구분",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 1,
+    "chars": 685
+  },
+  {
+    "slug": "sup-aif-d1-013",
+    "title": "Textract 문서 추출",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 1,
+    "chars": 776
+  },
+  {
+    "slug": "sup-aif-d1-014",
+    "title": "Rekognition 이미지·영상 분석",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 1,
+    "chars": 765
+  },
+  {
+    "slug": "sup-aif-d1-015",
+    "title": "Forecast 시계열 예측",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 1,
+    "chars": 654
+  },
+  {
+    "slug": "sup-aif-d1-016",
+    "title": "Fraud Detector 점수와 결정",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 1,
+    "chars": 606
+  },
+  {
+    "slug": "sup-aif-d1-017",
+    "title": "과적합과 일반화",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 1,
+    "chars": 770
+  },
+  {
+    "slug": "sup-aif-d2-001",
+    "title": "트랜스포머 구성요소",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 2,
+    "chars": 774
+  },
+  {
+    "slug": "sup-aif-d2-002",
+    "title": "GAN 구조와 생성 모델 구분",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 2,
+    "chars": 745
+  },
+  {
+    "slug": "sup-aif-d4-001",
+    "title": "A2I 이용 조건과 인간 검토",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 4,
+    "chars": 587
+  },
+  {
+    "slug": "sup-aif-d4-002",
+    "title": "RLHF의 가치와 피드백",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 4,
+    "chars": 567
+  },
+  {
+    "slug": "sup-aif-d4-003",
+    "title": "훈련 후 편향 지표",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 4,
+    "chars": 841
+  },
+  {
+    "slug": "sup-aif-d5-001",
+    "title": "IAM 보안 모범 사례",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 5,
+    "chars": 924
+  },
+  {
+    "slug": "sup-aif-d5-002",
+    "title": "Macie의 발견 범위",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 5,
+    "chars": 629
+  },
+  {
+    "slug": "sup-aif-d5-003",
+    "title": "Lake Formation 접근 제어",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 5,
+    "chars": 676
+  },
+  {
+    "slug": "sup-aif-d5-004",
+    "title": "S3 수명 주기 전환 조건",
+    "kind": "supplement",
+    "exam": "AIF",
+    "domain": 5,
+    "chars": 887
+  },
+  {
+    "slug": "sup-aip-d1-001",
+    "title": "DynamoDB TTL과 실제 삭제 시점",
+    "kind": "supplement",
+    "exam": "AIP",
+    "domain": 1,
+    "chars": 1212
+  },
+  {
+    "slug": "sup-aip-d1-002",
+    "title": "프롬프트 버전과 배포 승인 구분",
+    "kind": "supplement",
+    "exam": "AIP",
+    "domain": 1,
+    "chars": 860
+  },
+  {
+    "slug": "sup-aip-d2-001",
+    "title": "API 키·사용량 계획은 인증·인가와 엄격한 비용 상한이 아니다",
+    "kind": "supplement",
+    "exam": "AIP",
+    "domain": 2,
+    "chars": 2021
+  },
+  {
+    "slug": "sup-aip-d2-002",
+    "title": "Verified Permissions의 정책 평가와 애플리케이션의 집행 책임",
+    "kind": "supplement",
+    "exam": "AIP",
+    "domain": 2,
+    "chars": 3540
+  },
+  {
+    "slug": "sup-aip-d2-003",
+    "title": "Bedrock 프로비저닝된 처리량과 용량 변경 조건",
+    "kind": "supplement",
+    "exam": "AIP",
+    "domain": 2,
+    "chars": 3766
+  },
+  {
+    "slug": "sup-aip-d2-004",
+    "title": "Outposts 로컬 실행과 리전 서비스 연결을 구분하기",
+    "kind": "supplement",
+    "exam": "AIP",
+    "domain": 2,
+    "chars": 3120
+  },
+  {
+    "slug": "sup-aip-d3-001",
+    "title": "Bedrock 데이터 보존 — 모델·범위·모드의 구분",
+    "kind": "supplement",
+    "exam": "AIP",
+    "domain": 3,
+    "chars": 1526
+  },
+  {
+    "slug": "sup-aip-d3-002",
+    "title": "Comprehend PII와 Medical PHI의 언어·탐지·마스킹 경계",
+    "kind": "supplement",
+    "exam": "AIP",
+    "domain": 3,
+    "chars": 6674
+  },
+  {
+    "slug": "sup-aip-d4-001",
+    "title": "입력 토큰 계산의 정확도와 지원 경계",
+    "kind": "supplement",
+    "exam": "AIP",
+    "domain": 4,
+    "chars": 1179
+  },
+  {
+    "slug": "sup-aip-d4-002",
+    "title": "SageMaker 호스팅 모델 오토 스케일링의 제어 대상",
+    "kind": "supplement",
+    "exam": "AIP",
+    "domain": 4,
+    "chars": 1375
+  },
+  {
+    "slug": "sup-common-001",
+    "title": "Bedrock 역할과 최신 기능 경계",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 853
+  },
+  {
+    "slug": "sup-common-002",
+    "title": "Knowledge Bases 선택",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 1089
+  },
+  {
+    "slug": "sup-common-003",
+    "title": "RAG 내부 흐름",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 1192
+  },
+  {
+    "slug": "sup-common-004",
+    "title": "Guardrails의 역할과 경계",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 1215
+  },
+  {
+    "slug": "sup-common-005",
+    "title": "Bedrock 데이터 보호",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 872
+  },
+  {
+    "slug": "sup-common-006",
+    "title": "모델 카드와 설명 가능성",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 831
+  },
+  {
+    "slug": "sup-common-007",
+    "title": "모델 평가와 RAG 평가",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 929
+  },
+  {
+    "slug": "sup-common-008",
+    "title": "프롬프트 관리",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 846
+  },
+  {
+    "slug": "sup-common-009",
+    "title": "에이전트와 도구",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 853
+  },
+  {
+    "slug": "sup-common-010",
+    "title": "관찰성 — 지표·감사·호출 로그의 차이",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 905
+  },
+  {
+    "slug": "sup-common-011",
+    "title": "프롬프트 캐싱의 조건",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 1230
+  },
+  {
+    "slug": "sup-common-012",
+    "title": "모델 호출 로깅",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 1202
+  },
+  {
+    "slug": "sup-common-013",
+    "title": "모델 사용자 지정",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 870
+  },
+  {
+    "slug": "sup-common-014",
+    "title": "프롬프트 구성과 퓨샷",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 578
+  },
+  {
+    "slug": "sup-common-015",
+    "title": "추론 파라미터",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 608
+  },
+  {
+    "slug": "sup-common-016",
+    "title": "설명 가능성과 SHAP",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 656
+  },
+  {
+    "slug": "sup-common-017",
+    "title": "훈련 전 편향",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 601
+  },
+  {
+    "slug": "sup-common-018",
+    "title": "IAM 인증과 인가",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 696
+  },
+  {
+    "slug": "sup-common-019",
+    "title": "PrivateLink와 네트워크 경계",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 568
+  },
+  {
+    "slug": "sup-common-020",
+    "title": "AgentCore 구성요소와 MCP",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 692
+  },
+  {
+    "slug": "sup-common-021",
+    "title": "청킹의 설계 절충",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 624
+  },
+  {
+    "slug": "sup-common-022",
+    "title": "검색 필터·리랭킹·질의 분해",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 649
+  },
+  {
+    "slug": "sup-common-023",
+    "title": "교차 리전 추론",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 689
+  },
+  {
+    "slug": "sup-common-024",
+    "title": "Converse 요청과 스트림",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 613
+  },
+  {
+    "slug": "sup-common-025",
+    "title": "Step Functions 오류 처리",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 640
+  },
+  {
+    "slug": "sup-common-026",
+    "title": "AgentCore Gateway",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 606
+  },
+  {
+    "slug": "sup-common-027",
+    "title": "Model Registry",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 494
+  },
+  {
+    "slug": "sup-common-028",
+    "title": "Knowledge Bases 동기화",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 709
+  },
+  {
+    "slug": "sup-common-029",
+    "title": "RAG 평가",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 505
+  },
+  {
+    "slug": "sup-common-030",
+    "title": "Glue Data Quality",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 624
+  },
+  {
+    "slug": "sup-common-031",
+    "title": "대규모 모델 호스팅",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 616
+  },
+  {
+    "slug": "sup-common-032",
+    "title": "도구 실행 책임",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 506
+  },
+  {
+    "slug": "sup-common-033",
+    "title": "AgentCore 메모리",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 529
+  },
+  {
+    "slug": "sup-common-034",
+    "title": "자동 평가 과업과 지표",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 636
+  },
+  {
+    "slug": "sup-common-035",
+    "title": "LLM 평가자",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 498
+  },
+  {
+    "slug": "sup-common-036",
+    "title": "AgentCore 정책",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 549
+  },
+  {
+    "slug": "sup-common-037",
+    "title": "텍스트 요약 평가",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 557
+  },
+  {
+    "slug": "sup-common-038",
+    "title": "평가자 지표의 의미",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 950
+  },
+  {
+    "slug": "sup-common-039",
+    "title": "지능형 모델 라우팅",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 535
+  },
+  {
+    "slug": "sup-common-040",
+    "title": "AppConfig 구성 배포",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 543
+  },
+  {
+    "slug": "sup-common-041",
+    "title": "Flows 버전과 별칭",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 553
+  },
+  {
+    "slug": "sup-common-042",
+    "title": "미세 조정과 하이퍼파라미터",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 752
+  },
+  {
+    "slug": "sup-common-043",
+    "title": "OpenSearch 샤드 선택",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 618
+  },
+  {
+    "slug": "sup-common-044",
+    "title": "자동 평가 보고서 해석",
+    "kind": "supplement",
+    "exam": "COMMON",
+    "domain": 0,
+    "chars": 923
+  }
+]
