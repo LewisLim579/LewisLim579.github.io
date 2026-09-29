@@ -82,7 +82,10 @@ for (const file of htmlFiles) {
 // Learner-visible identifiers are tested separately from stable route/DOM/progress keys.
 // Exclusions: href/src/id/data-* attributes, scripts/styles, catalog slug and search href/exam/kind.
 // Real exam codes, official task/skill numbers and documented API identifiers remain valid.
-const visibleId = /\b(?:SUP(?:[- ](?:COMMON|AIF|AIP|D\d))?[- ]?\d*|COMMON[- ]?\d*|GUIDE(?:[- ]?[A-Z0-9]+)*|RIGHTS(?:[- ]?[A-Z0-9]+)*|[VTLQ]\d{3}|G\d{2})\b/i;
+const visibleId = /\b(?:SUP(?:[- ](?:COMMON|AIF|AIP|D\d))?[- ]?\d*|COMMON[- ]?\d+|GUIDE(?:[- ](?:AIF|AIP|COMMON)(?:[- ][A-Z0-9]+)*|[- ]?\d+)|RIGHTS(?:[- ]?[A-Z0-9]+)*|[VTLQ]\d{3}|G\d{2})\b/i;
+// Ordinary English in technical terms is not an internal management identifier.
+for (const text of ['longest common subsequence', 'common input', 'exam guide', 'management guide', 'a guide to inference']) assert.ok(!visibleId.test(text), 'Allow ordinary technical English: ' + text);
+for (const text of ['COMMON-038', 'COMMON 038', 'GUIDE-AIF-C01', 'GUIDE AIP-C01', 'GUIDE-001', 'SUP-AIF-D1-002', 'SUP-COMMON-038', 'V001', 'G01']) assert.ok(visibleId.test(text), 'Still reject internal identifiers: ' + text);
 const visibleText = html => html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '').replace(/<[^>]*>/g, ' ').replace(/&(?:nbsp|#160);/g, ' ');
 let visibleScans = 0;
 for (const file of htmlFiles) {
@@ -151,7 +154,12 @@ for (const [exam, counts] of Object.entries(expectedQuestions)) {
 }
 assert.equal(originalQuestions,34); assert.ok(Object.values(answerPositions).every(n=>n>=8), 'Balanced answer positions');
 const mapPage = fs.readFileSync(path.join(study,'learning-map','index.html'),'utf8');
-assert.ok(mapPage.includes('이름·링크만') && mapPage.includes('설명 공백'), 'Coverage levels remain distinct');
+// The learner map explains scope, not the editor's historic audit-state labels.
+assert.ok(mapPage.includes('14개 과업') && mapPage.includes('20개 과업') && mapPage.includes('98개 기술'), 'Official task/skill scope is explicit');
+assert.ok(mapPage.includes('모든 기술을 구현하거나 모든 제품 API를 시험했다는 뜻이 아니다'), 'Design explanation is not implementation certification');
+assert.ok(mapPage.includes('SDK 호출') && mapPage.includes('부하 테스트') && mapPage.includes('실습'), 'Concrete implementation limits remain');
+assert.equal((mapPage.match(/>상황과 오답 해설<\/a>/g) || []).length, 34, 'Every task retains its practice destination');
+for (const term of ['observability','data lineage','idempotency','authentication','authorization']) assert.ok(mapPage.includes(term), 'Contextual teaching terminology: '+term);
 assert.ok(mapPage.includes('공개 샘플 문항을 읽어 문체를 대조한 것은 아니다'), 'Exact sample provenance limit');
 for (const exam of ['aif','aip']) for (let d=1;d<=5;d++) {
   const link = `/aws-ai-study/${exam}-domain-${d}/#self-check`;

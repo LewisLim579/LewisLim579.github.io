@@ -13,7 +13,8 @@ title: "AIP-C01 기술별 심화 — 98개 기술과 독립 설계 판단"
 자체 사례: 한국어 계약 검토 앱은 '핵심 조항 추출 정확성, 원문 근거, 민감 문서 처리 위치, 시간 제한'을 동시에 만족해야 한다. 추출 정확도가 높은 모델이라도 승인되지 않은 지역으로 문서를 보내야 한다면 후보에서 제외한다. 공통 호출 어댑터는 입력·출력 계약을 통일하지만 모델의 모든 필드·도구 지원을 동일하게 만들지는 못한다. 정규화된 API와 모델별 기능 검증을 함께 둔다.
 
 <a id="g02-모델-교체복원력버전-수명주기" aria-hidden="true"></a>
-### 모델 교체·복원력·버전 수명주기 모델 교체·복원력·버전 수명 주기
+<a id="모델-교체복원력버전-수명주기-모델-교체복원력버전-수명-주기" aria-hidden="true"></a>
+### 모델 교체·복원력·버전 수명 주기
 
 라우팅은 허용 후보 중 비용·품질에 맞는 모델을 고르는 것이고, 폴백은 장애나 제약 때문에 다른 처리 경로로 전환하는 것이다. 규제상 금지된 모델·리전을 장애 시에만 허용해서는 안 된다. Amazon Bedrock CRIS는 [추론(inference)](/aws-ai-study/glossary/#inference) 프로파일의 대상 지역 안에서 라우팅하며 지리적 프로파일과 글로벌 프로파일의 처리 위치가 다르다. 일반 앱 라우터와 Bedrock Intelligent Prompt Routing은 별개다. 후자는 같은 패밀리의 지원 모델·영어 최적화·앱별 성능 데이터 적응 불가 등 현재 조건을 가진다. [교차 리전 추론](/aws-ai-study/sup-common-023/)/[지능형 모델 라우팅](/aws-ai-study/sup-common-039/)
 
@@ -31,9 +32,9 @@ title: "AIP-C01 기술별 심화 — 98개 기술과 독립 설계 판단"
 <a id="벡터-저장소메타데이터동기화-벡터-저장소메타데이터동기화" aria-hidden="true"></a>
 ### 벡터 저장소·메타데이터·동기화
 
-[벡터(vector)](/aws-ai-study/glossary/#vector) 저장소의 핵심 계약은 문서·청크 ID, [임베딩(embedding)](/aws-ai-study/glossary/#embedding) 모델과 차원, 원문 매핑, 필터 메타데이터, 삭제·갱신 경로다. [관련성(Relevance)](/aws-ai-study/glossary/#relevance)이 높은 결과도 권한이 없으면 검색 컨텍스트에 들어가면 안 된다. 메타데이터 타입·필드가 수집과 질의 사이에서 바뀌면 필터가 무시되거나 결과가 비게 될 수 있다. 색인은 검색과 필터 패턴에 맞춰 설계하고, 샤딩·다중 인덱스는 분산과 운영 격리를 주지만 조회 분산·핫스팟·관리 비용을 늘린다. 제품별 적정 샤드 수는 데이터·부하 근거 없이고정하지 않는다. [RAG 내부 흐름](/aws-ai-study/sup-common-003/)/[검색 필터·리랭킹·질의 분해](/aws-ai-study/sup-common-022/)/[Knowledge Bases 동기화](/aws-ai-study/sup-common-028/), [공식 출처 안내](/aws-ai-study/references/)
+[벡터(vector)](/aws-ai-study/glossary/#vector) 저장소의 핵심 계약은 문서·청크 ID, [임베딩(embedding)](/aws-ai-study/glossary/#embedding) 모델과 차원, 원문 매핑, 필터 메타데이터, 삭제·갱신 경로다. [관련성(Relevance)](/aws-ai-study/glossary/#relevance)이 높은 결과도 권한이 없으면 검색 컨텍스트에 들어가면 안 된다. 메타데이터 타입·필드가 수집과 질의 사이에서 바뀌면 필터가 무시되거나 결과가 비게 될 수 있다. 색인은 검색과 필터 패턴에 맞춰 설계하고, 샤딩·다중 인덱스는 분산과 운영 격리를 주지만 조회 분산·핫스팟·관리 비용을 늘린다. 제품별 적정 샤드 수는 데이터 규모와 실제 부하를 확인하지 않고 고정하지 않는다. [RAG 내부 흐름](/aws-ai-study/sup-common-003/)/[검색 필터·리랭킹·질의 분해](/aws-ai-study/sup-common-022/)/[Knowledge Bases 동기화](/aws-ai-study/sup-common-028/), [공식 출처 안내](/aws-ai-study/references/)
 
-원본 추가·수정·삭제 후 동기화가 필요하며, 연결만 했다고 최신 정보가 자동 반영됐다고 가정하지 않는다. 현재 Knowledge Bases 문서는 증분 갱신, 삭제 제거, 조건부 메타데이터-only 최적화를 설명한다. CSV 나 사용자 지정 변환이 있으면 같은 최적화를 가정하지 않는다. 자체 예시에서 부서 이동으로 권한이 바뀐 문서는 원문 접근 제어 목록(access control list, ACL)뿐 아니라 검색 메타데이터·캐시도 함께 갱신해야 한다. 이 행위 원칙은 앱 설계 해설이며 모든 커넥터의 ACL 전파가 검증됐다는 뜻은 아니다.
+원본 추가·수정·삭제 후 동기화가 필요하며, 연결만 했다고 최신 정보가 자동 반영됐다고 가정하지 않는다. 현재 Knowledge Bases 문서는 증분 갱신, 삭제 제거, 조건부 메타데이터-only 최적화를 설명한다. CSV나 사용자 지정 변환(custom transformation)이 있으면 같은 최적화를 가정하지 않는다. 자체 예시에서 부서 이동으로 권한이 바뀐 문서는 원문 접근 제어 목록(access control list, ACL)뿐 아니라 검색 메타데이터·캐시도 함께 갱신해야 한다. 이 행위 원칙은 앱 설계 해설이며 모든 커넥터의 ACL 전파가 검증됐다는 뜻은 아니다.
 
 <a id="g05-검색청킹리랭킹질의-분해" aria-hidden="true"></a>
 <a id="검색청킹리랭킹질의-분해-검색청킹리랭킹질의-분해" aria-hidden="true"></a>
@@ -62,59 +63,59 @@ title: "AIP-C01 기술별 심화 — 98개 기술과 독립 설계 판단"
 
 | 공식 기술 | 판단과 적용 조건 | 연결 해설 |
 |---|---|---|
-| 1.1.1 | 기능·비기능 요구와 배포 제약을 한 설계에서 맞춘다. 가장 큰 모델부터 고르지 않는다. | [요구사항에서 모델·배포·평가를 함께 결정](#g01-요구사항에서-모델배포평가를-함께-결정) /[교차 리전 추론](/aws-ai-study/sup-common-023/),[Converse 요청과 스트림](/aws-ai-study/sup-common-024/) |
-| 1.1.2 | PoC에 대표·실패 입력·성공기준·비용·지연 측정을 포함한다. 데모 성공과 사업가치를 구분한다. | [요구사항에서 모델·배포·평가를 함께 결정](#g01-요구사항에서-모델배포평가를-함께-결정) /[모델 평가와 RAG 평가](/aws-ai-study/sup-common-007/),[평가자 지표의 의미](/aws-ai-study/sup-common-038/) |
-| 1.1.3 | 공통 인증·호출·로그·검증 구성요소를 표준화한다. <strong>구현 시 확인:</strong> [생성형 AI(generative AI, GenAI)](/aws-ai-study/glossary/#generative-ai) Lens 세부 심화 확인 필요. | [요구사항에서 모델·배포·평가를 함께 결정](#g01-요구사항에서-모델배포평가를-함께-결정) /[IAM 인증과 인가](/aws-ai-study/sup-common-018/),[Converse 요청과 스트림](/aws-ai-study/sup-common-024/) |
+| 1.1.1 | 기능 요구사항(functional requirements)과 비기능 요구사항(non-functional requirements), 배포 제약을 함께 만족하는 설계를 고른다. 가장 큰 모델부터 선택하지 않는다. | [요구사항에서 모델·배포·평가를 함께 결정](#g01-요구사항에서-모델배포평가를-함께-결정) /[교차 리전 추론](/aws-ai-study/sup-common-023/),[Converse 요청과 스트림](/aws-ai-study/sup-common-024/) |
+| 1.1.2 | 개념 증명(PoC)에 대표 입력·실패 입력, 성공 기준, 비용·지연 시간(latency) 측정을 포함한다. 시연 성공과 사업 가치는 따로 판단한다. | [요구사항에서 모델·배포·평가를 함께 결정](#g01-요구사항에서-모델배포평가를-함께-결정) /[모델 평가와 RAG 평가](/aws-ai-study/sup-common-007/),[평가자 지표의 의미](/aws-ai-study/sup-common-038/) |
+| 1.1.3 | 인증(authentication)·호출·로그(logging)·검증에 쓰는 공통 구성요소를 표준화한다. <strong>구현 시 확인:</strong> [생성형 AI(generative AI, GenAI)](/aws-ai-study/glossary/#generative-ai) Lens 세부 심화 확인 필요. | [요구사항에서 모델·배포·평가를 함께 결정](#g01-요구사항에서-모델배포평가를-함께-결정) /[IAM 인증과 인가](/aws-ai-study/sup-common-018/),[Converse 요청과 스트림](/aws-ai-study/sup-common-024/) |
 
 #### 공식 작업 1.2의 선택 조건
 
 | 공식 기술 | 판단과 적용 조건 | 연결 해설 |
 |---|---|---|
-| 1.2.1 | 같은 평가 세트에서 품질·지연·비용·제약을 비교한다. | [요구사항에서 모델·배포·평가를 함께 결정](#g01-요구사항에서-모델배포평가를-함께-결정) /[모델 평가와 RAG 평가](/aws-ai-study/sup-common-007/),[평가자 지표의 의미](/aws-ai-study/sup-common-038/) |
-| 1.2.2 | 라우팅 설정과 호출 어댑터를 앱 로직에서 분리하고 스키마 호환성을 검증한다. <strong>구현 시 확인:</strong> 구성 배포 API별 세부 확인 필요. | [모델 교체·복원력·버전 수명주기](#g02-모델-교체복원력버전-수명주기) /[Converse 요청과 스트림](/aws-ai-study/sup-common-024/),[지능형 모델 라우팅](/aws-ai-study/sup-common-039/),[AWS AppConfig 구성 배포](/aws-ai-study/sup-common-040/) |
-| 1.2.3 | 장애 감지·한정 재시도·회로 차단·허용된 폴백을 구분한다. | [모델 교체·복원력·버전 수명주기](#g02-모델-교체복원력버전-수명주기) /[교차 리전 추론](/aws-ai-study/sup-common-023/),[Step Functions 오류 처리](/aws-ai-study/sup-common-025/) |
-| 1.2.4 | 모델·어댑터·평가·승인·배포 버전을 추적하고 롤백 경로를 둔다. <strong>구현 시 확인:</strong> LoRA/훈련 설정 모델별 호스팅 확인 필요. | [모델 교체·복원력·버전 수명주기](#g02-모델-교체복원력버전-수명주기) /[모델 사용자 지정](/aws-ai-study/sup-common-013/),[Model Registry](/aws-ai-study/sup-common-027/),[미세 조정과 하이퍼파라미터](/aws-ai-study/sup-common-042/) |
+| 1.2.1 | 동일한 평가 세트(evaluation set)에서 모델별 품질·지연 시간(latency)·비용과 제약을 비교한다. | [요구사항에서 모델·배포·평가를 함께 결정](#g01-요구사항에서-모델배포평가를-함께-결정) /[모델 평가와 RAG 평가](/aws-ai-study/sup-common-007/),[평가자 지표의 의미](/aws-ai-study/sup-common-038/) |
+| 1.2.2 | 라우팅(routing) 설정과 호출 어댑터(adapter)를 업무 코드에서 분리하고 요청·응답 스키마(schema)의 호환성을 확인한다. <strong>구현 시 확인:</strong> 구성 배포 API별 세부 확인 필요. | [모델 교체·복원력·버전 수명주기](#g02-모델-교체복원력버전-수명주기) /[Converse 요청과 스트림](/aws-ai-study/sup-common-024/),[지능형 모델 라우팅](/aws-ai-study/sup-common-039/),[AWS AppConfig 구성 배포](/aws-ai-study/sup-common-040/) |
+| 1.2.3 | 장애 감지, 제한된 재시도(retry), 회로 차단(circuit breaking), 허용된 대체 경로(fallback)의 역할을 구분한다. | [모델 교체·복원력·버전 수명주기](#g02-모델-교체복원력버전-수명주기) /[교차 리전 추론](/aws-ai-study/sup-common-023/),[Step Functions 오류 처리](/aws-ai-study/sup-common-025/) |
+| 1.2.4 | 모델·어댑터(adapter)·평가·승인·배포 버전을 추적하고 호환되는 이전 구성으로 되돌릴 롤백(rollback) 방법을 정한다. <strong>구현 시 확인:</strong> LoRA/훈련 설정 모델별 호스팅 확인 필요. | [모델 교체·복원력·버전 수명주기](#g02-모델-교체복원력버전-수명주기) /[모델 사용자 지정](/aws-ai-study/sup-common-013/),[Model Registry](/aws-ai-study/sup-common-027/),[미세 조정과 하이퍼파라미터](/aws-ai-study/sup-common-042/) |
 
 #### 공식 작업 1.3의 선택 조건
 
 | 공식 기술 | 판단과 적용 조건 | 연결 해설 |
 |---|---|---|
-| 1.3.1 | 누락·중복·스키마·최신성 검사를 정의하고 실패 데이터를 격리한다. | [입력 데이터 계약과 품질 검사](#g03-입력-데이터-계약과-품질-검사) /[Glue Data Quality](/aws-ai-study/sup-common-030/) |
-| 1.3.2 | 텍스트·음성·영상의 변환 오류와 원문 매핑을 유지한다. <strong>구현 시 확인:</strong> Processing 세부 확인 필요. | [입력 데이터 계약과 품질 검사](#g03-입력-데이터-계약과-품질-검사) /[Transcribe 입력·출력과 운영 방식](/aws-ai-study/sup-aif-d1-004/),[청킹의 설계 절충](/aws-ai-study/sup-common-021/) |
-| 1.3.3 | 모델별 요청 role/content/MIME/필수 필드를 검증한다. | [입력 데이터 계약과 품질 검사](#g03-입력-데이터-계약과-품질-검사) /[Converse 요청과 스트림](/aws-ai-study/sup-common-024/) |
-| 1.3.4 | 정규화·개체 추출로 입력 품질을 높이되 원래 의미·수치를 훼손하지 않는다. | [입력 데이터 계약과 품질 검사](#g03-입력-데이터-계약과-품질-검사) /[Comprehend 분석과 사용자 지정](/aws-ai-study/sup-aif-d1-006/),[Glue Data Quality](/aws-ai-study/sup-common-030/) |
+| 1.3.1 | 데이터 누락·중복·스키마(schema)·최신성 검사를 정의하고 검사에 실패한 데이터를 격리한다. | [입력 데이터 계약과 품질 검사](#g03-입력-데이터-계약과-품질-검사) /[Glue Data Quality](/aws-ai-study/sup-common-030/) |
+| 1.3.2 | 텍스트·음성·영상의 변환(transformation) 오류를 기록하고 변환 결과가 원문의 어느 부분인지 연결한다. <strong>구현 시 확인:</strong> Processing 세부 확인 필요. | [입력 데이터 계약과 품질 검사](#g03-입력-데이터-계약과-품질-검사) /[Transcribe 입력·출력과 운영 방식](/aws-ai-study/sup-aif-d1-004/),[청킹의 설계 절충](/aws-ai-study/sup-common-021/) |
+| 1.3.3 | 모델별 요청에서 역할(role), 콘텐츠(content), MIME 유형과 필수 필드를 검증한다. | [입력 데이터 계약과 품질 검사](#g03-입력-데이터-계약과-품질-검사) /[Converse 요청과 스트림](/aws-ai-study/sup-common-024/) |
+| 1.3.4 | 정규화(normalization)와 개체 추출(entity extraction)로 입력을 정리하되 원래 의미와 수치를 보존한다. | [입력 데이터 계약과 품질 검사](#g03-입력-데이터-계약과-품질-검사) /[Comprehend 분석과 사용자 지정](/aws-ai-study/sup-aif-d1-006/),[Glue Data Quality](/aws-ai-study/sup-common-030/) |
 
 #### 공식 작업 1.4의 선택 조건
 
 | 공식 기술 | 판단과 적용 조건 | 연결 해설 |
 |---|---|---|
-| 1.4.1 | 벡터·문서·메타데이터의 저장 계약과 접근 패턴을 맞춘다. <strong>구현 시 확인:</strong> DB 별 엔진 구조 심화 확인 필요. | [벡터 저장소·메타데이터·동기화](#g04-벡터-저장소메타데이터동기화) /[RAG 내부 흐름](/aws-ai-study/sup-common-003/),[검색 필터·리랭킹·질의 분해](/aws-ai-study/sup-common-022/) |
-| 1.4.2 | 문서 버전·소유자·시각·도메인을 일관된 타입으로 수집한다. | [벡터 저장소·메타데이터·동기화](#g04-벡터-저장소메타데이터동기화) /[검색 필터·리랭킹·질의 분해](/aws-ai-study/sup-common-022/),[Knowledge Bases 동기화](/aws-ai-study/sup-common-028/) |
-| 1.4.3 | 분할·다중 인덱스는 규모·격리와 쿼리 비용의 절충이다. <strong>구현 시 확인:</strong> 샤드 선택 공식 근거 부하별 최적값은 미확정. | [벡터 저장소·메타데이터·동기화](#g04-벡터-저장소메타데이터동기화) /[OpenSearch 샤드 선택](/aws-ai-study/sup-common-043/) |
-| 1.4.4 | 커넥터 인증·형식·원문 ID·권한·오류를 데이터 계약에 포함한다. <strong>구현 시 확인:</strong> 커넥터별 ACL 확인 필요. | [벡터 저장소·메타데이터·동기화](#g04-벡터-저장소메타데이터동기화) /[Knowledge Bases 동기화](/aws-ai-study/sup-common-028/) |
-| 1.4.5 | 증분 갱신·삭제·메타데이터 변경을 실제 색인 상태까지 추적한다. | [벡터 저장소·메타데이터·동기화](#g04-벡터-저장소메타데이터동기화) /[Knowledge Bases 동기화](/aws-ai-study/sup-common-028/) |
+| 1.4.1 | 벡터(vector)·문서·메타데이터(metadata)를 어떤 형식으로 연결해 저장할지 정하고 실제 접근 패턴에 맞춘다. <strong>구현 시 확인:</strong> DB 별 엔진 구조 심화 확인 필요. | [벡터 저장소·메타데이터·동기화](#g04-벡터-저장소메타데이터동기화) /[RAG 내부 흐름](/aws-ai-study/sup-common-003/),[검색 필터·리랭킹·질의 분해](/aws-ai-study/sup-common-022/) |
+| 1.4.2 | 문서 버전·소유자·시각·도메인의 메타데이터(metadata)를 일관된 자료형(data type)으로 수집한다. | [벡터 저장소·메타데이터·동기화](#g04-벡터-저장소메타데이터동기화) /[검색 필터·리랭킹·질의 분해](/aws-ai-study/sup-common-022/),[Knowledge Bases 동기화](/aws-ai-study/sup-common-028/) |
+| 1.4.3 | 샤딩(sharding)과 다중 인덱스(multiple indexes)는 규모 확장·격리에 유용하지만 질의 비용도 늘 수 있으므로 함께 비교한다. <strong>구현 시 확인:</strong> 샤드 선택 공식 근거 부하별 최적값은 미확정. | [벡터 저장소·메타데이터·동기화](#g04-벡터-저장소메타데이터동기화) /[OpenSearch 샤드 선택](/aws-ai-study/sup-common-043/) |
+| 1.4.4 | 커넥터(connector)가 데이터를 가져올 때 인증(authentication), 입력 형식, 원문 ID, 접근 권한과 오류 처리 방법을 명확히 정한다. <strong>구현 시 확인:</strong> 커넥터별 ACL 확인 필요. | [벡터 저장소·메타데이터·동기화](#g04-벡터-저장소메타데이터동기화) /[Knowledge Bases 동기화](/aws-ai-study/sup-common-028/) |
+| 1.4.5 | 증분 갱신(incremental update), 삭제, 메타데이터(metadata) 변경이 실제 색인(index)에 반영됐는지 추적한다. | [벡터 저장소·메타데이터·동기화](#g04-벡터-저장소메타데이터동기화) /[Knowledge Bases 동기화](/aws-ai-study/sup-common-028/) |
 
 #### 공식 작업 1.5의 선택 조건
 
 | 공식 기술 | 판단과 적용 조건 | 연결 해설 |
 |---|---|---|
-| 1.5.1 | 경계 문맥·정확성·비용에 맞춰 고정·계층·의미 청킹을 비교한다. | [검색·청킹·리랭킹·질의 분해](#g05-검색청킹리랭킹질의-분해) /[청킹의 설계 절충](/aws-ai-study/sup-common-021/) |
-| 1.5.2 | 임베딩의 언어·도메인·차원·색인 호환성·비용을 확인한다. <strong>구현 시 확인:</strong> 모델별 벤치마크 확인 필요. | [검색·청킹·리랭킹·질의 분해](#g05-검색청킹리랭킹질의-분해) /[RAG 내부 흐름](/aws-ai-study/sup-common-003/),[청킹의 설계 절충](/aws-ai-study/sup-common-021/) |
-| 1.5.3 | 벡터 엔진·차원·거리·메타데이터 조건을 검색 구성과 일치시킨다. <strong>구현 시 확인:</strong> pgvector 구체 튜닝 확인 필요. | [벡터 저장소·메타데이터·동기화](#g04-벡터-저장소메타데이터동기화) ·[검색 품질](/aws-ai-study/aip-domain-1/#15-검색-품질을-단계별로-진단하기) /[검색 필터·리랭킹·질의 분해](/aws-ai-study/sup-common-022/) |
-| 1.5.4 | 하이브리드로 후보를 찾고 리랭커로 재정렬한다. 단계별 성능을 분리한다. | [검색·청킹·리랭킹·질의 분해](#g05-검색청킹리랭킹질의-분해) /[검색 필터·리랭킹·질의 분해](/aws-ai-study/sup-common-022/) |
-| 1.5.5 | 복합 질문을 분해하되 의미 변형과 호출 증가를 평가한다. | [검색·청킹·리랭킹·질의 분해](#g05-검색청킹리랭킹질의-분해) /[검색 필터·리랭킹·질의 분해](/aws-ai-study/sup-common-022/) |
-| 1.5.6 | 함수/모델 컨텍스트 프로토콜(Model Context Protocol, MCP) 검색 계약을 표준화하되 [인가(authorization)](/aws-ai-study/glossary/#authorization)를 별도 적용한다. | [검색·청킹·리랭킹·질의 분해](#g05-검색청킹리랭킹질의-분해) /[AgentCore Gateway](/aws-ai-study/sup-common-026/),[도구 실행 책임](/aws-ai-study/sup-common-032/) |
+| 1.5.1 | 고정 크기·계층형·시맨틱 청킹(fixed-size/hierarchical/semantic chunking)을 비교해 예외 조건과 문맥을 보존하고 정확성·비용 요구에 맞춘다. | [검색·청킹·리랭킹·질의 분해](#g05-검색청킹리랭킹질의-분해) /[청킹의 설계 절충](/aws-ai-study/sup-common-021/) |
+| 1.5.2 | 임베딩(embedding)의 언어·도메인·차원(dimension)·색인 호환성과 비용을 확인한다. <strong>구현 시 확인:</strong> 모델별 벤치마크 확인 필요. | [검색·청킹·리랭킹·질의 분해](#g05-검색청킹리랭킹질의-분해) /[RAG 내부 흐름](/aws-ai-study/sup-common-003/),[청킹의 설계 절충](/aws-ai-study/sup-common-021/) |
+| 1.5.3 | 벡터(vector) 엔진·차원·거리 척도(distance metric)·메타데이터 조건을 검색 구성과 일치시킨다. <strong>구현 시 확인:</strong> pgvector 구체 튜닝 확인 필요. | [벡터 저장소·메타데이터·동기화](#g04-벡터-저장소메타데이터동기화) ·[검색 품질](/aws-ai-study/aip-domain-1/#15-검색-품질을-단계별로-진단하기) /[검색 필터·리랭킹·질의 분해](/aws-ai-study/sup-common-022/) |
+| 1.5.4 | 하이브리드 검색(hybrid search)으로 후보를 찾고 리랭커(reranker)로 순서를 다시 매긴다. 검색과 재정렬의 성능을 따로 측정한다. | [검색·청킹·리랭킹·질의 분해](#g05-검색청킹리랭킹질의-분해) /[검색 필터·리랭킹·질의 분해](/aws-ai-study/sup-common-022/) |
+| 1.5.5 | 질의 분해(query decomposition)로 복합 질문을 나누되 원래 의미가 달라지거나 호출이 늘어나는 영향을 평가한다. | [검색·청킹·리랭킹·질의 분해](#g05-검색청킹리랭킹질의-분해) /[검색 필터·리랭킹·질의 분해](/aws-ai-study/sup-common-022/) |
+| 1.5.6 | 함수 또는 모델 컨텍스트 프로토콜(Model Context Protocol, MCP)의 검색 입출력을 표준화하고 [인가(authorization)](/aws-ai-study/glossary/#authorization)는 별도로 적용한다. | [검색·청킹·리랭킹·질의 분해](#g05-검색청킹리랭킹질의-분해) /[AgentCore Gateway](/aws-ai-study/sup-common-026/),[도구 실행 책임](/aws-ai-study/sup-common-032/) |
 
 #### 공식 작업 1.6의 선택 조건
 
 | 공식 기술 | 판단과 적용 조건 | 연결 해설 |
 |---|---|---|
-| 1.6.1 | 역할·출력 형식·금지 행동과 결정적 검증을 함께 설계한다. | [프롬프트·대화·변경 통제](#g06-프롬프트대화변경-통제) /[프롬프트 구성과 퓨샷](/aws-ai-study/sup-common-014/),[AgentCore 정책](/aws-ai-study/sup-common-036/) |
-| 1.6.2 | 대화 이력·요약·영속 상태를 분리하고 세션을 격리한다. <strong>구현 시 확인:</strong> TTL 하위본문·구현 확인 필요. | [프롬프트·대화·변경 통제](#g06-프롬프트대화변경-통제) /[Converse 요청과 스트림](/aws-ai-study/sup-common-024/),[AgentCore 메모리](/aws-ai-study/sup-common-033/),[DynamoDB TTL과 실제 삭제 시점](/aws-ai-study/sup-aip-d1-001/) |
-| 1.6.3 | 프롬프트 저장·승인·배포·사용 로그를 버전으로 연결한다. <strong>구현 시 확인:</strong> 승인 시스템별 세부 확인 필요; 버전·배포 개요 보충만. | [프롬프트·대화·변경 통제](#g06-프롬프트대화변경-통제) /[프롬프트 관리](/aws-ai-study/sup-common-008/),[모델 호출 로깅](/aws-ai-study/sup-common-012/),[프롬프트 버전과 배포 승인 구분](/aws-ai-study/sup-aip-d1-002/) |
-| 1.6.4 | 스키마·엣지 케이스·회귀를 자동 평가 조건으로 정한다. | [프롬프트·대화·변경 통제](#g06-프롬프트대화변경-통제) /[Step Functions 오류 처리](/aws-ai-study/sup-common-025/),[평가자 지표의 의미](/aws-ai-study/sup-common-038/) |
-| 1.6.5 | 실패 유형별로 지침·예시·문맥을 수정하고 같은 테스트로 비교한다. | [프롬프트·대화·변경 통제](#g06-프롬프트대화변경-통제) /[프롬프트 구성과 퓨샷](/aws-ai-study/sup-common-014/),[평가자 지표의 의미](/aws-ai-study/sup-common-038/) |
-| 1.6.6 | 체인 단계별 입출력·조건 분기·오류 전파·재사용을 정의한다. <strong>구현 시 확인:</strong> 버전·별칭 개별 노드 스키마 확인 필요. | [프롬프트·대화·변경 통제](#g06-프롬프트대화변경-통제) /[Step Functions 오류 처리](/aws-ai-study/sup-common-025/),[Flows 버전과 별칭](/aws-ai-study/sup-common-041/) |
+| 1.6.1 | 프롬프트(prompt)에 역할·출력 형식·금지 행동을 명시하고 정해진 규칙으로 확인하는 결정적 검증(deterministic validation)을 함께 설계한다. | [프롬프트·대화·변경 통제](#g06-프롬프트대화변경-통제) /[프롬프트 구성과 퓨샷](/aws-ai-study/sup-common-014/),[AgentCore 정책](/aws-ai-study/sup-common-036/) |
+| 1.6.2 | 대화 이력(conversation history)·요약(summary)·영속 상태(persistent state)를 구분하고 세션(session)을 격리한다. <strong>구현 시 확인:</strong> TTL 하위본문·구현 확인 필요. | [프롬프트·대화·변경 통제](#g06-프롬프트대화변경-통제) /[Converse 요청과 스트림](/aws-ai-study/sup-common-024/),[AgentCore 메모리](/aws-ai-study/sup-common-033/),[DynamoDB TTL과 실제 삭제 시점](/aws-ai-study/sup-aip-d1-001/) |
+| 1.6.3 | 프롬프트(prompt)의 저장·승인·배포·사용 로그(logs)를 버전(version)으로 연결한다. <strong>구현 시 확인:</strong> 승인 시스템별 세부 확인 필요; 버전·배포 개요 보충만. | [프롬프트·대화·변경 통제](#g06-프롬프트대화변경-통제) /[프롬프트 관리](/aws-ai-study/sup-common-008/),[모델 호출 로깅](/aws-ai-study/sup-common-012/),[프롬프트 버전과 배포 승인 구분](/aws-ai-study/sup-aip-d1-002/) |
+| 1.6.4 | 스키마(schema), 경계 사례(edge case), 회귀(regression)를 자동 평가의 검사 항목으로 정한다. | [프롬프트·대화·변경 통제](#g06-프롬프트대화변경-통제) /[Step Functions 오류 처리](/aws-ai-study/sup-common-025/),[평가자 지표의 의미](/aws-ai-study/sup-common-038/) |
+| 1.6.5 | 실패 유형에 맞춰 지침(instruction)·예시(example)·문맥(context)을 수정하고 동일한 테스트로 개선 여부를 비교한다. | [프롬프트·대화·변경 통제](#g06-프롬프트대화변경-통제) /[프롬프트 구성과 퓨샷](/aws-ai-study/sup-common-014/),[평가자 지표의 의미](/aws-ai-study/sup-common-038/) |
+| 1.6.6 | 프롬프트 체인(prompt chain)의 단계별 입출력, 조건 분기, 오류 전파와 재사용 방법을 정한다. <strong>구현 시 확인:</strong> 버전·별칭 개별 노드 스키마 확인 필요. | [프롬프트·대화·변경 통제](#g06-프롬프트대화변경-통제) /[Step Functions 오류 처리](/aws-ai-study/sup-common-025/),[Flows 버전과 별칭](/aws-ai-study/sup-common-041/) |
 
 ## 영역 2 — 에이전트 실행·배포·기업 연계
 
@@ -122,7 +123,7 @@ title: "AIP-C01 기술별 심화 — 98개 기술과 독립 설계 판단"
 <a id="에이전트의-행동과-상태를-통제-에이전트의-행동과-상태를-통제" aria-hidden="true"></a>
 ### 에이전트의 행동과 상태를 통제
 
-실제 [공식 출처 AIP D2](/aws-ai-study/references/#aip-d2)과 [AIP-C01 영역 2 — 에이전트·배포·기업 시스템 통합](/aws-ai-study/aip-domain-2/) 대조. 프레임워크별 SDK 잔여는 개별 셀에 유지한다.
+에이전트(agent)의 실행 과정은 [공식 출처 AIP D2](/aws-ai-study/references/#aip-d2)와 [AIP-C01 영역 2 — 에이전트·배포·기업 시스템 통합](/aws-ai-study/aip-domain-2/)에서 이어서 읽는다. 프레임워크(framework)별 SDK 구현에서 추가로 확인할 조건은 각 기술 행에 표시했다.
 
 모델이 도구 호출을 제안하는 것과 도구가 실제로 성공한 것은 다르다. 클라이언트 측 도구 사용에서는 앱이 함수명·인수 스키마·권한·허용값을 검증하고 실행한 결과를 다시 모델에 전달한다. 서버 측 모드는 해당 API/모델 및 등록 방식 조건을 확인한다. MCP 도구를 추가했다고 검증·승인 책임이 사라지지 않는다. 입력으로 받은 외부 문서·도구 결과를 실행 지시로 승격하지 않는다. [AgentCore Gateway](/aws-ai-study/sup-common-026/)/[도구 실행 책임](/aws-ai-study/sup-common-032/)/[AgentCore 정책](/aws-ai-study/sup-common-036/)
 
@@ -144,7 +145,7 @@ Bedrock 호출 앱과 모델 가중치를 직접 호스팅하는 서버는 다�
 
 실제 D2 2.3~2.5 강좌의 설명을 [AIP-C01 영역 2 — 에이전트·배포·기업 시스템 통합](/aws-ai-study/aip-domain-2/#d2-25)에 연결했다. [API 키·사용량 계획은 인증·인가와 엄격한 비용 상한이 아니다](/aws-ai-study/sup-aip-d2-001/)·[Amazon Verified Permissions의 정책 평가와 애플리케이션의 집행 책임](/aws-ai-study/sup-aip-d2-002/)·[AWS Outposts 로컬 실행과 리전 서비스 연결을 구분하기](/aws-ai-study/sup-aip-d2-004/)의 제품 경계를 통합한다. 2.5의 API/UI/업무·개발보조·고급에이전트·문제해결 6 기술은 아래 개별 앵커로 연결하며 SDK·지원표 잔여는 그대로다.
 
-동기는 즉시 결과, 비동기는 접수 ID와 이후 결과 조회·통지, 스트리밍은 생성되는 일부 결과의 전달이다. 비동기와 스트리밍은 동의어가 아니다. ConverseStream에서는 블록 인덱스별 delta를 조합하고 messageStop의 이유 및 마지막 usage/metrics를 확인한다. 텍스트 일부가 도착한 뒤 연결이 끊긴 것을 완전한 성공으로 기록하지 않는다. 도구의 JSON 조각은 완결·검증 전에 실행하지 않는다. [Converse 요청과 스트림](/aws-ai-study/sup-common-024/)
+동기(synchronous) 방식은 호출자가 결과를 기다리고, 비동기(asynchronous) 방식은 먼저 접수 ID를 받은 뒤 결과를 조회하거나 통지받는다. 스트리밍(streaming)은 생성 중인 응답을 나누어 전달한다. 비동기와 스트리밍은 동의어가 아니다. ConverseStream에서는 블록 인덱스별 delta를 조합하고 messageStop의 이유 및 마지막 usage/metrics를 확인한다. 텍스트 일부가 도착한 뒤 연결이 끊긴 것을 완전한 성공으로 기록하지 않는다. 도구의 JSON 조각은 완결·검증 전에 실행하지 않는다. [Converse 요청과 스트림](/aws-ai-study/sup-common-024/)
 
 오류는 인증·인가, 잘못된 요청, 할당량·일시 장애, 시간 초과, 의미적 품질 실패로 나눈다. 형식 오류를 지수 백오프로 반복해도 고쳐지지 않는다. 재시도 횟수·지연 상한·지터를 정하고 실패 시 사용자가 알 수 있는 상태를 남긴다. 기업 연계에서는 API 계약·이벤트 ID·중복 처리·데이터 동기화·최소 권한이 필요하다. 지속적 통합·전달(continuous integration /continuous delivery, CI/CD)는 코드만이 아니라 모델·프롬프트·도구 스키마·평가 세트를 함께 검사하고 배포 게이트와 롤백을 둔다. [IAM 인증과 인가](/aws-ai-study/sup-common-018/)/[Step Functions 오류 처리](/aws-ai-study/sup-common-025/)/[Model Registry](/aws-ai-study/sup-common-027/)
 
@@ -153,51 +154,51 @@ Bedrock 호출 앱과 모델 가중치를 직접 호스팅하는 서버는 다�
 
 | 공식 기술 | 판단과 적용 조건 | 연결 해설 |
 |---|---|---|
-| 2.1.1 | 단기·장기 메모리와 작업 상태를 구분하고 다중 에이전트의 소유권을 정한다. <strong>구현 시 확인:</strong> Strands/Agent Squad 코드 심화 확인 필요. | [에이전트의 행동과 상태를 통제](#g07-에이전트의-행동과-상태를-통제) /[AgentCore 구성요소와 MCP](/aws-ai-study/sup-common-020/),[AgentCore 메모리](/aws-ai-study/sup-common-033/)  /[D2 상세](/aws-ai-study/aip-domain-2/#21-에이전트의-자율성보다-실행-계약을-먼저-설계하기) |
-| 2.1.2 | 문제 분해 → 도구 실행 → 관찰 → 다음 행동 루프를 검증 가능한 단계로 설계한다. <strong>구현 시 확인:</strong> ReAct 프레임워크별 심화 확인 필요. | [에이전트의 행동과 상태를 통제](#g07-에이전트의-행동과-상태를-통제) /[Step Functions 오류 처리](/aws-ai-study/sup-common-025/),[도구 실행 책임](/aws-ai-study/sup-common-032/)  /[D2 상세](/aws-ai-study/aip-domain-2/#21-에이전트의-자율성보다-실행-계약을-먼저-설계하기) |
-| 2.1.3 | 반복·시간·비용·도구 권한 상한과 오류 시 중지 조건을 둔다. | [에이전트의 행동과 상태를 통제](#g07-에이전트의-행동과-상태를-통제) /[Step Functions 오류 처리](/aws-ai-study/sup-common-025/),[AgentCore 정책](/aws-ai-study/sup-common-036/)  /[D2 상세](/aws-ai-study/aip-domain-2/#21-에이전트의-자율성보다-실행-계약을-먼저-설계하기) |
-| 2.1.4 | 전문 모델의 역할과 결과 집계·충돌 해결을 정한다. 모두 병렬 호출하면 비용이 늘어난다. <strong>구현 시 확인:</strong> 앙상블 상세 확인 필요. | [에이전트의 행동과 상태를 통제](#g07-에이전트의-행동과-상태를-통제) ·[모델 배포](/aws-ai-study/aip-domain-2/#22-모델-배포는-메모리지연수요를-함께-맞추는-일) /[지능형 모델 라우팅](/aws-ai-study/sup-common-039/)  /[D2 상세](/aws-ai-study/aip-domain-2/#21-에이전트의-자율성보다-실행-계약을-먼저-설계하기) |
-| 2.1.5 | 고위험 행동 전에 사람 승인, 승인 만료·거절·결과 상태를 관리한다. <strong>구현 시 확인:</strong> 콜백 구현별 심화 확인 필요. | [에이전트의 행동과 상태를 통제](#g07-에이전트의-행동과-상태를-통제) /[Step Functions 오류 처리](/aws-ai-study/sup-common-025/),[AgentCore 정책](/aws-ai-study/sup-common-036/)  /[D2 상세](/aws-ai-study/aip-domain-2/#21-에이전트의-자율성보다-실행-계약을-먼저-설계하기) |
-| 2.1.6 | 함수 정의·인수·범위·오류를 검증하고 실행 결과를 모델에 반환한다. | [에이전트의 행동과 상태를 통제](#g07-에이전트의-행동과-상태를-통제) /[도구 실행 책임](/aws-ai-study/sup-common-032/)  /[D2 상세](/aws-ai-study/aip-domain-2/#21-에이전트의-자율성보다-실행-계약을-먼저-설계하기) |
-| 2.1.7 | MCP 도구 계약과 인증을 분리하고 짧은 무상태 작업·장기 서버의 배포 요구를 비교한다. <strong>구현 시 확인:</strong> Lambda/ECS MCP 세부 확인 필요. | [에이전트의 행동과 상태를 통제](#g07-에이전트의-행동과-상태를-통제) /[AgentCore Gateway](/aws-ai-study/sup-common-026/)  /[D2 상세](/aws-ai-study/aip-domain-2/#21-에이전트의-자율성보다-실행-계약을-먼저-설계하기) |
+| 2.1.1 | 단기·장기 메모리(short-term/long-term memory)와 작업 상태(task state)를 구분하고 다중 에이전트(multi-agent)에서 누가 상태를 관리하는지 정한다. <strong>구현 시 확인:</strong> Strands/Agent Squad 코드 심화 확인 필요. | [에이전트의 행동과 상태를 통제](#g07-에이전트의-행동과-상태를-통제) /[AgentCore 구성요소와 MCP](/aws-ai-study/sup-common-020/),[AgentCore 메모리](/aws-ai-study/sup-common-033/)  /[D2 상세](/aws-ai-study/aip-domain-2/#21-에이전트의-자율성보다-실행-계약을-먼저-설계하기) |
+| 2.1.2 | ReAct의 문제 분해·도구 실행(tool execution)·결과 관찰(observation)·다음 행동 선택을 각각 검증 가능한 단계로 만든다. <strong>구현 시 확인:</strong> ReAct 프레임워크별 심화 확인 필요. | [에이전트의 행동과 상태를 통제](#g07-에이전트의-행동과-상태를-통제) /[Step Functions 오류 처리](/aws-ai-study/sup-common-025/),[도구 실행 책임](/aws-ai-study/sup-common-032/)  /[D2 상세](/aws-ai-study/aip-domain-2/#21-에이전트의-자율성보다-실행-계약을-먼저-설계하기) |
+| 2.1.3 | 에이전트(agent)의 반복 횟수·실행 시간·비용·도구 권한을 제한하고 오류가 나면 언제 중지할지 정한다. | [에이전트의 행동과 상태를 통제](#g07-에이전트의-행동과-상태를-통제) /[Step Functions 오류 처리](/aws-ai-study/sup-common-025/),[AgentCore 정책](/aws-ai-study/sup-common-036/)  /[D2 상세](/aws-ai-study/aip-domain-2/#21-에이전트의-자율성보다-실행-계약을-먼저-설계하기) |
+| 2.1.4 | 전문 모델(specialized model)의 역할, 결과 집계(aggregation)와 충돌 해결 방법을 정한다. 모두 병렬 호출하면 비용이 늘어난다. <strong>구현 시 확인:</strong> 앙상블 상세 확인 필요. | [에이전트의 행동과 상태를 통제](#g07-에이전트의-행동과-상태를-통제) ·[모델 배포](/aws-ai-study/aip-domain-2/#22-모델-배포는-메모리지연수요를-함께-맞추는-일) /[지능형 모델 라우팅](/aws-ai-study/sup-common-039/)  /[D2 상세](/aws-ai-study/aip-domain-2/#21-에이전트의-자율성보다-실행-계약을-먼저-설계하기) |
+| 2.1.5 | 고위험 행동 전에 사람 승인(human approval)을 받고, 승인 만료·거절과 실제 실행 결과를 구분해 관리한다. <strong>구현 시 확인:</strong> 콜백 구현별 심화 확인 필요. | [에이전트의 행동과 상태를 통제](#g07-에이전트의-행동과-상태를-통제) /[Step Functions 오류 처리](/aws-ai-study/sup-common-025/),[AgentCore 정책](/aws-ai-study/sup-common-036/)  /[D2 상세](/aws-ai-study/aip-domain-2/#21-에이전트의-자율성보다-실행-계약을-먼저-설계하기) |
+| 2.1.6 | 도구(tool)의 함수 정의, 인수(arguments)의 형식과 범위, 오류를 검증하고 실행 결과를 모델에 반환한다. | [에이전트의 행동과 상태를 통제](#g07-에이전트의-행동과-상태를-통제) /[도구 실행 책임](/aws-ai-study/sup-common-032/)  /[D2 상세](/aws-ai-study/aip-domain-2/#21-에이전트의-자율성보다-실행-계약을-먼저-설계하기) |
+| 2.1.7 | MCP 도구의 입출력 명세와 인증(authentication)을 분리하고, 짧은 무상태(stateless) 작업과 장기 실행 서버의 배포 조건을 비교한다. <strong>구현 시 확인:</strong> Lambda/ECS MCP 세부 확인 필요. | [에이전트의 행동과 상태를 통제](#g07-에이전트의-행동과-상태를-통제) /[AgentCore Gateway](/aws-ai-study/sup-common-026/)  /[D2 상세](/aws-ai-study/aip-domain-2/#21-에이전트의-자율성보다-실행-계약을-먼저-설계하기) |
 
 #### 공식 작업 2.2의 선택 조건
 
 | 공식 기술 | 판단과 적용 조건 | 연결 해설 |
 |---|---|---|
-| 2.2.1 | 관리형 호출과 직접 호스팅을 구분하고 변동 부하·고정 용량 비용을 평가한다. | [배포·메모리·용량의 선택](#g08-배포메모리용량의-선택) /[교차 리전 추론](/aws-ai-study/sup-common-023/),[대규모 모델 호스팅](/aws-ai-study/sup-common-031/)  /[D2 상세](/aws-ai-study/aip-domain-2/#22-모델-배포는-메모리지연수요를-함께-맞추는-일) |
-| 2.2.2 | 다운로드·시작·GPU 메모리·생성 [처리량(throughput)](/aws-ai-study/glossary/#throughput) 병목을 구분한다. <strong>구현 시 확인:</strong> GPU 병렬화 세부 확인 필요. | [배포·메모리·용량의 선택](#g08-배포메모리용량의-선택) /[대규모 모델 호스팅](/aws-ai-study/sup-common-031/)  /[D2 상세](/aws-ai-study/aip-domain-2/#22-모델-배포는-메모리지연수요를-함께-맞추는-일) |
-| 2.2.3 | 작은 모델·캐스케이드로 비용을 줄이되 품질 하한과 이중 호출을 측정한다. | [배포·메모리·용량의 선택](#g08-배포메모리용량의-선택) /[모델 사용자 지정](/aws-ai-study/sup-common-013/),[지능형 모델 라우팅](/aws-ai-study/sup-common-039/)  /[D2 상세](/aws-ai-study/aip-domain-2/#22-모델-배포는-메모리지연수요를-함께-맞추는-일) |
+| 2.2.1 | 관리형 호출(managed invocation)과 직접 호스팅(self-hosting)을 구분하고 변동 부하 및 고정 용량의 비용을 평가한다. | [배포·메모리·용량의 선택](#g08-배포메모리용량의-선택) /[교차 리전 추론](/aws-ai-study/sup-common-023/),[대규모 모델 호스팅](/aws-ai-study/sup-common-031/)  /[D2 상세](/aws-ai-study/aip-domain-2/#22-모델-배포는-메모리지연수요를-함께-맞추는-일) |
+| 2.2.2 | 모델 다운로드·시작·GPU 메모리와 생성 [처리량(throughput)](/aws-ai-study/glossary/#throughput)의 병목(bottleneck)을 구분한다. <strong>구현 시 확인:</strong> GPU 병렬화 세부 확인 필요. | [배포·메모리·용량의 선택](#g08-배포메모리용량의-선택) /[대규모 모델 호스팅](/aws-ai-study/sup-common-031/)  /[D2 상세](/aws-ai-study/aip-domain-2/#22-모델-배포는-메모리지연수요를-함께-맞추는-일) |
+| 2.2.3 | 작은 모델과 캐스케이드(cascade)로 비용을 줄일 때도 최소 품질 기준을 유지하고 두 모델을 연속 호출하는 비용을 측정한다. | [배포·메모리·용량의 선택](#g08-배포메모리용량의-선택) /[모델 사용자 지정](/aws-ai-study/sup-common-013/),[지능형 모델 라우팅](/aws-ai-study/sup-common-039/)  /[D2 상세](/aws-ai-study/aip-domain-2/#22-모델-배포는-메모리지연수요를-함께-맞추는-일) |
 
 #### 공식 작업 2.3의 선택 조건
 
 | 공식 기술 | 판단과 적용 조건 | 연결 해설 |
 |---|---|---|
-| 2.3.1 | 레거시 API/이벤트를 느슨하게 연결하고 버전·중복·재동기화를 관리한다. <strong>구현 시 확인:</strong> 서비스별 이벤트 계약 확인 필요. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[Step Functions 오류 처리](/aws-ai-study/sup-common-025/),[Knowledge Bases 동기화](/aws-ai-study/sup-common-028/)  /[D2 상세](/aws-ai-study/aip-domain-2/#23-기업-통합은-데이터권한업무-상태의-연결) |
-| 2.3.2 | 웹후크 검증·이벤트 ID·비동기 처리·오류 경로를 정한다. <strong>구현 시 확인:</strong> EventBridge 상세 확인 필요. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[Step Functions 오류 처리](/aws-ai-study/sup-common-025/)  /[D2 상세](/aws-ai-study/aip-domain-2/#23-기업-통합은-데이터권한업무-상태의-연결) |
-| 2.3.3 | 사용자 인증과 도구 서비스 인증을 분리하고 역할 최소 권한을 적용한다. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[IAM 인증과 인가](/aws-ai-study/sup-common-018/),[AgentCore Gateway](/aws-ai-study/sup-common-026/)  /[D2 상세](/aws-ai-study/aip-domain-2/#23-기업-통합은-데이터권한업무-상태의-연결) |
-| 2.3.4 | 데이터 처리 위치를 유지하면서 환경 간 경로·인증·지연을 설계한다. <strong>구현 시 확인:</strong> Outposts/Wavelength 세부 확인 필요. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[PrivateLink와 네트워크 경계](/aws-ai-study/sup-common-019/),[교차 리전 추론](/aws-ai-study/sup-common-023/)  /[D2 상세](/aws-ai-study/aip-domain-2/#23-기업-통합은-데이터권한업무-상태의-연결) |
-| 2.3.5 | 중앙 게이트웨이·평가 게이트·승인·롤백을 배포 체계에 넣는다. <strong>구현 시 확인:</strong> CodePipeline/Build 세부 확인 필요. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[AgentCore Gateway](/aws-ai-study/sup-common-026/),[Model Registry](/aws-ai-study/sup-common-027/)  /[D2 상세](/aws-ai-study/aip-domain-2/#23-기업-통합은-데이터권한업무-상태의-연결) |
+| 2.3.1 | 기존 시스템(legacy system)의 API와 이벤트(event)를 느슨하게 연결하되 버전·중복 처리·재동기화를 관리한다. <strong>구현 시 확인:</strong> 서비스별 이벤트 계약 확인 필요. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[Step Functions 오류 처리](/aws-ai-study/sup-common-025/),[Knowledge Bases 동기화](/aws-ai-study/sup-common-028/)  /[D2 상세](/aws-ai-study/aip-domain-2/#23-기업-통합은-데이터권한업무-상태의-연결) |
+| 2.3.2 | 웹훅(webhook)의 원천을 검증하고 이벤트 ID, 비동기 처리(asynchronous processing), 오류 후 복구 방법을 정한다. <strong>구현 시 확인:</strong> EventBridge 상세 확인 필요. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[Step Functions 오류 처리](/aws-ai-study/sup-common-025/)  /[D2 상세](/aws-ai-study/aip-domain-2/#23-기업-통합은-데이터권한업무-상태의-연결) |
+| 2.3.3 | 사용자 인증(user authentication)과 도구 서비스의 인증을 분리하고 각 역할에 최소 권한(least privilege)을 적용한다. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[IAM 인증과 인가](/aws-ai-study/sup-common-018/),[AgentCore Gateway](/aws-ai-study/sup-common-026/)  /[D2 상세](/aws-ai-study/aip-domain-2/#23-기업-통합은-데이터권한업무-상태의-연결) |
+| 2.3.4 | 허용된 데이터 처리 위치(data residency)를 유지하면서 환경 간 연결 경로·인증(authentication)·지연 시간(latency)을 설계한다. <strong>구현 시 확인:</strong> Outposts/Wavelength 세부 확인 필요. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[PrivateLink와 네트워크 경계](/aws-ai-study/sup-common-019/),[교차 리전 추론](/aws-ai-study/sup-common-023/)  /[D2 상세](/aws-ai-study/aip-domain-2/#23-기업-통합은-데이터권한업무-상태의-연결) |
+| 2.3.5 | 배포 과정에 중앙 게이트웨이(gateway), 평가 통과 기준(evaluation gate), 승인(approval), 롤백(rollback)을 포함한다. <strong>구현 시 확인:</strong> CodePipeline/Build 세부 확인 필요. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[AgentCore Gateway](/aws-ai-study/sup-common-026/),[Model Registry](/aws-ai-study/sup-common-027/)  /[D2 상세](/aws-ai-study/aip-domain-2/#23-기업-통합은-데이터권한업무-상태의-연결) |
 
 #### 공식 작업 2.4의 선택 조건
 
 | 공식 기술 | 판단과 적용 조건 | 연결 해설 |
 |---|---|---|
-| 2.4.1 | 동기 결과와 비동기 접수·조회 계약을 나눈다. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[Converse 요청과 스트림](/aws-ai-study/sup-common-024/),[Step Functions 오류 처리](/aws-ai-study/sup-common-025/)  /[D2 상세](/aws-ai-study/aip-domain-2/#24-api의-연결-성공과-업무-완료를-구별하기) |
-| 2.4.2 | 부분 토큰 전달·취소·최종 완료를 구분하고 스트림 이벤트를 순서대로 조합한다. <strong>구현 시 확인:</strong> 프런트엔드 전송 구현 확인 필요. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[Converse 요청과 스트림](/aws-ai-study/sup-common-024/)  /[D2 상세](/aws-ai-study/aip-domain-2/#24-api의-연결-성공과-업무-완료를-구별하기) |
-| 2.4.3 | 재시도 가능 오류만 백오프·지터로 처리하고 폴백·관찰성을 연결한다. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[Step Functions 오류 처리](/aws-ai-study/sup-common-025/)  /[D2 상세](/aws-ai-study/aip-domain-2/#24-api의-연결-성공과-업무-완료를-구별하기) |
-| 2.4.4 | 정적·내용 기반·지표 기반 라우팅을 구분하고 정책으로 후보를 제한한다. | [모델 교체·복원력·버전 수명주기](#g02-모델-교체복원력버전-수명주기)/[API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[지능형 모델 라우팅](/aws-ai-study/sup-common-039/)  /[D2 상세](/aws-ai-study/aip-domain-2/#24-api의-연결-성공과-업무-완료를-구별하기) |
+| 2.4.1 | 동기(synchronous) 결과 반환과 비동기(asynchronous) 작업의 접수·상태 조회·결과 전달을 구분한다. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[Converse 요청과 스트림](/aws-ai-study/sup-common-024/),[Step Functions 오류 처리](/aws-ai-study/sup-common-025/)  /[D2 상세](/aws-ai-study/aip-domain-2/#24-api의-연결-성공과-업무-완료를-구별하기) |
+| 2.4.2 | 스트리밍(streaming)의 부분 토큰 전달, 취소와 최종 완료를 구분하고 스트림 이벤트를 순서대로 조합한다. <strong>구현 시 확인:</strong> 프런트엔드 전송 구현 확인 필요. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[Converse 요청과 스트림](/aws-ai-study/sup-common-024/)  /[D2 상세](/aws-ai-study/aip-domain-2/#24-api의-연결-성공과-업무-완료를-구별하기) |
+| 2.4.3 | 재시도(retry) 가능한 오류에만 백오프(backoff)·지터(jitter)를 적용하고 대체 경로(fallback)와 관찰성(observability)을 함께 설계한다. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[Step Functions 오류 처리](/aws-ai-study/sup-common-025/)  /[D2 상세](/aws-ai-study/aip-domain-2/#24-api의-연결-성공과-업무-완료를-구별하기) |
+| 2.4.4 | 정적 라우팅(static routing), 내용 기반·지표 기반 라우팅을 구분하고 정책(policy)으로 허용 후보를 먼저 제한한다. | [모델 교체·복원력·버전 수명주기](#g02-모델-교체복원력버전-수명주기)/[API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[지능형 모델 라우팅](/aws-ai-study/sup-common-039/)  /[D2 상세](/aws-ai-study/aip-domain-2/#24-api의-연결-성공과-업무-완료를-구별하기) |
 
 #### 공식 작업 2.5의 선택 조건
 
 | 공식 기술 | 판단과 적용 조건 | 연결 해설 |
 |---|---|---|
-| 2.5.1 | 토큰·타임아웃·부분 응답을 API 계약과 오류 코드로 표현한다. <strong>구현 시 확인:</strong> 정확 제품/API·실행 검증 확인 필요. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[Converse 요청과 스트림](/aws-ai-study/sup-common-024/),[Step Functions 오류 처리](/aws-ai-study/sup-common-025/)  /[D2 상세](/aws-ai-study/aip-domain-2/#d2-25-api) |
-| 2.5.2 | OpenAPI/스키마로 계약을 고정하고 UI는 진행·오류·완료를 구분한다. <strong>구현 시 확인:</strong> Amplify/Flows UI 세부 확인 필요; 정확 제품/API·실행 검증 확인 필요. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[AgentCore Gateway](/aws-ai-study/sup-common-026/)  /[D2 상세](/aws-ai-study/aip-domain-2/#d2-25-ui) |
-| 2.5.3 | 문서 처리의 검증·변환·추출·업무 반영 단계를 분리한다. <strong>구현 시 확인:</strong> Data Automation 전용 심화 확인 필요; 정확 제품/API·실행 검증 확인 필요. | [입력 데이터 계약과 품질 검사](#g03-입력-데이터-계약과-품질-검사)/[API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[Glue Data Quality](/aws-ai-study/sup-common-030/)  /[D2 상세](/aws-ai-study/aip-domain-2/#d2-25-business) |
-| 2.5.4 | 생성 코드를 리뷰·테스트·보안 검사하고 결과 책임은 개발 체계에 둔다. <strong>구현 시 확인:</strong> Q Developer 전용 한국어 심화 확인 필요; 정확 제품/API·실행 검증 확인 필요. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[공식 출처 안내](/aws-ai-study/references/)  /[D2 상세](/aws-ai-study/aip-domain-2/#d2-25-productivity) |
-| 2.5.5 | 프롬프트 체인과 동적 에이전트 루프의 상태·실패 경계를 구분한다. <strong>구현 시 확인:</strong> 프레임워크별 API 확인 필요; 정확 제품/API·실행 검증 확인 필요. | [프롬프트·대화·변경 통제](#g06-프롬프트대화변경-통제)/[에이전트의 행동과 상태를 통제](#g07-에이전트의-행동과-상태를-통제) /[Step Functions 오류 처리](/aws-ai-study/sup-common-025/),[도구 실행 책임](/aws-ai-study/sup-common-032/)  /[D2 상세](/aws-ai-study/aip-domain-2/#d2-25-agents) |
-| 2.5.6 | 요청 ID로 모델·검색·도구·프롬프트 버전의 증거를 연결한다. <strong>구현 시 확인:</strong> X-Ray 전용 계측 심화 확인 필요; 정확 제품/API·실행 검증 확인 필요. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[관찰성 — 지표·감사·호출 로그의 차이](/aws-ai-study/sup-common-010/),[모델 호출 로깅](/aws-ai-study/sup-common-012/)  /[D2 상세](/aws-ai-study/aip-domain-2/#d2-25-troubleshooting) |
+| 2.5.1 | 토큰(token) 사용량, 타임아웃(timeout), 부분 응답을 API의 상태·반환 형식·오류 코드로 명확히 표현한다. <strong>구현 시 확인:</strong> 정확 제품/API·실행 검증 확인 필요. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[Converse 요청과 스트림](/aws-ai-study/sup-common-024/),[Step Functions 오류 처리](/aws-ai-study/sup-common-025/)  /[D2 상세](/aws-ai-study/aip-domain-2/#d2-25-api) |
+| 2.5.2 | OpenAPI와 스키마(schema)로 요청·응답 형식을 정하고 사용자 인터페이스(UI)는 진행·오류·완료를 구별해 보여 준다. <strong>구현 시 확인:</strong> Amplify/Flows UI 세부 확인 필요; 정확 제품/API·실행 검증 확인 필요. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[AgentCore Gateway](/aws-ai-study/sup-common-026/)  /[D2 상세](/aws-ai-study/aip-domain-2/#d2-25-ui) |
+| 2.5.3 | 문서 처리(document processing)에서 검증(validation)·변환(transformation)·추출(extraction)·업무 반영을 별도 단계로 다룬다. <strong>구현 시 확인:</strong> Data Automation 전용 심화 확인 필요; 정확 제품/API·실행 검증 확인 필요. | [입력 데이터 계약과 품질 검사](#g03-입력-데이터-계약과-품질-검사)/[API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[Glue Data Quality](/aws-ai-study/sup-common-030/)  /[D2 상세](/aws-ai-study/aip-domain-2/#d2-25-business) |
+| 2.5.4 | 생성 코드를 리뷰(code review)·테스트(testing)·보안 검사(security scanning)하며, 결과 검증의 책임은 개발 체계에 둔다. <strong>구현 시 확인:</strong> Q Developer 전용 한국어 심화 확인 필요; 정확 제품/API·실행 검증 확인 필요. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[공식 출처 안내](/aws-ai-study/references/)  /[D2 상세](/aws-ai-study/aip-domain-2/#d2-25-productivity) |
+| 2.5.5 | 프롬프트 체인(prompt chain)과 동적 에이전트 루프(agent loop)가 상태를 관리하고 실패를 처리하는 방법을 구분한다. <strong>구현 시 확인:</strong> 프레임워크별 API 확인 필요; 정확 제품/API·실행 검증 확인 필요. | [프롬프트·대화·변경 통제](#g06-프롬프트대화변경-통제)/[에이전트의 행동과 상태를 통제](#g07-에이전트의-행동과-상태를-통제) /[Step Functions 오류 처리](/aws-ai-study/sup-common-025/),[도구 실행 책임](/aws-ai-study/sup-common-032/)  /[D2 상세](/aws-ai-study/aip-domain-2/#d2-25-agents) |
+| 2.5.6 | 요청 ID(request ID)로 모델·검색·도구 실행과 프롬프트 버전(prompt version)의 기록을 연결해 원인을 조사한다. <strong>구현 시 확인:</strong> X-Ray 전용 계측 심화 확인 필요; 정확 제품/API·실행 검증 확인 필요. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계) /[관찰성 — 지표·감사·호출 로그의 차이](/aws-ai-study/sup-common-010/),[모델 호출 로깅](/aws-ai-study/sup-common-012/)  /[D2 상세](/aws-ai-study/aip-domain-2/#d2-25-troubleshooting) |
 
 ## 영역 3 — 안전·개인정보·감사·책임
 
@@ -222,36 +223,36 @@ Bedrock 호출 앱과 모델 가중치를 직접 호스팅하는 서버는 다�
 
 | 공식 기술 | 판단과 적용 조건 | 연결 해설 |
 |---|---|---|
-| 3.1.1 | 모델 호출 전 입력의 유해·금지 내용과 구조를 검사한다. | [심층 방어와 권한의 분리](#g10-심층-방어와-권한의-분리) /[Guardrails의 역할과 경계](/aws-ai-study/sup-common-004/),[Converse 요청과 스트림](/aws-ai-study/sup-common-024/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-311) |
-| 3.1.2 | 사용자에게 내보내기 전 출력 필터·업무 검증을 적용한다. SQL 생성은 안전 보장이 아니다. <strong>구현 시 확인:</strong> SQL 전용 통제 심화 확인 필요. | [심층 방어와 권한의 분리](#g10-심층-방어와-권한의-분리) /[Guardrails의 역할과 경계](/aws-ai-study/sup-common-004/),[AgentCore 정책](/aws-ai-study/sup-common-036/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-312) |
-| 3.1.3 | 스키마·근거 충실도·[사실적 정확성(factual accuracy)](/aws-ai-study/glossary/#factual-accuracy)을 별도 검사한다. | [심층 방어와 권한의 분리](#g10-심층-방어와-권한의-분리) /[검색 필터·리랭킹·질의 분해](/aws-ai-study/sup-common-022/),[평가자 지표의 의미](/aws-ai-study/sup-common-038/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-313) |
-| 3.1.4 | 전처리·모델 단계·후처리·API/도구 정책을 다층 구성한다. | [심층 방어와 권한의 분리](#g10-심층-방어와-권한의-분리) /[Guardrails의 역할과 경계](/aws-ai-study/sup-common-004/),[IAM 인증과 인가](/aws-ai-study/sup-common-018/),[AgentCore 정책](/aws-ai-study/sup-common-036/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-314) |
-| 3.1.5 | 직접·문서 내 악성 지시와 탈옥 시도를 평가 세트에 포함한다. <strong>구현 시 확인:</strong> 공격별 탐지 성능 확인 필요. | [심층 방어와 권한의 분리](#g10-심층-방어와-권한의-분리) /[Guardrails의 역할과 경계](/aws-ai-study/sup-common-004/),[AgentCore 정책](/aws-ai-study/sup-common-036/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-315) |
+| 3.1.1 | 모델 호출 전에 입력 안전(input safety) 검사로 유해·금지 내용과 데이터 구조를 확인한다. | [심층 방어와 권한의 분리](#g10-심층-방어와-권한의-분리) /[Guardrails의 역할과 경계](/aws-ai-study/sup-common-004/),[Converse 요청과 스트림](/aws-ai-study/sup-common-024/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-311) |
+| 3.1.2 | 사용자에게 보여 주기 전에 출력 필터(output filter)와 업무 검증을 적용한다. SQL 생성(Text-to-SQL)만으로 실행 안전이 보장되지는 않는다. <strong>구현 시 확인:</strong> SQL 전용 통제 심화 확인 필요. | [심층 방어와 권한의 분리](#g10-심층-방어와-권한의-분리) /[Guardrails의 역할과 경계](/aws-ai-study/sup-common-004/),[AgentCore 정책](/aws-ai-study/sup-common-036/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-312) |
+| 3.1.3 | 스키마(schema), 근거 충실도(faithfulness), [사실적 정확성(factual accuracy)](/aws-ai-study/glossary/#factual-accuracy)을 각각 검사한다. | [심층 방어와 권한의 분리](#g10-심층-방어와-권한의-분리) /[검색 필터·리랭킹·질의 분해](/aws-ai-study/sup-common-022/),[평가자 지표의 의미](/aws-ai-study/sup-common-038/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-313) |
+| 3.1.4 | 전처리(preprocessing)·모델 처리·후처리(postprocessing)·API 및 도구 정책을 조합해 다층 방어(defense in depth)를 구성한다. | [심층 방어와 권한의 분리](#g10-심층-방어와-권한의-분리) /[Guardrails의 역할과 경계](/aws-ai-study/sup-common-004/),[IAM 인증과 인가](/aws-ai-study/sup-common-018/),[AgentCore 정책](/aws-ai-study/sup-common-036/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-314) |
+| 3.1.5 | 평가 세트에 직접·간접 프롬프트 인젝션(direct/indirect prompt injection)과 탈옥(jailbreak) 시도를 포함한다. <strong>구현 시 확인:</strong> 공격별 탐지 성능 확인 필요. | [심층 방어와 권한의 분리](#g10-심층-방어와-권한의-분리) /[Guardrails의 역할과 경계](/aws-ai-study/sup-common-004/),[AgentCore 정책](/aws-ai-study/sup-common-036/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-315) |
 
 #### 공식 작업 3.2의 선택 조건
 
 | 공식 기술 | 판단과 적용 조건 | 연결 해설 |
 |---|---|---|
-| 3.2.1 | 가상 프라이빗 클라우드(Amazon Virtual Private Cloud, VPC) 경로·IAM·데이터 권한을 각각 검증한다. 사설 경로만으로 인가되지 않는다. <strong>구현 시 확인:</strong> Lake Formation 기본은 기존 [Lake Formation 접근 제어](/aws-ai-study/sup-aif-d5-003/); 통합별 상세 확인 필요. | [심층 방어와 권한의 분리](#g10-심층-방어와-권한의-분리) /[IAM 인증과 인가](/aws-ai-study/sup-common-018/),[PrivateLink와 네트워크 경계](/aws-ai-study/sup-common-019/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-32) |
-| 3.2.2 | PII 탐지·보존 기간·로그 목적·삭제 대상을 정의한다. <strong>구현 시 확인:</strong> Amazon Macie/S3 기본은 기존 [Macie의 발견 범위](/aws-ai-study/sup-aif-d5-002/) ·[S3 수명주기 전환 조건](/aws-ai-study/sup-aif-d5-004/); 전수 상세 확인 필요. | [심층 방어와 권한의 분리](#g10-심층-방어와-권한의-분리) ·[계보와 감사](/aws-ai-study/aip-domain-3/#d3-33) /[Bedrock 데이터 보호](/aws-ai-study/sup-common-005/),[모델 호출 로깅](/aws-ai-study/sup-common-012/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-32) |
-| 3.2.3 | 마스킹·익명화와 필요한 업무 효용을 비교하고 재식별 위험을 본다. <strong>구현 시 확인:</strong> 기법별 공식 심화 확인 필요. | [심층 방어와 권한의 분리](#g10-심층-방어와-권한의-분리) /[Bedrock 데이터 보호](/aws-ai-study/sup-common-005/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-32) |
+| 3.2.1 | 가상 프라이빗 클라우드(Amazon Virtual Private Cloud, VPC)의 연결 경로, IAM 권한, 데이터 접근 권한을 각각 검증한다. 사설 경로 자체가 인가(authorization)를 부여하지는 않는다. <strong>구현 시 확인:</strong> Lake Formation 기본은 기존 [Lake Formation 접근 제어](/aws-ai-study/sup-aif-d5-003/); 통합별 상세 확인 필요. | [심층 방어와 권한의 분리](#g10-심층-방어와-권한의-분리) /[IAM 인증과 인가](/aws-ai-study/sup-common-018/),[PrivateLink와 네트워크 경계](/aws-ai-study/sup-common-019/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-32) |
+| 3.2.2 | 개인 식별 정보(PII) 탐지, 데이터 보존 기간(retention period), 로그(logs)의 수집 목적과 삭제 대상을 정한다. <strong>구현 시 확인:</strong> Amazon Macie/S3 기본은 기존 [Macie의 발견 범위](/aws-ai-study/sup-aif-d5-002/) ·[S3 수명주기 전환 조건](/aws-ai-study/sup-aif-d5-004/); 전수 상세 확인 필요. | [심층 방어와 권한의 분리](#g10-심층-방어와-권한의-분리) ·[계보와 감사](/aws-ai-study/aip-domain-3/#d3-33) /[Bedrock 데이터 보호](/aws-ai-study/sup-common-005/),[모델 호출 로깅](/aws-ai-study/sup-common-012/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-32) |
+| 3.2.3 | 마스킹(masking)·익명화(anonymization)의 보호 효과와 업무 효용을 비교하고 재식별(re-identification) 위험을 평가한다. <strong>구현 시 확인:</strong> 기법별 공식 심화 확인 필요. | [심층 방어와 권한의 분리](#g10-심층-방어와-권한의-분리) /[Bedrock 데이터 보호](/aws-ai-study/sup-common-005/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-32) |
 
 #### 공식 작업 3.3의 선택 조건
 
 | 공식 기술 | 판단과 적용 조건 | 연결 해설 |
 |---|---|---|
-| 3.3.1 | 모델 카드(model card)·학습·평가·원문 계보·결정 로그를 연결한다. <strong>구현 시 확인:</strong> Glue 계보 세부 확인 필요. | [계보·로깅·설명·공정성](#g11-계보로깅설명공정성) /[모델 카드와 설명 가능성](/aws-ai-study/sup-common-006/),[Model Registry](/aws-ai-study/sup-common-027/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-33) |
-| 3.3.2 | 문서 ID/버전·인용·감사 ID로 생성 내용의 근거를 추적한다. | [계보·로깅·설명·공정성](#g11-계보로깅설명공정성) /[모델 호출 로깅](/aws-ai-study/sup-common-012/),[Knowledge Bases 동기화](/aws-ai-study/sup-common-028/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-33) |
-| 3.3.3 | 정책 소유자·검토 주기·승인·예외·사고 대응을 정한다. <strong>구현 시 확인:</strong> 조직별 규제는 별도 판단. | [계보·로깅·설명·공정성](#g11-계보로깅설명공정성) /[AgentCore 정책](/aws-ai-study/sup-common-036/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-33) |
-| 3.3.4 | 오용·드리프트·정책 위반 신호를 경보와 수정 워크플로에 연결한다. <strong>구현 시 확인:</strong> 탐지 규칙별 심화 확인 필요. | [계보·로깅·설명·공정성](#g11-계보로깅설명공정성) /[관찰성 — 지표·감사·호출 로그의 차이](/aws-ai-study/sup-common-010/),[모델 호출 로깅](/aws-ai-study/sup-common-012/),[훈련 전 편향](/aws-ai-study/sup-common-017/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-33) |
+| 3.3.1 | 모델 카드(model card), 훈련·평가 정보, 원문 계보(data lineage), 결정 로그(decision log)를 연결한다. <strong>구현 시 확인:</strong> Glue 계보 세부 확인 필요. | [계보·로깅·설명·공정성](#g11-계보로깅설명공정성) /[모델 카드와 설명 가능성](/aws-ai-study/sup-common-006/),[Model Registry](/aws-ai-study/sup-common-027/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-33) |
+| 3.3.2 | 문서 ID·버전(version), 인용(citation), 감사 ID(audit ID)를 이용해 생성 내용의 근거를 추적한다. | [계보·로깅·설명·공정성](#g11-계보로깅설명공정성) /[모델 호출 로깅](/aws-ai-study/sup-common-012/),[Knowledge Bases 동기화](/aws-ai-study/sup-common-028/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-33) |
+| 3.3.3 | 정책 소유자(policy owner), 검토 주기, 승인(approval)·예외 처리, 사고 대응(incident response)을 정한다. <strong>구현 시 확인:</strong> 조직별 규제는 별도 판단. | [계보·로깅·설명·공정성](#g11-계보로깅설명공정성) /[AgentCore 정책](/aws-ai-study/sup-common-036/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-33) |
+| 3.3.4 | 오용(misuse), 드리프트(drift), 정책 위반 신호를 경보(alarm)와 수정 절차(workflow)에 연결한다. <strong>구현 시 확인:</strong> 탐지 규칙별 심화 확인 필요. | [계보·로깅·설명·공정성](#g11-계보로깅설명공정성) /[관찰성 — 지표·감사·호출 로그의 차이](/aws-ai-study/sup-common-010/),[모델 호출 로깅](/aws-ai-study/sup-common-012/),[훈련 전 편향](/aws-ai-study/sup-common-017/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-33) |
 
 #### 공식 작업 3.4의 선택 조건
 
 | 공식 기술 | 판단과 적용 조건 | 연결 해설 |
 |---|---|---|
-| 3.4.1 | 근거와 불확실성을 표시하되 생성된 설명을 인과 증명으로 취급하지 않는다. | [계보·로깅·설명·공정성](#g11-계보로깅설명공정성) /[설명 가능성과 SHAP](/aws-ai-study/sup-common-016/),[평가자 지표의 의미](/aws-ai-study/sup-common-038/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-34) |
-| 3.4.2 | 하위 그룹·상황별 품질·피해를 같은 평가 기준으로 비교한다. <strong>구현 시 확인:</strong> 공정성 지표별 상세 확인 필요. | [계보·로깅·설명·공정성](#g11-계보로깅설명공정성) /[훈련 전 편향](/aws-ai-study/sup-common-017/),[LLM 평가자](/aws-ai-study/sup-common-035/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-34) |
-| 3.4.3 | 정책 위반은 결정적 검증으로 제한하고 한계는 모델 카드에 남긴다. | [심층 방어와 권한의 분리](#g10-심층-방어와-권한의-분리) ·[계보와 감사](/aws-ai-study/aip-domain-3/#d3-33) /[모델 카드와 설명 가능성](/aws-ai-study/sup-common-006/),[AgentCore 정책](/aws-ai-study/sup-common-036/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-34) |
+| 3.4.1 | 답변의 근거와 불확실성(uncertainty)을 표시하되 생성된 설명(explanation)을 실제 인과관계의 증명으로 받아들이지 않는다. | [계보·로깅·설명·공정성](#g11-계보로깅설명공정성) /[설명 가능성과 SHAP](/aws-ai-study/sup-common-016/),[평가자 지표의 의미](/aws-ai-study/sup-common-038/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-34) |
+| 3.4.2 | 하위 집단(subgroup)과 상황별 품질·피해를 동일한 평가 기준으로 비교해 공정성(fairness)을 살핀다. <strong>구현 시 확인:</strong> 공정성 지표별 상세 확인 필요. | [계보·로깅·설명·공정성](#g11-계보로깅설명공정성) /[훈련 전 편향](/aws-ai-study/sup-common-017/),[LLM 평가자](/aws-ai-study/sup-common-035/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-34) |
+| 3.4.3 | 정책 위반을 정해진 규칙에 따른 결정적 검증(deterministic validation)으로 제한하고 확인한 범위와 한계를 모델 카드(model card)에 남긴다. | [심층 방어와 권한의 분리](#g10-심층-방어와-권한의-분리) ·[계보와 감사](/aws-ai-study/aip-domain-3/#d3-33) /[모델 카드와 설명 가능성](/aws-ai-study/sup-common-006/),[AgentCore 정책](/aws-ai-study/sup-common-036/)  /[AIP-C01 영역 3 — 안전·프라이버시·거버넌스](/aws-ai-study/aip-domain-3/#d3-34) |
 
 ## 영역 4 — 비용·성능·관찰성
 
@@ -278,32 +279,32 @@ Bedrock 호출 앱과 모델 가중치를 직접 호스팅하는 서버는 다�
 
 | 공식 기술 | 판단과 적용 조건 | 연결 해설 |
 |---|---|---|
-| 4.1.1 | 토큰 예산을 지침·이력·검색·출력에 나누고 필수 정보를 보존한다. | [토큰·캐시·처리량을 함께 최적화](#g12-토큰캐시처리량을-함께-최적화) /[프롬프트 캐싱의 조건](/aws-ai-study/sup-common-011/),[추론 파라미터](/aws-ai-study/sup-common-015/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-41) |
-| 4.1.2 | 품질 하한을 만족하는 모델의 총 비용을 비교한다. | [토큰·캐시·처리량을 함께 최적화](#g12-토큰캐시처리량을-함께-최적화) /[지능형 모델 라우팅](/aws-ai-study/sup-common-039/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-41) |
-| 4.1.3 | 배치·동시성·용량의 이용률과 대기 시간을 함께 본다. <strong>구현 시 확인:</strong> 서비스별 튜닝 확인 필요. | [토큰·캐시·처리량을 함께 최적화](#g12-토큰캐시처리량을-함께-최적화) /[교차 리전 추론](/aws-ai-study/sup-common-023/),[대규모 모델 호스팅](/aws-ai-study/sup-common-031/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-41) |
-| 4.1.4 | 프롬프트·응답·시맨틱 캐시의 재사용 대상과 무효화 조건을 나눈다. <strong>구현 시 확인:</strong> 응답 캐시 구현 상세 확인 필요. | [토큰·캐시·처리량을 함께 최적화](#g12-토큰캐시처리량을-함께-최적화) /[프롬프트 캐싱의 조건](/aws-ai-study/sup-common-011/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-41) |
+| 4.1.1 | 토큰 예산(token budget)을 지침·대화 이력·검색 근거·출력에 배분하고 필수 정보를 보존한다. | [토큰·캐시·처리량을 함께 최적화](#g12-토큰캐시처리량을-함께-최적화) /[프롬프트 캐싱의 조건](/aws-ai-study/sup-common-011/),[추론 파라미터](/aws-ai-study/sup-common-015/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-41) |
+| 4.1.2 | 최소 품질 기준(quality threshold)을 충족하는 모델을 대상으로 전체 비용(total cost)을 비교한다. | [토큰·캐시·처리량을 함께 최적화](#g12-토큰캐시처리량을-함께-최적화) /[지능형 모델 라우팅](/aws-ai-study/sup-common-039/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-41) |
+| 4.1.3 | 배치(batch)·동시성(concurrency)·확보 용량의 이용률(utilization)과 대기 시간을 함께 측정한다. <strong>구현 시 확인:</strong> 서비스별 튜닝 확인 필요. | [토큰·캐시·처리량을 함께 최적화](#g12-토큰캐시처리량을-함께-최적화) /[교차 리전 추론](/aws-ai-study/sup-common-023/),[대규모 모델 호스팅](/aws-ai-study/sup-common-031/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-41) |
+| 4.1.4 | 프롬프트 캐시(prompt cache), 응답 캐시(response cache), 시맨틱 캐시(semantic cache)의 재사용 대상과 무효화(invalidation) 조건을 구분한다. <strong>구현 시 확인:</strong> 응답 캐시 구현 상세 확인 필요. | [토큰·캐시·처리량을 함께 최적화](#g12-토큰캐시처리량을-함께-최적화) /[프롬프트 캐싱의 조건](/aws-ai-study/sup-common-011/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-41) |
 
 #### 공식 작업 4.2의 선택 조건
 
 | 공식 기술 | 판단과 적용 조건 | 연결 해설 |
 |---|---|---|
-| 4.2.1 | 첫 토큰 지연과 전체 완료 시간을 분리하고 독립 단계만 병렬화한다. | [토큰·캐시·처리량을 함께 최적화](#g12-토큰캐시처리량을-함께-최적화) /[Converse 요청과 스트림](/aws-ai-study/sup-common-024/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-42) |
-| 4.2.2 | 검색·리랭크 지연과 관련성을 함께 측정한다. <strong>구현 시 확인:</strong> 인덱스 엔진 튜닝 확인 필요. | [토큰·캐시·처리량을 함께 최적화](#g12-토큰캐시처리량을-함께-최적화) /[검색 필터·리랭킹·질의 분해](/aws-ai-study/sup-common-022/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-42) |
-| 4.2.3 | 토큰 부하와 동시 호출 수를 제어하며 할당량 오류를 분류한다. | [토큰·캐시·처리량을 함께 최적화](#g12-토큰캐시처리량을-함께-최적화) /[Step Functions 오류 처리](/aws-ai-study/sup-common-025/),[대규모 모델 호스팅](/aws-ai-study/sup-common-031/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-42) |
-| 4.2.4 | 모델별 파라미터를 같은 평가 세트에서 비교한다. 낮은 온도는 정답 보장이 아니다. | [토큰·캐시·처리량을 함께 최적화](#g12-토큰캐시처리량을-함께-최적화) /[추론 파라미터](/aws-ai-study/sup-common-015/),[Converse 요청과 스트림](/aws-ai-study/sup-common-024/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-42) |
-| 4.2.5 | 입력·출력 길이·버스트·긴 요청을 반영해 용량을 계획한다. <strong>구현 시 확인:</strong> 오토 스케일 공식 상세 확인 필요. | [토큰·캐시·처리량을 함께 최적화](#g12-토큰캐시처리량을-함께-최적화) /[프롬프트 캐싱의 조건](/aws-ai-study/sup-common-011/),[대규모 모델 호스팅](/aws-ai-study/sup-common-031/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-42) |
-| 4.2.6 | 전체 호출 경로에서 실제 병목을 찾고 최적화 전후를 비교한다. | [토큰·캐시·처리량을 함께 최적화](#g12-토큰캐시처리량을-함께-최적화) ·[관찰성](/aws-ai-study/aip-domain-4/#d4-43) /[관찰성 — 지표·감사·호출 로그의 차이](/aws-ai-study/sup-common-010/),[Converse 요청과 스트림](/aws-ai-study/sup-common-024/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-42) |
+| 4.2.1 | 첫 토큰까지 걸린 시간(time to first token, TTFT)과 전체 완료 시간을 구분하고 서로 독립적인 단계만 병렬화(parallelization)한다. | [토큰·캐시·처리량을 함께 최적화](#g12-토큰캐시처리량을-함께-최적화) /[Converse 요청과 스트림](/aws-ai-study/sup-common-024/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-42) |
+| 4.2.2 | 검색과 리랭킹(reranking)의 지연 시간(latency), 검색 관련성(relevance)을 함께 측정한다. <strong>구현 시 확인:</strong> 인덱스 엔진 튜닝 확인 필요. | [토큰·캐시·처리량을 함께 최적화](#g12-토큰캐시처리량을-함께-최적화) /[검색 필터·리랭킹·질의 분해](/aws-ai-study/sup-common-022/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-42) |
+| 4.2.3 | 토큰(token) 부하와 동시 호출 수(concurrency)를 제한하고 할당량(quota) 오류를 별도로 분류한다. | [토큰·캐시·처리량을 함께 최적화](#g12-토큰캐시처리량을-함께-최적화) /[Step Functions 오류 처리](/aws-ai-study/sup-common-025/),[대규모 모델 호스팅](/aws-ai-study/sup-common-031/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-42) |
+| 4.2.4 | 모델별 파라미터(parameter)를 동일한 평가 세트에서 비교한다. 낮은 온도(temperature)도 정답을 보장하지는 않는다. | [토큰·캐시·처리량을 함께 최적화](#g12-토큰캐시처리량을-함께-최적화) /[추론 파라미터](/aws-ai-study/sup-common-015/),[Converse 요청과 스트림](/aws-ai-study/sup-common-024/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-42) |
+| 4.2.5 | 입력·출력 길이, 순간 부하 증가(burst), 오래 걸리는 요청을 반영해 용량 계획(capacity planning)을 세운다. <strong>구현 시 확인:</strong> 오토 스케일 공식 상세 확인 필요. | [토큰·캐시·처리량을 함께 최적화](#g12-토큰캐시처리량을-함께-최적화) /[프롬프트 캐싱의 조건](/aws-ai-study/sup-common-011/),[대규모 모델 호스팅](/aws-ai-study/sup-common-031/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-42) |
+| 4.2.6 | 전체 호출 경로를 측정하는 프로파일링(profiling)으로 실제 병목(bottleneck)을 찾고 같은 조건에서 최적화 전후를 비교한다. | [토큰·캐시·처리량을 함께 최적화](#g12-토큰캐시처리량을-함께-최적화) ·[관찰성](/aws-ai-study/aip-domain-4/#d4-43) /[관찰성 — 지표·감사·호출 로그의 차이](/aws-ai-study/sup-common-010/),[Converse 요청과 스트림](/aws-ai-study/sup-common-024/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-42) |
 
 #### 공식 작업 4.3의 선택 조건
 
 | 공식 기술 | 판단과 적용 조건 | 연결 해설 |
 |---|---|---|
-| 4.3.1 | 시스템 성능과 사용자·업무 결과를 같은 버전 기준으로 묶는다. | [운영 지표와 실제 품질을 연결](#g13-운영-지표와-실제-품질을-연결) /[관찰성 — 지표·감사·호출 로그의 차이](/aws-ai-study/sup-common-010/),[모델 호출 로깅](/aws-ai-study/sup-common-012/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-43) |
-| 4.3.2 | 토큰·비용·품질 이상을 분리하고 환각률 측정 근거를 만든다. | [운영 지표와 실제 품질을 연결](#g13-운영-지표와-실제-품질을-연결) /[모델 호출 로깅](/aws-ai-study/sup-common-012/),[평가자 지표의 의미](/aws-ai-study/sup-common-038/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-43) |
-| 4.3.3 | 운영·사업·준수 보고를 구분하되 요청 ID로 연결한다. | [운영 지표와 실제 품질을 연결](#g13-운영-지표와-실제-품질을-연결) /[모델 호출 로깅](/aws-ai-study/sup-common-012/),[LLM 평가자](/aws-ai-study/sup-common-035/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-43) |
-| 4.3.4 | 도구 선택·인수·실행·반환·다중 에이전트 조정 실패를 나눈다. | [운영 지표와 실제 품질을 연결](#g13-운영-지표와-실제-품질을-연결) /[AgentCore 구성요소와 MCP](/aws-ai-study/sup-common-020/),[도구 실행 책임](/aws-ai-study/sup-common-032/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-43) |
-| 4.3.5 | 조회 성능 외에 동기화·삭제·실패 문서·색인 품질을 감시한다. <strong>구현 시 확인:</strong> 자동 인덱스 최적화 확인 필요. | [운영 지표와 실제 품질을 연결](#g13-운영-지표와-실제-품질을-연결) /[검색 필터·리랭킹·질의 분해](/aws-ai-study/sup-common-022/),[Knowledge Bases 동기화](/aws-ai-study/sup-common-028/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-43) |
-| 4.3.6 | 골든 데이터세트·근거·도구 경로로 환각·불일치·논리 오류를 구분한다. | [운영 지표와 실제 품질을 연결](#g13-운영-지표와-실제-품질을-연결) /[RAG 평가](/aws-ai-study/sup-common-029/),[평가자 지표의 의미](/aws-ai-study/sup-common-038/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-43) |
+| 4.3.1 | 시스템 성능(system performance)과 사용자 경험·업무 결과를 동일한 버전(version)을 기준으로 연결한다. | [운영 지표와 실제 품질을 연결](#g13-운영-지표와-실제-품질을-연결) /[관찰성 — 지표·감사·호출 로그의 차이](/aws-ai-study/sup-common-010/),[모델 호출 로깅](/aws-ai-study/sup-common-012/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-43) |
+| 4.3.2 | 토큰(token)·비용·품질의 이상을 구분하고 환각률(hallucination rate)을 측정할 정답·근거와 평가 방법을 준비한다. | [운영 지표와 실제 품질을 연결](#g13-운영-지표와-실제-품질을-연결) /[모델 호출 로깅](/aws-ai-study/sup-common-012/),[평가자 지표의 의미](/aws-ai-study/sup-common-038/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-43) |
+| 4.3.3 | 운영 보고(operational report), 사업 보고, 규정 준수 보고(compliance report)를 구분하되 요청 ID로 관련 기록을 연결한다. | [운영 지표와 실제 품질을 연결](#g13-운영-지표와-실제-품질을-연결) /[모델 호출 로깅](/aws-ai-study/sup-common-012/),[LLM 평가자](/aws-ai-study/sup-common-035/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-43) |
+| 4.3.4 | 도구(tool) 선택·인수(arguments)·실행·결과 반환과 다중 에이전트 조정(multi-agent orchestration)의 실패를 구분한다. | [운영 지표와 실제 품질을 연결](#g13-운영-지표와-실제-품질을-연결) /[AgentCore 구성요소와 MCP](/aws-ai-study/sup-common-020/),[도구 실행 책임](/aws-ai-study/sup-common-032/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-43) |
+| 4.3.5 | 검색 지연뿐 아니라 동기화(synchronization), 삭제, 처리 실패 문서와 색인(index)의 품질을 감시한다. <strong>구현 시 확인:</strong> 자동 인덱스 최적화 확인 필요. | [운영 지표와 실제 품질을 연결](#g13-운영-지표와-실제-품질을-연결) /[검색 필터·리랭킹·질의 분해](/aws-ai-study/sup-common-022/),[Knowledge Bases 동기화](/aws-ai-study/sup-common-028/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-43) |
+| 4.3.6 | 골든 데이터세트(golden dataset), 근거 문서, 도구 실행 경로를 대조해 환각(hallucination)·불일치·논리 오류를 구분한다. | [운영 지표와 실제 품질을 연결](#g13-운영-지표와-실제-품질을-연결) /[RAG 평가](/aws-ai-study/sup-common-029/),[평가자 지표의 의미](/aws-ai-study/sup-common-038/)  /[AIP-C01 영역 4 — 비용·성능·관찰성 최적화](/aws-ai-study/aip-domain-4/#d4-43) |
 
 ## 영역 5 — 평가와 문제 해결
 
@@ -311,7 +312,7 @@ Bedrock 호출 앱과 모델 가중치를 직접 호스팅하는 서버는 다�
 <a id="평가-설계배포-게이트증상별-진단-평가-설계배포-게이트증상별-진단" aria-hidden="true"></a>
 ### 평가 설계·배포 게이트·증상별 진단
 
-평가 세트은 정상 요청·금지 요청·모호한 요청·빈·오래된·상충 문서·긴 입력·도구 실패를 포함한다. 정확성, [완전성(Completeness)](/aws-ai-study/glossary/#completeness)(모든 질문 대응), Faithfulness(제공된 근거 밖 주장), Relevance(질의 관련성), 유해성·고정관념·거부는 별개다. '정중하게 거부'도 정상 질문에서는 실패이고 금지된 행동에서는 성공일 수 있다. 요약의 BERTScore 같은 지표와 분류 [정확도(Accuracy)](/aws-ai-study/glossary/#accuracy)를 같은 수식으로 비교하지 않는다. [RAG 평가](/aws-ai-study/sup-common-029/)/[자동 평가 과업과 지표](/aws-ai-study/sup-common-034/)/[LLM 평가자](/aws-ai-study/sup-common-035/)/[텍스트 요약 평가](/aws-ai-study/sup-common-037/)/[평가자 지표의 의미](/aws-ai-study/sup-common-038/)
+평가 세트(evaluation set)에는 정상·금지·모호한 요청, 비어 있거나 오래되거나 상충하는 문서, 긴 입력과 도구 실패를 포함한다. 정확성(correctness), [완전성(Completeness)](/aws-ai-study/glossary/#completeness), 충실도(faithfulness), 관련성(relevance), 유해성(harmfulness), 고정관념(stereotyping), 거부(refusal)는 각각 평가한다. 완전성은 질문 전체에 답했는지, 충실도는 제공된 근거 밖의 주장을 했는지, 관련성은 질문에 맞게 답했는지를 살핀다. '정중하게 거부'도 정상 질문에서는 실패이고 금지된 행동에서는 성공일 수 있다. 요약의 BERTScore 같은 지표와 분류 [정확도(Accuracy)](/aws-ai-study/glossary/#accuracy)를 같은 수식으로 비교하지 않는다. [RAG 평가](/aws-ai-study/sup-common-029/)/[자동 평가 과업과 지표](/aws-ai-study/sup-common-034/)/[LLM 평가자](/aws-ai-study/sup-common-035/)/[텍스트 요약 평가](/aws-ai-study/sup-common-037/)/[평가자 지표의 의미](/aws-ai-study/sup-common-038/)
 
 사람 평가에는 채점 기준·예시·불일치 조정이 필요하고 [LLM 평가자(LLM-as-a-judge)](/aws-ai-study/glossary/#llm-judge)에도 버전·프롬프트·판정 편향 검증이 필요하다. A/B는 대안 비교, 카나리는 소규모 실제 트래픽 노출로 회귀 위험을 제한하는 배포 방식이다. 합성 사용자 흐름은 인증 → 검색 → 응답 → 도구의 연결을 검증하지만 실제 사용자 분포를 완전히 대체하지 않는다. 배포 게이트에는 최소 품질·안전·지연·비용과 실패 시 롤백 조건을 명시한다. [Model Registry](/aws-ai-study/sup-common-027/)/[LLM 평가자](/aws-ai-study/sup-common-035/)/[평가자 지표의 의미](/aws-ai-study/sup-common-038/) 및 공식 시험 가이드 영역 5 기반 자체 설계
 
@@ -332,25 +333,25 @@ Bedrock 호출 앱과 모델 가중치를 직접 호스팅하는 서버는 다�
 
 | 공식 기술 | 판단과 적용 조건 | 연결 해설 |
 |---|---|---|
-| 5.1.1 | 유창함과 사실·관련성·충실도를 나눠 평가한다. | [평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[평가자 지표의 의미](/aws-ai-study/sup-common-038/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-51) |
-| 5.1.2 | 같은 셋에서 모델·설정 품질·비용·지연을 비교하고 단계적 노출로 검증한다. <strong>구현 시 확인:</strong> 카나리 도구별 구현 확인 필요. | [평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[모델 평가와 RAG 평가](/aws-ai-study/sup-common-007/),[LLM 평가자](/aws-ai-study/sup-common-035/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-51) |
-| 5.1.3 | 피드백의 맥락·심각도·대표성을 보존하고 주석 기준을 통일한다. | [평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[모델 평가와 RAG 평가](/aws-ai-study/sup-common-007/),[LLM 평가자](/aws-ai-study/sup-common-035/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-51) |
-| 5.1.4 | 버전별 회귀·품질·안전 게이트와 실패 처리 조건을 고정한다. | [평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[Model Registry](/aws-ai-study/sup-common-027/),[평가자 지표의 의미](/aws-ai-study/sup-common-038/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-51) |
-| 5.1.5 | 검색·생성·사람/LLM 평가를 조합하고 평가자 편향을 점검한다. | [평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[RAG 평가](/aws-ai-study/sup-common-029/),[LLM 평가자](/aws-ai-study/sup-common-035/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-51) |
-| 5.1.6 | 관련 문서 포착·후보 순위·컨텍스트 일치·검색 지연을 따로 측정한다. | [평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[검색 필터·리랭킹·질의 분해](/aws-ai-study/sup-common-022/),[RAG 평가](/aws-ai-study/sup-common-029/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-51) |
-| 5.1.7 | 답변 문장보다 실제 작업 완료·올바른 도구·효율·승인 준수를 본다. <strong>구현 시 확인:</strong> 에이전트 전용 지표 API 확인 필요. | [에이전트의 행동과 상태를 통제](#g07-에이전트의-행동과-상태를-통제)/[평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[AgentCore 구성요소와 MCP](/aws-ai-study/sup-common-020/),[도구 실행 책임](/aws-ai-study/sup-common-032/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-51) |
-| 5.1.8 | 평균뿐 아니라 실패 사례·분포·비용·업무 영향을 보고한다. | [평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[LLM 평가자](/aws-ai-study/sup-common-035/),[평가자 지표의 의미](/aws-ai-study/sup-common-038/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-51) |
-| 5.1.9 | 합성 전체 흐름과 회귀 데이터로 업데이트를 검증하고 롤백 조건을 둔다. | [평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[Converse 요청과 스트림](/aws-ai-study/sup-common-024/),[Model Registry](/aws-ai-study/sup-common-027/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-51) |
+| 5.1.1 | 유창성(fluency), 사실적 정확성(factual accuracy), 관련성(relevance), 충실도(faithfulness)를 각각 평가한다. | [평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[평가자 지표의 의미](/aws-ai-study/sup-common-038/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-51) |
+| 5.1.2 | 동일한 평가 세트(evaluation set)에서 모델·설정별 품질·비용·지연을 비교하고 트래픽을 단계적으로 노출해 검증한다. <strong>구현 시 확인:</strong> 카나리 도구별 구현 확인 필요. | [평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[모델 평가와 RAG 평가](/aws-ai-study/sup-common-007/),[LLM 평가자](/aws-ai-study/sup-common-035/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-51) |
+| 5.1.3 | 피드백(feedback)의 맥락·심각도·대표성을 보존하고 주석(annotation) 기준을 통일한다. | [평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[모델 평가와 RAG 평가](/aws-ai-study/sup-common-007/),[LLM 평가자](/aws-ai-study/sup-common-035/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-51) |
+| 5.1.4 | 버전별 회귀 테스트(regression test), 품질·안전 통과 기준(quality/safety gate), 실패 처리 조건을 고정한다. | [평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[Model Registry](/aws-ai-study/sup-common-027/),[평가자 지표의 의미](/aws-ai-study/sup-common-038/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-51) |
+| 5.1.5 | 검색(retrieval)·생성(generation) 평가에 사람 검토와 LLM 평가자(LLM-as-a-judge)를 조합하고 평가자 편향을 점검한다. | [평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[RAG 평가](/aws-ai-study/sup-common-029/),[LLM 평가자](/aws-ai-study/sup-common-035/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-51) |
+| 5.1.6 | 관련 문서 포착률(recall), 후보 순위(ranking), 컨텍스트(context) 일치와 검색 지연을 각각 측정한다. | [평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[검색 필터·리랭킹·질의 분해](/aws-ai-study/sup-common-022/),[RAG 평가](/aws-ai-study/sup-common-029/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-51) |
+| 5.1.7 | 답변의 표현보다 실제 작업 완료(task completion), 올바른 도구(tool) 선택, 효율과 승인(approval) 준수를 평가한다. <strong>구현 시 확인:</strong> 에이전트 전용 지표 API 확인 필요. | [에이전트의 행동과 상태를 통제](#g07-에이전트의-행동과-상태를-통제)/[평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[AgentCore 구성요소와 MCP](/aws-ai-study/sup-common-020/),[도구 실행 책임](/aws-ai-study/sup-common-032/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-51) |
+| 5.1.8 | 평균값뿐 아니라 실패 사례, 점수 분포(distribution), 비용과 업무 영향을 평가 보고서(evaluation report)에 담는다. | [평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[LLM 평가자](/aws-ai-study/sup-common-035/),[평가자 지표의 의미](/aws-ai-study/sup-common-038/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-51) |
+| 5.1.9 | 합성 사용자 흐름(synthetic user flow)과 회귀(regression) 데이터로 업데이트를 검증하고 롤백(rollback) 조건을 정한다. | [평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[Converse 요청과 스트림](/aws-ai-study/sup-common-024/),[Model Registry](/aws-ai-study/sup-common-027/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-51) |
 
 #### 공식 작업 5.2의 선택 조건
 
 | 공식 기술 | 판단과 적용 조건 | 연결 해설 |
 |---|---|---|
-| 5.2.1 | 입력 초과·출력 한도·중지 시퀀스·스트림 단절을 구분한다. | [평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[추론 파라미터](/aws-ai-study/sup-common-015/),[Converse 요청과 스트림](/aws-ai-study/sup-common-024/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-52) |
-| 5.2.2 | API 응답·오류와 권한·스키마·모델·리전을 대조한다. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계)/[평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[IAM 인증과 인가](/aws-ai-study/sup-common-018/),[Converse 요청과 스트림](/aws-ai-study/sup-common-024/),[Step Functions 오류 처리](/aws-ai-study/sup-common-025/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-52) |
-| 5.2.3 | 실패 유형별 프롬프트 버전 비교와 동일 평가 세트로 개선한다. | [프롬프트·대화·변경 통제](#g06-프롬프트대화변경-통제)/[평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[프롬프트 구성과 퓨샷](/aws-ai-study/sup-common-014/),[평가자 지표의 의미](/aws-ai-study/sup-common-038/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-52) |
-| 5.2.4 | 색인·임베딩·청킹·필터·갱신·드리프트를 단계별로 진단한다. <strong>구현 시 확인:</strong> 엔진별 튜닝 확인 필요. | [벡터 저장소·메타데이터·동기화](#g04-벡터-저장소메타데이터동기화) ·[검색 품질](/aws-ai-study/aip-domain-1/#15-검색-품질을-단계별로-진단하기)/[평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[청킹의 설계 절충](/aws-ai-study/sup-common-021/),[검색 필터·리랭킹·질의 분해](/aws-ai-study/sup-common-022/),[Knowledge Bases 동기화](/aws-ai-study/sup-common-028/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-52) |
-| 5.2.5 | 템플릿 변수·출력 스키마·로그/trace를 연결해 혼동 원인을 찾는다. <strong>구현 시 확인:</strong> X-Ray 전용 세부 확인 필요. | [프롬프트·대화·변경 통제](#g06-프롬프트대화변경-통제)/[평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[모델 호출 로깅](/aws-ai-study/sup-common-012/),[Converse 요청과 스트림](/aws-ai-study/sup-common-024/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-52) |
+| 5.2.1 | 입력 길이 초과, 출력 한도(output limit), 중지 시퀀스(stop sequence), 스트림(stream) 단절을 구분한다. | [평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[추론 파라미터](/aws-ai-study/sup-common-015/),[Converse 요청과 스트림](/aws-ai-study/sup-common-024/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-52) |
+| 5.2.2 | API 응답·오류를 권한(permission), 요청 스키마(schema), 모델 지원과 리전(Region)에 비추어 확인한다. | [API·기업 통합·장애 경계](#g09-api기업-통합장애-경계)/[평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[IAM 인증과 인가](/aws-ai-study/sup-common-018/),[Converse 요청과 스트림](/aws-ai-study/sup-common-024/),[Step Functions 오류 처리](/aws-ai-study/sup-common-025/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-52) |
+| 5.2.3 | 실패 유형별로 프롬프트 버전(prompt version)을 비교하고 동일한 평가 세트(evaluation set)에서 개선 여부를 확인한다. | [프롬프트·대화·변경 통제](#g06-프롬프트대화변경-통제)/[평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[프롬프트 구성과 퓨샷](/aws-ai-study/sup-common-014/),[평가자 지표의 의미](/aws-ai-study/sup-common-038/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-52) |
+| 5.2.4 | 색인(index)·임베딩(embedding)·청킹(chunking)·필터(filter)·갱신·드리프트(drift)를 단계별로 조사해 검색 실패 원인을 찾는다. <strong>구현 시 확인:</strong> 엔진별 튜닝 확인 필요. | [벡터 저장소·메타데이터·동기화](#g04-벡터-저장소메타데이터동기화) ·[검색 품질](/aws-ai-study/aip-domain-1/#15-검색-품질을-단계별로-진단하기)/[평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[청킹의 설계 절충](/aws-ai-study/sup-common-021/),[검색 필터·리랭킹·질의 분해](/aws-ai-study/sup-common-022/),[Knowledge Bases 동기화](/aws-ai-study/sup-common-028/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-52) |
+| 5.2.5 | 템플릿 변수(template variable), 출력 스키마(output schema), 로그(logs)와 트레이스(traces)를 연결해 응답이 어긋난 원인을 찾는다. <strong>구현 시 확인:</strong> X-Ray 전용 세부 확인 필요. | [프롬프트·대화·변경 통제](#g06-프롬프트대화변경-통제)/[평가 설계·배포 게이트·증상별 진단](#g14-평가-설계배포-게이트증상별-진단) /[모델 호출 로깅](/aws-ai-study/sup-common-012/),[Converse 요청과 스트림](/aws-ai-study/sup-common-024/)  /[AIP-C01 영역 5 — 평가·검증·문제 해결](/aws-ai-study/aip-domain-5/#d5-52) |
 
 ## 구성 배포·모델 적응·검색 운영을 더 살펴보기
 

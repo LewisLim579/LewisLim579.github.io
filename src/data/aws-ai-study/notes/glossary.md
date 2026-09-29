@@ -4,7 +4,7 @@ title: "AWS AI 한영 용어 사전 — 헷갈리는 개념의 경계"
 
 공식 시험 가이드와 AWS 서비스 문서의 <strong>영어 개념</strong>,<strong>한국어 표기</strong>,<strong>이해를 돕는 설명</strong>을 구분했다. 번역이 다른 곳은 아래에 차이를 적었다. 영문 API 식별자는 번역하지 않으며, 시험 코드 AIF-C01·AIP-C01과 공식 작업·기술 번호도 유지한다. 이는 공개 자료에 따른 학습용 정리이지 비공개 실제 시험 문항의 표현을 보장하는 자료가 아니다.
 
-용어 대조일은 2026년 9월 25일이다. 기존 제품 설명의 기준일과 구별하며, 이 날짜가 모든 제품 사양·요금·가용성을 재검증했다는 뜻은 아니다. 장마다 처음 의미 있게 사용하는 핵심 용어에는 한영을 함께 표시하고 이후에는 짧은 표현을 쓴다. 검색은 정식 표기와 흔한 번역 별칭을 함께 찾는다.
+용어 대조일은 2026년 9월 25일이다. 기존 제품 설명의 기준일과 구별하며, 이 날짜가 모든 제품 사양·요금·가용성을 재검증했다는 뜻은 아니다. 핵심 용어는 독립적으로 읽는 절·비교표·문제 해설에서도 한국어와 영어·약어를 함께 제시한다. 같은 문단에서 바로 반복할 때는 짧은 표현을 쓴다. 검색은 정식 표기와 흔한 번역 별칭을 함께 찾는다.
 
 ## 정의보다 먼저 구분할 세 가지
 
@@ -31,7 +31,7 @@ title: "AWS AI 한영 용어 사전 — 헷갈리는 개념의 경계"
 <a id="deep-learning"></a>
 ### 딥 러닝 (deep learning)
 
-여러 층의 신경망으로 표현을 학습하는 기계 학습의 하위 범주다. 모델 구조와 지도·비지도 같은 학습 방식은 서로 다른 축이다.
+여러 층의 신경망(neural network)으로 데이터의 표현을 학습하는 기계 학습(machine learning, ML)의 하위 범주다. 딥 러닝은 어떤 모델 구조를 사용하는지에 관한 구분이다. 지도 학습(supervised learning)·비지도 학습(unsupervised learning)은 어떤 학습 신호를 사용하는지에 관한 구분이므로 서로 같은 기준으로 나누는 개념이 아니다.
 
 공식 근거: [한국어](https://docs.aws.amazon.com/ko_kr/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html) · [영어](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html)
 
@@ -109,7 +109,7 @@ title: "AWS AI 한영 용어 사전 — 헷갈리는 개념의 경계"
 <a id="f1"></a>
 ### F1 점수 (F1 score)
 
-정밀도 P와 재현율 R의 조화 평균인 2PR/(P+R)다. 분모가 0일 때 처리 규칙과 클래스별 평균 방식을 명시한다.
+정밀도(Precision) P와 재현율(Recall) R의 조화 평균(harmonic mean)인 2PR/(P+R)다. 분모가 0일 때의 처리 규칙과 클래스별 평균 방식을 명시한다.
 
 공식 근거: [한국어](https://docs.aws.amazon.com/ko_kr/sagemaker/latest/dg/autopilot-metrics-validation.html) · [영어](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html)
 
@@ -302,7 +302,7 @@ title: "AWS AI 한영 용어 사전 — 헷갈리는 개념의 경계"
 <a id="prompt-caching"></a>
 ### 프롬프트 캐싱 (prompt caching)
 
-반복 입력 접두사의 계산을 재사용하는 기능이다. 완성된 답변을 저장하는 응답 캐시와 다르다.
+반복 입력 접두사(prefix)의 계산을 재사용하는 기능이다. 완성된 답변을 저장하는 응답 캐시(response cache)와 다르다.
 
 공식 근거: [한국어](https://docs.aws.amazon.com/ko_kr/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html) · [영어](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html)
 
@@ -334,7 +334,7 @@ title: "AWS AI 한영 용어 사전 — 헷갈리는 개념의 경계"
 <a id="authentication"></a>
 ### 인증 (authentication)
 
-요청 주체가 누구인지 확인하는 과정이다. 그 주체가 특정 작업을 해도 되는지 결정하는 인가와 다르다.
+요청 주체가 누구인지 확인하는 과정이다. 그 주체가 특정 작업을 해도 되는지 결정하는 인가(authorization)와 다르다.
 
 공식 근거: [한국어](https://docs.aws.amazon.com/ko_kr/bedrock/latest/userguide/security-iam.html) · [영어](https://docs.aws.amazon.com/bedrock/latest/userguide/security-iam.html)
 
@@ -350,9 +350,46 @@ title: "AWS AI 한영 용어 사전 — 헷갈리는 개념의 경계"
 <a id="pii"></a>
 ### 개인 식별 정보 (personally identifiable information, PII)
 
-개인을 식별할 수 있는 정보다. 탐지·마스킹·익명화·법적 준수는 각각 다른 판단이며 언어별 지원을 확인한다.
+개인을 식별할 수 있는 정보다. 탐지(detection), 마스킹(masking), 익명화(anonymization), 법적 준수(compliance)는 각각 다른 판단이다. 개인정보가 없다는 결론을 내리기 전에 탐지기의 언어별 지원도 확인한다.
 
 공식 근거: [한국어](https://docs.aws.amazon.com/ko_kr/bedrock/latest/userguide/guardrails.html) · [영어](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html)
+
+## 학습 방법과 운영 상태를 이해하는 용어
+
+<a id="observability"></a>
+### 관찰성(observability)
+
+지표(metrics), 로그(logs), 트레이스(traces) 등 시스템이 내보내는 정보를 함께 사용해 내부 상태와 문제 원인을 파악할 수 있는 능력이다. 모니터링(monitoring)으로 상태를 살피는 데서 더 나아가 왜 그런 상태가 됐는지 조사할 수 있어야 한다. 예를 들어 한 요청의 검색 시간과 모델 호출, 도구 오류를 연결하면 어느 단계가 느려졌는지 찾는 데 도움이 된다.
+
+공식 근거: [한국어](https://docs.aws.amazon.com/ko_kr/bedrock/latest/userguide/monitoring.html) · [영어](https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring.html)
+
+<a id="data-lineage"></a>
+### 데이터 계보(data lineage)
+
+데이터가 어디에서 왔고 어떤 변환을 거쳐 현재 결과에 사용됐는지 연결해 추적하는 정보다. 출처 이름만 적는 것과 달리 원문, 처리 단계와 버전 사이의 관계를 남긴다. 모델의 계보(model lineage)는 훈련에 사용한 데이터와 모델 생성 과정을 함께 살피는 데 쓰인다.
+
+공식 근거: [한국어](https://docs.aws.amazon.com/ko_kr/aws-certification/latest/ai-professional-01/ai-professional-01-domain3.html) · [영어](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain3.html)
+
+<a id="supervised-learning"></a>
+### 지도 학습(supervised learning)
+
+입력과 정답 레이블(label)을 함께 제공해 두 값의 관계를 학습하는 방법이다. 분류(classification)는 정해진 범주를, 회귀(regression)는 수치를 예측한다. 실제 예측 시점에는 알 수 없는 정답 정보를 입력에 포함하면 데이터 누수(data leakage)가 생길 수 있다.
+
+공식 근거: [한국어](https://docs.aws.amazon.com/ko_kr/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html) · [영어](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html)
+
+<a id="unsupervised-learning"></a>
+### 비지도 학습(unsupervised learning)
+
+정답 레이블(label) 없이 데이터의 구조나 유사성을 학습하는 방법이다. 군집화(clustering)는 비슷한 항목을 묶는 예다. 모델이 찾아낸 집단이 업무상 어떤 의미를 갖는지는 별도로 해석해야 하며, 군집 번호를 정답 레이블처럼 받아들이지 않는다.
+
+공식 근거: [한국어](https://docs.aws.amazon.com/ko_kr/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html) · [영어](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html)
+
+<a id="reinforcement-learning"></a>
+### 강화 학습(reinforcement learning)
+
+에이전트(agent)가 환경에서 행동(action)을 선택하고 보상(reward)을 이용해 누적 보상을 높이는 정책(policy)을 학습하는 방법이다. 현재 행동이 다음 상태와 이후 보상에 미치는 영향을 고려한다. 보상을 잘못 설계하면 점수는 높아도 업무 목표와 맞지 않는 행동을 학습할 수 있다.
+
+공식 근거: [한국어](https://docs.aws.amazon.com/ko_kr/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html) · [영어](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html)
 
 ## 약어와 제품 이름을 읽는 법
 
@@ -369,7 +406,7 @@ title: "AWS AI 한영 용어 사전 — 헷갈리는 개념의 경계"
 | TP / TN | true positive / true negative | 참양성 / 참음성 |
 | FP / FN | false positive / false negative | 거짓양성(오탐) / 거짓음성(미탐) |
 | ROC-AUC | area under the receiver operating characteristic curve | 여러 임계값에서의 분류 구분력. 운영 임계값 하나의 비용과 다름 |
-| TTFT | time to first token | 첫 토큰까지 걸린 시간. 안전한 첫 공개 시간과 다름 |
+| TTFT | time to first token | 첫 모델 토큰까지 걸리는 시간이다. 안전 검사를 마친 내용을 사용자에게 처음 표시하는 시간과 구분한다. |
 | RPS / QPS / TPS | requests / queries / tokens per second | 초당 요청 / 질의 / 토큰 수 |
 | SLO | service level objective | 서비스 수준 목표 |
 | TTL | time to live | 유효 기간. 저장소의 실제 물리 삭제 시점과 다를 수 있음 |

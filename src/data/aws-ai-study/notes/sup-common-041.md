@@ -2,7 +2,7 @@
 title: "Flows 버전과 별칭"
 ---
 
-Amazon Bedrock Flows는 노드(node)의 입출력을 연결하여 모델·지식 기반·Lambda 단계를 구성한다. 테스트 초안과 변경 불가능한 게시 버전은 다르고 앱은 별칭으로 버전을 호출한다. 별칭의 라우팅 변경은 업그레이드·롤백 수단이다. 시각적 구성이라도 자격 증명 및 액세스 관리(AWS Identity and Access Management, IAM)·오류 분기·단계별 스키마 검사가 필요하다.
+Amazon Bedrock Flows는 노드(node)의 출력과 다음 노드의 입력을 연결해 모델 호출, 지식 기반(knowledge base) 검색, Lambda 실행 등의 단계를 구성한다. 수정하며 테스트하는 초안(draft)과 게시 후 변경할 수 없는 버전(version)은 다르다. 애플리케이션은 별칭(alias)을 통해 버전을 호출하므로, 별칭이 가리키는 버전을 바꾸어 업그레이드하거나 이전 버전으로 롤백(rollback)할 수 있다. 화면에서 노드를 연결했다고 검증이 끝난 것은 아니다. IAM 권한, 실패 시 분기와 단계별 입력·출력 스키마(schema)를 확인해야 한다.
 
 <a id="참고-문서의-범위" aria-hidden="true"></a>
 <strong>적용 범위:</strong> 하위 노드의 입력·출력 스키마와 별칭 배포 조건은 별도 확인한다.

@@ -5,7 +5,7 @@
     "kind": "overview",
     "exam": "AIF",
     "domain": 0,
-    "chars": 15379
+    "chars": 16563
   },
   {
     "slug": "aip-overview",
@@ -13,7 +13,7 @@
     "kind": "overview",
     "exam": "AIP",
     "domain": 0,
-    "chars": 19960
+    "chars": 21108
   },
   {
     "slug": "aif-deep-1",
@@ -21,7 +21,7 @@
     "kind": "advanced",
     "exam": "AIF",
     "domain": 0,
-    "chars": 8238
+    "chars": 9018
   },
   {
     "slug": "aif-deep-2-5",
@@ -29,7 +29,7 @@
     "kind": "advanced",
     "exam": "AIF",
     "domain": 0,
-    "chars": 11442
+    "chars": 12678
   },
   {
     "slug": "aip-technologies",
@@ -37,7 +37,7 @@
     "kind": "advanced",
     "exam": "AIP",
     "domain": 0,
-    "chars": 44700
+    "chars": 48862
   },
   {
     "slug": "comparison",
@@ -45,7 +45,7 @@
     "kind": "comparison",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 8776
+    "chars": 12731
   },
   {
     "slug": "aif-domain-1",
@@ -53,7 +53,7 @@
     "kind": "advanced",
     "exam": "AIF",
     "domain": 1,
-    "chars": 12020
+    "chars": 15245
   },
   {
     "slug": "aif-domain-2",
@@ -61,7 +61,7 @@
     "kind": "advanced",
     "exam": "AIF",
     "domain": 2,
-    "chars": 9606
+    "chars": 11162
   },
   {
     "slug": "aif-domain-3",
@@ -69,7 +69,7 @@
     "kind": "advanced",
     "exam": "AIF",
     "domain": 3,
-    "chars": 10495
+    "chars": 11713
   },
   {
     "slug": "aif-domain-4",
@@ -77,7 +77,7 @@
     "kind": "advanced",
     "exam": "AIF",
     "domain": 4,
-    "chars": 6140
+    "chars": 6686
   },
   {
     "slug": "aif-domain-5",
@@ -85,7 +85,7 @@
     "kind": "advanced",
     "exam": "AIF",
     "domain": 5,
-    "chars": 8820
+    "chars": 10090
   },
   {
     "slug": "aip-domain-1",
@@ -93,7 +93,7 @@
     "kind": "advanced",
     "exam": "AIP",
     "domain": 1,
-    "chars": 25558
+    "chars": 27599
   },
   {
     "slug": "aip-domain-2",
@@ -101,7 +101,7 @@
     "kind": "advanced",
     "exam": "AIP",
     "domain": 2,
-    "chars": 35480
+    "chars": 36696
   },
   {
     "slug": "aip-domain-3",
@@ -109,7 +109,7 @@
     "kind": "advanced",
     "exam": "AIP",
     "domain": 3,
-    "chars": 38173
+    "chars": 39489
   },
   {
     "slug": "aip-domain-4",
@@ -117,7 +117,7 @@
     "kind": "advanced",
     "exam": "AIP",
     "domain": 4,
-    "chars": 15927
+    "chars": 17907
   },
   {
     "slug": "aip-domain-5",
@@ -125,7 +125,7 @@
     "kind": "advanced",
     "exam": "AIP",
     "domain": 5,
-    "chars": 11958
+    "chars": 13311
   },
   {
     "slug": "sup-aif-d1-001",
@@ -133,7 +133,7 @@
     "kind": "supplement",
     "exam": "AIF",
     "domain": 1,
-    "chars": 1021
+    "chars": 1167
   },
   {
     "slug": "sup-aif-d1-002",
@@ -141,7 +141,7 @@
     "kind": "supplement",
     "exam": "AIF",
     "domain": 1,
-    "chars": 1116
+    "chars": 1337
   },
   {
     "slug": "sup-aif-d1-003",
@@ -149,7 +149,7 @@
     "kind": "supplement",
     "exam": "AIF",
     "domain": 1,
-    "chars": 1071
+    "chars": 1234
   },
   {
     "slug": "sup-aif-d1-004",
@@ -157,7 +157,7 @@
     "kind": "supplement",
     "exam": "AIF",
     "domain": 1,
-    "chars": 621
+    "chars": 751
   },
   {
     "slug": "sup-aif-d1-005",
@@ -165,7 +165,7 @@
     "kind": "supplement",
     "exam": "AIF",
     "domain": 1,
-    "chars": 625
+    "chars": 699
   },
   {
     "slug": "sup-aif-d1-006",
@@ -173,7 +173,7 @@
     "kind": "supplement",
     "exam": "AIF",
     "domain": 1,
-    "chars": 929
+    "chars": 1176
   },
   {
     "slug": "sup-aif-d1-007",
@@ -181,7 +181,7 @@
     "kind": "supplement",
     "exam": "AIF",
     "domain": 1,
-    "chars": 833
+    "chars": 922
   },
   {
     "slug": "sup-aif-d1-008",
@@ -189,7 +189,7 @@
     "kind": "supplement",
     "exam": "AIF",
     "domain": 1,
-    "chars": 644
+    "chars": 727
   },
   {
     "slug": "sup-aif-d1-009",
@@ -197,7 +197,7 @@
     "kind": "supplement",
     "exam": "AIF",
     "domain": 1,
-    "chars": 866
+    "chars": 1015
   },
   {
     "slug": "sup-aif-d1-010",
@@ -213,7 +213,7 @@
     "kind": "supplement",
     "exam": "AIF",
     "domain": 1,
-    "chars": 927
+    "chars": 1089
   },
   {
     "slug": "sup-aif-d1-012",
@@ -221,7 +221,7 @@
     "kind": "supplement",
     "exam": "AIF",
     "domain": 1,
-    "chars": 685
+    "chars": 890
   },
   {
     "slug": "sup-aif-d1-013",
@@ -229,7 +229,7 @@
     "kind": "supplement",
     "exam": "AIF",
     "domain": 1,
-    "chars": 776
+    "chars": 908
   },
   {
     "slug": "sup-aif-d1-014",
@@ -237,7 +237,7 @@
     "kind": "supplement",
     "exam": "AIF",
     "domain": 1,
-    "chars": 765
+    "chars": 894
   },
   {
     "slug": "sup-aif-d1-015",
@@ -245,7 +245,7 @@
     "kind": "supplement",
     "exam": "AIF",
     "domain": 1,
-    "chars": 654
+    "chars": 757
   },
   {
     "slug": "sup-aif-d1-016",
@@ -253,7 +253,7 @@
     "kind": "supplement",
     "exam": "AIF",
     "domain": 1,
-    "chars": 606
+    "chars": 721
   },
   {
     "slug": "sup-aif-d1-017",
@@ -261,7 +261,7 @@
     "kind": "supplement",
     "exam": "AIF",
     "domain": 1,
-    "chars": 770
+    "chars": 958
   },
   {
     "slug": "sup-aif-d2-001",
@@ -269,7 +269,7 @@
     "kind": "supplement",
     "exam": "AIF",
     "domain": 2,
-    "chars": 774
+    "chars": 938
   },
   {
     "slug": "sup-aif-d2-002",
@@ -277,7 +277,7 @@
     "kind": "supplement",
     "exam": "AIF",
     "domain": 2,
-    "chars": 745
+    "chars": 913
   },
   {
     "slug": "sup-aif-d4-001",
@@ -285,7 +285,7 @@
     "kind": "supplement",
     "exam": "AIF",
     "domain": 4,
-    "chars": 587
+    "chars": 657
   },
   {
     "slug": "sup-aif-d4-002",
@@ -301,7 +301,7 @@
     "kind": "supplement",
     "exam": "AIF",
     "domain": 4,
-    "chars": 841
+    "chars": 1307
   },
   {
     "slug": "sup-aif-d5-001",
@@ -309,7 +309,7 @@
     "kind": "supplement",
     "exam": "AIF",
     "domain": 5,
-    "chars": 924
+    "chars": 1110
   },
   {
     "slug": "sup-aif-d5-002",
@@ -317,7 +317,7 @@
     "kind": "supplement",
     "exam": "AIF",
     "domain": 5,
-    "chars": 629
+    "chars": 815
   },
   {
     "slug": "sup-aif-d5-003",
@@ -325,7 +325,7 @@
     "kind": "supplement",
     "exam": "AIF",
     "domain": 5,
-    "chars": 676
+    "chars": 842
   },
   {
     "slug": "sup-aif-d5-004",
@@ -333,7 +333,7 @@
     "kind": "supplement",
     "exam": "AIF",
     "domain": 5,
-    "chars": 887
+    "chars": 1043
   },
   {
     "slug": "sup-aip-d1-001",
@@ -341,7 +341,7 @@
     "kind": "supplement",
     "exam": "AIP",
     "domain": 1,
-    "chars": 1212
+    "chars": 1419
   },
   {
     "slug": "sup-aip-d1-002",
@@ -349,7 +349,7 @@
     "kind": "supplement",
     "exam": "AIP",
     "domain": 1,
-    "chars": 860
+    "chars": 1021
   },
   {
     "slug": "sup-aip-d2-001",
@@ -357,7 +357,7 @@
     "kind": "supplement",
     "exam": "AIP",
     "domain": 2,
-    "chars": 2021
+    "chars": 2269
   },
   {
     "slug": "sup-aip-d2-002",
@@ -365,7 +365,7 @@
     "kind": "supplement",
     "exam": "AIP",
     "domain": 2,
-    "chars": 3540
+    "chars": 3753
   },
   {
     "slug": "sup-aip-d2-003",
@@ -373,7 +373,7 @@
     "kind": "supplement",
     "exam": "AIP",
     "domain": 2,
-    "chars": 3766
+    "chars": 3840
   },
   {
     "slug": "sup-aip-d2-004",
@@ -381,7 +381,7 @@
     "kind": "supplement",
     "exam": "AIP",
     "domain": 2,
-    "chars": 3120
+    "chars": 3594
   },
   {
     "slug": "sup-aip-d3-001",
@@ -389,7 +389,7 @@
     "kind": "supplement",
     "exam": "AIP",
     "domain": 3,
-    "chars": 1526
+    "chars": 1696
   },
   {
     "slug": "sup-aip-d3-002",
@@ -397,7 +397,7 @@
     "kind": "supplement",
     "exam": "AIP",
     "domain": 3,
-    "chars": 6674
+    "chars": 7373
   },
   {
     "slug": "sup-aip-d4-001",
@@ -405,7 +405,7 @@
     "kind": "supplement",
     "exam": "AIP",
     "domain": 4,
-    "chars": 1179
+    "chars": 1342
   },
   {
     "slug": "sup-aip-d4-002",
@@ -413,7 +413,7 @@
     "kind": "supplement",
     "exam": "AIP",
     "domain": 4,
-    "chars": 1375
+    "chars": 1629
   },
   {
     "slug": "sup-common-001",
@@ -421,7 +421,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 853
+    "chars": 909
   },
   {
     "slug": "sup-common-002",
@@ -429,7 +429,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 1089
+    "chars": 1276
   },
   {
     "slug": "sup-common-003",
@@ -437,7 +437,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 1192
+    "chars": 1469
   },
   {
     "slug": "sup-common-004",
@@ -445,7 +445,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 1215
+    "chars": 1703
   },
   {
     "slug": "sup-common-005",
@@ -453,7 +453,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 872
+    "chars": 1064
   },
   {
     "slug": "sup-common-006",
@@ -461,7 +461,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 831
+    "chars": 904
   },
   {
     "slug": "sup-common-007",
@@ -469,7 +469,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 929
+    "chars": 1090
   },
   {
     "slug": "sup-common-008",
@@ -477,7 +477,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 846
+    "chars": 1081
   },
   {
     "slug": "sup-common-009",
@@ -485,7 +485,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 853
+    "chars": 1119
   },
   {
     "slug": "sup-common-010",
@@ -493,7 +493,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 905
+    "chars": 1102
   },
   {
     "slug": "sup-common-011",
@@ -501,7 +501,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 1230
+    "chars": 1473
   },
   {
     "slug": "sup-common-012",
@@ -509,7 +509,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 1202
+    "chars": 1389
   },
   {
     "slug": "sup-common-013",
@@ -517,7 +517,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 870
+    "chars": 1086
   },
   {
     "slug": "sup-common-014",
@@ -525,7 +525,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 578
+    "chars": 766
   },
   {
     "slug": "sup-common-015",
@@ -533,7 +533,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 608
+    "chars": 719
   },
   {
     "slug": "sup-common-016",
@@ -541,7 +541,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 656
+    "chars": 746
   },
   {
     "slug": "sup-common-017",
@@ -549,7 +549,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 601
+    "chars": 691
   },
   {
     "slug": "sup-common-018",
@@ -557,7 +557,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 696
+    "chars": 928
   },
   {
     "slug": "sup-common-019",
@@ -565,7 +565,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 568
+    "chars": 771
   },
   {
     "slug": "sup-common-020",
@@ -573,7 +573,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 692
+    "chars": 869
   },
   {
     "slug": "sup-common-021",
@@ -581,7 +581,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 624
+    "chars": 921
   },
   {
     "slug": "sup-common-022",
@@ -589,7 +589,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 649
+    "chars": 837
   },
   {
     "slug": "sup-common-023",
@@ -597,7 +597,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 689
+    "chars": 938
   },
   {
     "slug": "sup-common-024",
@@ -605,7 +605,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 613
+    "chars": 780
   },
   {
     "slug": "sup-common-025",
@@ -613,7 +613,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 640
+    "chars": 830
   },
   {
     "slug": "sup-common-026",
@@ -621,7 +621,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 606
+    "chars": 811
   },
   {
     "slug": "sup-common-027",
@@ -629,7 +629,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 494
+    "chars": 705
   },
   {
     "slug": "sup-common-028",
@@ -637,7 +637,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 709
+    "chars": 834
   },
   {
     "slug": "sup-common-029",
@@ -645,7 +645,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 505
+    "chars": 719
   },
   {
     "slug": "sup-common-030",
@@ -653,7 +653,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 624
+    "chars": 771
   },
   {
     "slug": "sup-common-031",
@@ -661,7 +661,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 616
+    "chars": 813
   },
   {
     "slug": "sup-common-032",
@@ -669,7 +669,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 506
+    "chars": 625
   },
   {
     "slug": "sup-common-033",
@@ -677,7 +677,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 529
+    "chars": 705
   },
   {
     "slug": "sup-common-034",
@@ -685,7 +685,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 636
+    "chars": 793
   },
   {
     "slug": "sup-common-035",
@@ -693,7 +693,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 498
+    "chars": 648
   },
   {
     "slug": "sup-common-036",
@@ -701,7 +701,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 549
+    "chars": 654
   },
   {
     "slug": "sup-common-037",
@@ -709,7 +709,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 557
+    "chars": 758
   },
   {
     "slug": "sup-common-038",
@@ -717,7 +717,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 950
+    "chars": 1092
   },
   {
     "slug": "sup-common-039",
@@ -725,7 +725,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 535
+    "chars": 629
   },
   {
     "slug": "sup-common-040",
@@ -733,7 +733,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 543
+    "chars": 739
   },
   {
     "slug": "sup-common-041",
@@ -741,7 +741,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 553
+    "chars": 650
   },
   {
     "slug": "sup-common-042",
@@ -749,7 +749,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 752
+    "chars": 964
   },
   {
     "slug": "sup-common-043",
@@ -757,7 +757,7 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 618
+    "chars": 763
   },
   {
     "slug": "sup-common-044",
@@ -765,6 +765,6 @@
     "kind": "supplement",
     "exam": "COMMON",
     "domain": 0,
-    "chars": 923
+    "chars": 1094
   }
 ]

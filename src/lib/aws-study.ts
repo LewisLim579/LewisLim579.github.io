@@ -4,7 +4,7 @@ const imported = import.meta.glob('../data/aws-ai-study/notes/*.md', { eager: tr
 export const base = '/aws-ai-study/';
 export const domains = {
   AIF: ['AI·ML 기초', '생성형 AI 기초', '파운데이션 모델 활용', '책임 있는 AI', '보안·거버넌스'],
-  AIP: ['모델·데이터·검색', '구현·통합', '안전·프라이버시', '비용·성능·관측', '평가·문제 해결'],
+  AIP: ['모델·데이터·검색', '구현·통합', '안전·프라이버시', '비용·성능·관찰성', '평가·문제 해결'],
 };
 const sequence = ['aif-overview', 'aif-domain-1', 'aif-deep-1', 'aif-domain-2', 'aif-domain-3', 'aif-domain-4', 'aif-domain-5', 'aif-deep-2-5', 'comparison', 'aip-overview', 'aip-domain-1', 'aip-domain-2', 'aip-domain-3', 'aip-domain-4', 'aip-domain-5', 'aip-technologies'];
 export const notes = Object.entries(imported).map(([path, module]) => {

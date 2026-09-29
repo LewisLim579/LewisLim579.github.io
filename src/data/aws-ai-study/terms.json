@@ -342,5 +342,47 @@
       "PII",
       "개인식별정보"
     ]
+  },
+  {
+    "id": "observability",
+    "ko": "관찰성",
+    "en": "observability",
+    "aliases": [
+      "옵저버빌리티",
+      "관측 가능성"
+    ]
+  },
+  {
+    "id": "data-lineage",
+    "ko": "데이터 계보",
+    "en": "data lineage",
+    "aliases": [
+      "데이터 출처와 변환 이력",
+      "데이터 계보 추적"
+    ]
+  },
+  {
+    "id": "supervised-learning",
+    "ko": "지도 학습",
+    "en": "supervised learning",
+    "aliases": [
+      "지도학습"
+    ]
+  },
+  {
+    "id": "unsupervised-learning",
+    "ko": "비지도 학습",
+    "en": "unsupervised learning",
+    "aliases": [
+      "비지도학습"
+    ]
+  },
+  {
+    "id": "reinforcement-learning",
+    "ko": "강화 학습",
+    "en": "reinforcement learning",
+    "aliases": [
+      "강화학습"
+    ]
   }
 ]

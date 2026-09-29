@@ -5,12 +5,12 @@ title: "추론 방식 선택"
 ## 선택 기준
 | 요구 | 후보 | 조건·주의 |
 |---|---|---|
-| 대화형·짧은 지연 | 실시간 엔드포인트 | 지속 서비스 자원과 트래픽에 대한 용량 관리 필요 |
-| 호출이 드물고 유휴 시간이 큼 | 서버리스 추론 | 콜드 스타트를 허용할 수 있는지 확인 |
-| 큰 요청·긴 처리, 나중에 결과 수신 가능 | 비동기 추론 | 요청을 큐에 넣는 방식; 대화형 즉시 응답과 다름 |
-| 사전 훈련 모델을 UI로 빨리 배포 | Studio의 JumpStart | 세부 사용자 지정보다 간소화에 초점 |
-| 자체 모델의 배포 구성을 제어 | ModelBuilder | Python과 배포 설정 관리 필요 |
-| 반복 가능한 대규모 배포 | 코드형 인프라(infrastructure as code, IaC)/CloudFormation | 인프라 코드와 지속적 통합·전달(continuous integration /continuous delivery, CI/CD) 운영 역량 필요 |
+| 대화처럼 짧은 지연이 필요하다. | 실시간 엔드포인트(real-time endpoint) | 요청을 계속 받을 자원을 유지하고 트래픽에 맞게 용량을 관리한다. |
+| 요청이 드물고 유휴 시간이 길다. | 서버리스 추론(serverless inference) | 콜드 스타트(cold start) 때의 지연을 허용할 수 있는지 확인한다. |
+| 입력이 크거나 오래 걸리는 작업이며 결과를 나중에 받아도 된다. | 비동기 추론(asynchronous inference) | 요청을 대기열(queue)에 넣어 처리하므로 즉시 답해야 하는 대화 요청과 구분한다. |
+| 사전 훈련 모델(pre-trained model)을 화면에서 빠르게 배포하려 한다. | Studio의 JumpStart | 세부 설정을 모두 직접 제어하기보다 배포 과정을 단순화하는 데 초점을 둔다. |
+| 자체 모델의 배포 구성을 직접 제어하려 한다. | ModelBuilder | Python 코드와 배포 설정을 관리해야 한다. |
+| 대규모 배포를 같은 방식으로 반복해야 한다. | 코드형 인프라(infrastructure as code, IaC)와 CloudFormation | 인프라 코드와 지속적 통합·전달(continuous integration/continuous delivery, CI/CD)을 운영할 역량이 필요하다. |
 
 문서상 비동기 추론의 예시 한도는 요청 최대 1GB·처리 최대 1시간이다. 이는 2026-09-20 확인한 SageMaker AI 해당 방식의 조건이며 모든 AWS 모델/API의 공통 한도가 아니다. 실제 배포 전 전용 문서와 할당량을 재확인해야 한다.
 

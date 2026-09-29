@@ -77,7 +77,7 @@ const cancel = setup({ initial:'["aif-overview","sup-aif-d1-002"]', confirmReset
 await cancel.controls.reset.emit('click');
 check(cancel.controls.count.textContent === '2 / 96', 'Cancel reset preserves existing stable lesson progress');
 const bilingual = setup();
-for (const query of ['파인튜닝','과대적합','Precision Recall','grounding faithfulness']) {
+for (const query of ['파인튜닝','과대적합','Precision Recall','grounding faithfulness','옵저버빌리티','데이터 계보 추적','supervised learning','unsupervised learning','reinforcement learning']) {
   bilingual.controls.input.value = query; await bilingual.controls.form.emit('submit'); await settle();
   check(bilingual.controls.results.children.length > 0, 'Bilingual/alias client query: ' + query);
 }

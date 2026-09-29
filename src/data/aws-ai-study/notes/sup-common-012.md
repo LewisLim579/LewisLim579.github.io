@@ -9,9 +9,9 @@ title: "모델 호출 로깅"
 - 본문상 100KB를 넘는 JSON 또는 바이너리의 경우 S3 별도 객체 처리가 설명되어 있다. CloudWatch 이벤트 하나만 보고 원자료 전체가 없다고 단정하지 않는다.
 
 ## 조사 흐름
-requestId, modelId, 작업, 시각, 호출 주체, 토큰(token) 수를 연결하면 어느 모델·사용자·시점에서 오류와 비용이 발생했는지 추적할 수 있다. 로그의 schemaVersion 예시 1.0은 페이지 버전이 아니다. requestMetadata가 호출자 제공값이라는 점을 구분한다.
+오류나 비용을 조사할 때는 `requestId`, `modelId`, API 작업, 호출 시각, 호출 주체와 토큰(token) 수를 연결한다. 이렇게 하면 어느 요청에서 어떤 모델을 사용했고 비용이나 오류가 언제 발생했는지 추적할 수 있다. 로그의 `schemaVersion` 예시인 1.0은 로그 스키마 버전(log schema version)이지 문서 페이지 버전이 아니다. `requestMetadata`는 호출자가 제공하는 값이므로 서비스가 직접 측정한 정보와 구분한다.
 
-자체 설계 해설: 로그 활성화 전 접근권한·암호화·보존 기간·마스킹·삭제 절차를 정한다. 로깅 설정을 끄는 것과 이미 저장된 객체를 삭제하는 것을 동일하게 취급하지 않는다.
+로그를 활성화하기 전에 누가 읽을 수 있는지와 암호화(encryption), 보존 기간(retention period), 마스킹(masking), 삭제 절차를 정한다. 프롬프트와 응답을 담는 로그 자체가 민감한 데이터가 될 수 있기 때문이다. 로깅을 끄면 이후 수집을 중단하는 것이지 이미 저장된 객체까지 삭제하는 것은 아니다.
 
 추가 확인: S3 쓰기 정책은 Amazon Bedrock 서비스 주체와 지정 로그 경로의 PutObject, SourceAccount/SourceArn 조건을 사용한다. SSE-KMS(AWS KMS 키를 사용하는 서버 측 암호화) 구성에는 별도 GenerateDataKey 권한이 필요하다. CloudWatch는 Bedrock의 AssumeRole 신뢰 정책과 CreateLogStream/PutLogEvents 역할 정책을 구분한다. 로그 전송 권한과 로그를 읽는 사람의 권한은 별도다. 지원되는 bedrock-runtime 호출과 bedrock-mantle 호출을 혼동하지 않는다.
 

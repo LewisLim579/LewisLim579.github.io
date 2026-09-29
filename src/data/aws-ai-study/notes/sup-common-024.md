@@ -2,7 +2,7 @@
 title: "Converse 요청과 스트림"
 ---
 
-Converse는 messages/system/inferenceConfig를 사용하고 모델 전용 설정은 별도 필드다. 모델을 교체해도 지원 모달리티·필드는 재검증한다. 스트림은 contentBlockIndex별 델타를 조합하고 messageStop의 stopReason과 metadata를 확인한다. 부분 toolUse JSON을 완전한 인수로 오인해 실행하지 않는다. Prompt Management 프롬프트 사용 시 함께 넣을 수 없는 필드 제한을 확인한다.
+Converse 요청에서는 대화를 `messages`, 시스템 지침을 `system`, 공통 추론 설정을 `inferenceConfig`에 넣는다. 모델 전용 설정은 별도 필드로 전달한다. 모델을 교체할 때는 지원 모달리티(modality)와 필드를 다시 검증해야 한다. 스트리밍(streaming) 응답은 `contentBlockIndex`별로 나누어 델타(delta), 즉 차례로 도착한 변경분을 합친다. 이후 `messageStop`의 `stopReason`과 `metadata`를 확인해 종료 상태를 판단한다. 일부만 도착한 `toolUse` JSON을 완성된 도구 인수(tool arguments)로 보고 실행해서는 안 된다. Prompt Management의 프롬프트를 사용할 때는 함께 보낼 수 없는 필드가 있으므로 API의 입력 조건을 확인한다.
 
 <a id="독창적-설명과-적용" aria-hidden="true"></a>
 <strong>적용 범위:</strong> 모델별 추가 필드·제약과 실제 스트림 조립은 API 계약에 따라 검증한다.

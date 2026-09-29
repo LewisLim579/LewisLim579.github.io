@@ -7,7 +7,7 @@ const supplements = learningNotes.filter(n => n.kind === 'supplement');
   <header class="study-hero">
     <p class="eyebrow">AWS AI / 한영 학습 교재</p>
     <h1>AI를 이해하고,<br/><span>설계의 이유를 설명하기.</span></h1>
-    <p class="hero-lead">AIF의 기초 개념에서 AIP의 시스템 설계까지.<br/>암기할 키워드보다, 선택의 근거와 실패 조건을 깊이 읽습니다.</p>
+    <p class="hero-lead">AIF의 기초 개념에서 AIP의 시스템 설계까지.<br/>영문 용어와 한국어 설명을 함께 읽고, 기술의 선택 이유와 주의할 조건을 살펴봅니다.</p>
     <div class="hero-actions"><a class="primary-btn" href={base + 'aif-overview/'}>AIF부터 시작하기 <span>→</span></a><a class="secondary-btn" href={base + 'aip-overview/'}>AIP로 바로 가기</a></div>
     <div class="study-stats"><div><strong>02</strong><span>학습 트랙</span></div><div><strong>10</strong><span>영역별 상세노트</span></div><div><strong>{learningNotes.length}</strong><span>주제별 학습 문서</span></div></div>
   </header>
@@ -15,7 +15,7 @@ const supplements = learningNotes.filter(n => n.kind === 'supplement');
   <section aria-labelledby="practice-title">
     <div class="section-heading"><h2 id="practice-title">설명한 뒤, 상황에 적용해 보세요</h2></div>
     <p>공식 가이드의 34개 과업을 학습 목표로 연결하고, 각 영역에 자체 제작 상황형 문제와 모든 선택지의 해설을 넣었습니다. 공식 문제·기출·복원 문제가 아닙니다.</p>
-    <p><a class="secondary-btn" href={base + 'learning-map/'}>학습 목표·약한 부분·34문항 보기 →</a></p>
+    <p><a class="secondary-btn" href={base + 'learning-map/'}>학습 목표와 상황형 문제 34문항 보기 →</a></p>
     {Object.entries(domains).map(([exam, labels]) => <p><strong>{exam}</strong> {labels.map((label, i) => <a href={base + exam.toLowerCase() + '-domain-' + (i + 1) + '/#self-check'} style="margin-inline-end: 1rem">영역 {i + 1} 자기점검</a>)}</p>)}
   </section>
   <section class="search-panel" id="search" aria-labelledby="search-title">
@@ -33,7 +33,7 @@ const supplements = learningNotes.filter(n => n.kind === 'supplement');
   <section aria-labelledby="paths-title">
     <div class="section-heading"><h2 id="paths-title">추천 학습 순서</h2><span class="small muted">기초 이해 → 비교 → 설계·구현</span></div>
     {Object.entries(domains).map(([exam, labels], index) => <div class="track-section">
-      <div class="track-heading"><span class="track-number">0{index + 1}</span><div><p class="eyebrow">{exam}-C01</p><h3>{exam === 'AIF' ? 'AI의 기초와 올바른 선택' : '생성형 AI 시스템의 설계와 운영'}</h3><p>{exam === 'AIF' ? '개념·서비스·평가·책임을 연결해 이해합니다.' : '데이터에서 실행, 안전, 성능, 검증까지 확장합니다.'}</p></div></div>
+      <div class="track-heading"><span class="track-number">0{index + 1}</span><div><p class="eyebrow">{exam}-C01</p><h3>{exam === 'AIF' ? 'AI의 기초와 올바른 선택' : '생성형 AI 시스템의 설계와 운영'}</h3><p>{exam === 'AIF' ? '개념·서비스·평가·책임을 연결해 이해합니다.' : '데이터를 준비하고 모델과 도구를 실행하며, 안전성과 성능을 검증하는 방법을 배웁니다.'}</p></div></div>
       <a class="overview-link" href={base + exam.toLowerCase() + '-overview/'}>먼저 읽기 · {exam} 통합 학습노트 <span>→</span></a>
       <div class="domain-grid">{labels.map((label, i) => {
         const note = findNote(exam.toLowerCase() + '-domain-' + (i + 1));
