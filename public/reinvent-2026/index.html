@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0a12">
+<title>AWS re:Invent 2026 참관 후기</title>
+<style>
+:root{color-scheme:dark;--orange:#ff966e;--pink:#ff8bc1}
+*{box-sizing:border-box}
+body{font-family:Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:#0b0a12;color:#faf9fc;letter-spacing:-.035em}
+main{width:min(88%,560px);padding:42px 0}
+.strap{font-size:14px;color:#e0dae7;letter-spacing:.09em;display:flex;align-items:center;gap:14px;font-weight:700}
+.strap:before{content:"";width:30px;height:15px;background:linear-gradient(90deg,#ff8859 50%,#ff7ab8 50%)}
+h1{margin:37px 0 50px;font-size:clamp(26px,6.7vw,54px);line-height:1.23;font-weight:700;letter-spacing:-.055em}
+h1 span{display:block;color:var(--orange)}
+label{font-size:16px;font-weight:700;line-height:1.5}
+.field{display:flex;gap:12px;margin:11px 0 14px}
+input,button{font:inherit;font-size:17px;border-radius:5px;height:54px;padding:0 18px}
+input{background:#15141f;border:1px solid #777280;min-width:0;color:#fff;flex:1;letter-spacing:.03em}
+button{background:#ff986e;border:0;color:#1b0c08;font-weight:700;cursor:pointer;min-width:108px}
+button:hover{background:#ffb393}
+button:disabled{opacity:.65;cursor:wait}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+p{margin:0;color:#cac6d6;font-size:15px;line-height:1.65;min-height:3.4em;word-break:keep-all}
+p.error{color:#ff9dae}
+@media(max-width:480px){.field{display:grid;grid-template-columns:1fr}h1{margin:26px 0 38px}input,button{width:100%;height:50px}p{font-size:14px}}
+</style>
+</head><body>
+<main>
+<div class="strap">LAS VEGAS　 2026</div>
+<h1>AWS re:Invent 2026<span>참관 후기</span></h1>
+<form id="unlock" autocomplete="off" method="post">
+<label for="pass">비밀번호</label>
+<div class="field"><input type="password" id="pass" required spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="status" maxlength="128"><button id="open" type="submit" disabled>열기</button></div>
+<p id="status" role="status" aria-live="polite">전달받은 비밀번호를 입력해 주세요.</p>
+</form>
+<noscript>이 자료를 열려면 브라우저에서 자바스크립트를 허용해 주세요.</noscript>
+</main>
+
+<script>
+(()=>{
+'use strict';
+const form=document.getElementById('unlock'),status=document.getElementById('status'),btn=document.getElementById('open'),input=document.getElementById('pass');
+function bytes(b64){
+ const n=b64.length, out=new Uint8Array(n/4*3-(b64.endsWith('==')?2:b64.endsWith('=')?1:0));
+ let pos=0;
+ for(let i=0;i<n;i+=65536){
+  const part=atob(b64.slice(i,i+65536));
+  for(let j=0;j<part.length;j++)out[pos++]=part.charCodeAt(j);
+ }
+ return out;
+}
+const tell=(msg,error=false)=>{status.textContent=msg;status.classList.toggle('error',error)};
+if(!window.crypto?.subtle){tell('이 브라우저에서는 자료를 열 수 없습니다. 최신 브라우저에서 HTTPS로 접속해 주세요.',true);return}
+btn.disabled=false;
+form.addEventListener('submit',async ev=>{
+ ev.preventDefault();
+ if(btn.disabled) return;
+ btn.disabled=true;input.readOnly=true;
+ tell('자료를 여는 중입니다.');
+ try{
+  const code=input.value.replace(/[\s-]/g,'').toUpperCase();
+  const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:bytes('UaK06CAkAY0DRXK/m1hNFQ=='),iterations:600000},material,{name:'AES-GCM',length:256},false,['decrypt']);
+  const cipher=new Uint8Array(14500876);
+  const parts=10,partLength=1450088;
+  let next=0,done=0;
+  async function getParts(){
+   while(next<parts){
+    const n=next++;
+    const file='part-'+String(n+1).padStart(2,'0')+'.bin';
+    const response=await fetch(new URL(file,location.href),{credentials:'omit',referrerPolicy:'no-referrer'});
+    if(!response.ok)throw new TypeError('download');
+    const received=new Uint8Array(await response.arrayBuffer());
+    if(received.length!==Math.min(partLength,cipher.length-n*partLength))throw new TypeError('length');
+    cipher.set(received,n*partLength);
+    done++;
+    tell('자료를 불러오는 중입니다. '+Math.floor(done/parts*100)+'%');
+   }
+  }
+  const tasks=await Promise.allSettled(Array.from({length:4},getParts));
+  if(tasks.some(x=>x.status==='rejected'))throw new TypeError('download');
+  tell('비밀번호를 확인하고 있습니다.');
+  const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes('3/mTdAPUbB9uqx/4'),tagLength:128},key,cipher);
+  const deck=new TextDecoder('utf-8',{fatal:true}).decode(clear);
+  input.value='';
+  document.open();document.write(deck);document.close();
+ }catch(e){
+  btn.disabled=false;input.readOnly=false;input.value='';input.focus();
+  tell(e instanceof TypeError?'자료를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.':'자료를 열 수 없습니다. 비밀번호를 다시 확인해 주세요.',true);
+ }
+});
+})();
+</script>
+</body></html>
