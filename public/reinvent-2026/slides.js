@@ -24,7 +24,7 @@
       notesButton.hidden = true;
     }
     function fitSlide(slide){
-      const img=slide?.querySelector('.photo img[data-points]');
+      const img=Array.from(slide?.querySelectorAll('.photo img[data-points]') || []).find(item=>!item.closest('[hidden]'));
       if(!img)return;
       const mat=img.parentElement;
       if(mat.querySelector('canvas'))return;
@@ -65,6 +65,17 @@
     }
     window.addEventListener('beforeprint',()=>slides.forEach(fitSlide));
 
+    for (const button of deck.querySelectorAll('.ctx-switch')) {
+      button.addEventListener('click', () => {
+        const current = button.closest('.pair');
+        const nextView = get(button.getAttribute('aria-controls'));
+        if (!current || !nextView) return;
+        current.hidden = true;
+        nextView.hidden = false;
+        fitSlide(nextView.closest('.frame'));
+        nextView.querySelector('.ctx-switch').focus({preventScroll:true});
+      });
+    }
     let active = -1;
     let panelOpener = null;
 
