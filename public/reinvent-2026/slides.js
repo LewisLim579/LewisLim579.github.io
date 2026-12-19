@@ -10,18 +10,18 @@
     const previous = get('prevBtn');
     const next = get('nextBtn');
     const contents = get('tocBtn');
-    const notesButton = get('noteBtn');
+    const sourcesButton = get('sourcesBtn');
     const fullscreen = get('fullBtn');
     const panel = get('panel');
     const title = get('panelTitle');
     const body = get('panelBody');
     const close = get('closeBtn');
     const twoDigits = value => String(value).padStart(2, '0');
-    let speakerData = [];
+    let sourceData = [];
     try {
-      speakerData = JSON.parse(get('speakerData').textContent);
+      sourceData = JSON.parse(get('sourceData').textContent);
     } catch {
-      notesButton.hidden = true;
+      sourcesButton.hidden = true;
     }
     function fitSlide(slide){
       const img=Array.from(slide?.querySelectorAll('.photo img[data-points]') || []).find(item=>!item.closest('[hidden]'));
@@ -80,8 +80,8 @@
     let panelOpener = null;
 
     contents.setAttribute('aria-label', '목차');
-    notesButton.setAttribute('aria-label', '발표 메모');
-    [contents, notesButton].forEach(button => {
+    sourcesButton.setAttribute('aria-label', '참고 자료');
+    [contents, sourcesButton].forEach(button => {
       button.setAttribute('aria-controls', 'panel');
       button.setAttribute('aria-haspopup', 'dialog');
     });
@@ -165,27 +165,22 @@
       currentItem.scrollIntoView({block: 'nearest'});
     });
 
-    notesButton.addEventListener('click', () => {
-      const note = speakerData[active];
-      if (!note) return;
-      openPanel(notesButton, '발표 메모');
-      const label = twoDigits(active + 1) + ' / ' + twoDigits(slides.length) +
-        (note.minutes ? '　·　' + note.minutes + '분' : '');
-      appendText('p', label, 'note-time', body);
-      appendText('h3', slides[active].dataset.title, 'note-title', body);
-      const list = body.appendChild(document.createElement('ul'));
-      list.className = 'note-cues';
-      (note.cues || []).forEach(cue => appendText('li', cue, '', list));
-      if (note.source) appendText('p', '자료　' + note.source, 'note-source', body);
-      if (note.links) {
-        const list = body.appendChild(document.createElement('p'));
-        list.className = 'note-source';
-        note.links.forEach(([label,url],index) => {
-          if (index) list.append('  ·  ');
-          const anchor = list.appendChild(document.createElement('a'));
-          anchor.textContent = label; anchor.href = url;
-          anchor.target = '_blank'; anchor.rel = 'noopener noreferrer';
-        });
+    sourcesButton.addEventListener('click', () => {
+      const entry = sourceData[active];
+      if (!entry) return;
+      openPanel(sourcesButton, '참고 자료');
+      appendText('h3', slides[active].dataset.title, 'source-title', body);
+      if (entry.source) appendText('p', entry.source, 'source-credit', body);
+      if (entry.links?.length) {
+        const links = body.appendChild(document.createElement('ul'));
+        links.className = 'source-links';
+        for (const [label, url] of entry.links) {
+          const li = links.appendChild(document.createElement('li'));
+          const anchor = appendText('a', label, null, li);
+          anchor.href = url;
+          anchor.target = '_blank';
+          anchor.rel = 'noopener noreferrer';
+        }
       }
       body.scrollTop = 0;
       close.focus({preventScroll: true});
@@ -334,7 +329,6 @@
        if(e.ctrlKey||e.altKey||e.metaKey||e.defaultPrevented||viewer.open||panel.open)return;
        switch(e.key.toLowerCase()){
          case 'f': if(!fullscreen.hidden)fullscreen.click();break;
-         case 'm':notesButton.click();break;
          case 't':contents.click();break;
        }
     });
@@ -348,9 +342,8 @@
         toggleView.textContent=enlargedCanvas.hidden?'장표 확대':'원본 사진';
     });
     viewer.addEventListener('close',()=>{enlargedCanvas.width=1;enlargedCanvas.height=1;});
-    // Detailed photos stay with the presenter's references, outside the projection.
     const gallery=JSON.parse(get('photoData').textContent);
-    notesButton.addEventListener('click',()=>{
+    sourcesButton.addEventListener('click',()=>{
       const items=gallery[active+1];
       if(!items||!panel.open)return;
       const refs=body.appendChild(document.createElement('div'));

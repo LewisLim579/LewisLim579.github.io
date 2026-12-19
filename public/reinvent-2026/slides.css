@@ -50,7 +50,7 @@
 #dock button[hidden] { display: none; }
 #dock svg, #panel header svg { display: block; width: 17px; height: 17px; flex: 0 0 auto; }
 #dock #tocBtn { order: 0; margin-right: auto; }
-#dock #noteBtn { order: 1; }
+#dock #sourcesBtn { order: 1; }
 #dock #fullBtn { order: 2; margin-right: 8px; }
 #dock #counter {
   order: 3;
@@ -115,11 +115,8 @@
 #panel .contents-title { font-size: 16px; line-height: 1.45; letter-spacing: -.035em; word-break: keep-all; overflow-wrap: anywhere; }
 #panel .contents-list button[aria-current="page"] { color: #a43115; font-weight: 700; }
 #panel .contents-list button[aria-current="page"] .contents-index { color: #a43115; }
-#panel .note-time { margin: 8px 0 9px; font-weight: 700; font-size: 13px; line-height: 1.5; color: #a43115; font-variant-numeric: tabular-nums; }
-#panel .note-title { margin: 0 0 18px; font-weight: 700; font-size: 23px; line-height: 1.45; color: #171916; letter-spacing: -.045em; word-break: keep-all; }
-#panel .note-cues { padding: 0 0 0 18px; margin: 0; list-style: disc; font-size: 16px; line-height: 1.65; letter-spacing: -.02em; }
-#panel .note-cues li { padding-left: 4px; margin: 0 0 10px; list-style: disc; word-break: keep-all; overflow-wrap: anywhere; }
-#panel .note-source { margin: 19px 0 0; padding-top: 13px; border-top: 1px solid #d1cfc6; color: #5a5c52; font-size: 13px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+#panel .source-title { margin: 0 0 18px; font-weight: 700; font-size: 23px; line-height: 1.45; color: #171916; letter-spacing: -.045em; word-break: keep-all; }
+#panel .source-credit { margin: 19px 0 0; padding-top: 13px; border-top: 1px solid #d1cfc6; color: #5a5c52; font-size: 13px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
 @media (max-width: 599px) {
   #dock { gap: 1px; padding: 0 8px; }
   #dock button { min-width: 42px; min-height: 42px; gap: 5px; padding: 0 6px; }
@@ -130,7 +127,7 @@
   #panelBody { padding: 10px 16px 20px; }
 }
 @media (max-width: 360px) {
-  #dock #noteBtn .tool-label { display: none; }
+  #dock #sourcesBtn .tool-label { display: none; }
 }
 #imageView{padding:0;border:0;background:transparent;max-height:97vh;max-width:97vw;overflow:visible}
 #imageView::backdrop{background:rgba(2,10,22,.95)}
@@ -281,7 +278,10 @@ figcaption .label{white-space:nowrap}
 #dock button:is(:hover,:focus-visible):not(:disabled){color:#fff;background:#332e3b}
 #dock button:focus-visible{outline-color:#ff995f}
 #panel{background:#fff;border-color:#45414e}
-#panel .note-source a{color:#683454}
+#panel .source-links{font-size:15px;line-height:1.55;padding-left:1.2em;margin:17px 0}
+#panel .source-links li{margin:8px 0}
+#panel .source-links a{color:#683454;text-underline-offset:3px;word-break:keep-all;overflow-wrap:anywhere}
+#panel .source-links a:focus-visible{outline:2px solid #ae391d;outline-offset:3px}
 #imageView{margin:auto;max-width:98vw;max-height:98vh}
 #imageView[open]{display:flex;align-items:center;justify-content:center}
 #imageView canvas{width:min(98vw,171vh);height:auto;max-height:97vh;object-fit:contain;cursor:zoom-out;display:block}
