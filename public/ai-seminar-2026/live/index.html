@@ -1,0 +1,685 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0a11"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>OpenClaw가 보여준 Agentic AI의 등장 · AI 기술 세미나 2026</title><style>@font-face{font-family:DeckSans;src:url('../assets/kr-400.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:DeckSans;src:url('../assets/kr-700.woff') format('woff');font-weight:700;font-display:swap}
+
+#dock, #panel, #panel * { box-sizing: border-box; }
+#dock {
+  position: fixed;
+  z-index: 50;
+  inset: auto 0 0;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 clamp(12px, 2.5vw, 42px);
+  color: #252720;
+  background: #f8f7f2;
+  border-top: 1px solid #cccac1;
+  font-family: inherit;
+  line-height: 1;
+}
+#dock button, #panel button {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 2px;
+  box-shadow: none;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+#dock button {
+  min-height: 38px;
+  min-width: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 7px;
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -.018em;
+  white-space: nowrap;
+}
+#dock button[hidden] { display: none; }
+#dock svg, #panel header svg { display: block; width: 17px; height: 17px; flex: 0 0 auto; }
+#dock #tocBtn { order: 0; margin-right: auto; }
+#dock #sourcesBtn { order: 1; }
+#dock #fullBtn { order: 2; margin-right: 8px; }
+#dock #counter {
+  order: 3;
+  border-left: 1px solid #c5c6bb;
+  color: #42443d;
+  min-width: 71px;
+  padding-left: 19px;
+  margin-right: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .035em;
+  white-space: nowrap;
+}
+#dock #prevBtn { order: 4; }
+#dock #nextBtn { order: 5; }
+#dock button:is(:hover,:focus-visible):not(:disabled),
+#panel header button:is(:hover,:focus-visible),
+#panel .contents-list button:hover { background: #eae9e2; color: #171916; }
+#dock button:focus-visible, #panel button:focus-visible { outline: 2px solid #ae391d; outline-offset: 1px; }
+#dock button:disabled { opacity: .30; cursor: default; }
+#panel {
+  width: min(590px, calc(100vw - 32px));
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #bdbdb3;
+  background: #f6f4ee;
+  color: #171916;
+  border-radius: 4px;
+  box-shadow: 0 16px 75px #15171444;
+  font-family: inherit;
+  text-align: left;
+}
+#panel:not([open]) { display: none; }
+#panel[open] { display: flex; flex-direction: column; }
+#panel::backdrop { background: rgb(18 20 17 / 61%); }
+#panel header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex: none;
+  margin: 0;
+  padding: 20px 25px 17px;
+  border-bottom: 1px solid #cccac1;
+}
+#panel header h2 { margin: 0; color: inherit; font-family: inherit; font-size: 24px; line-height: 1.25; font-weight: 700; letter-spacing: -.06em; }
+#panel header button { min-width: 40px; min-height: 36px; padding: 6px 10px; font-size: 14px; font-weight: 600; }
+#panelBody { padding: 16px 25px 25px; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+#panel .contents-list { margin: 0; padding: 0; list-style: none; }
+#panel .contents-list li { margin: 0; padding: 0; border-bottom: 1px solid #dad9d0; list-style: none; }
+#panel .contents-list li:last-child { border-bottom: none; }
+#panel .contents-list button {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 8px;
+  text-align: left;
+}
+#panel .contents-index { flex: 0 0 23px; font-size: 12px; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: .025em; color: #62635c; }
+#panel .contents-title { font-size: 16px; line-height: 1.45; letter-spacing: -.035em; word-break: keep-all; overflow-wrap: anywhere; }
+#panel .contents-list button[aria-current="page"] { color: #a43115; font-weight: 700; }
+#panel .contents-list button[aria-current="page"] .contents-index { color: #a43115; }
+#panel .source-title { margin: 0 0 18px; font-weight: 700; font-size: 23px; line-height: 1.45; color: #171916; letter-spacing: -.045em; word-break: keep-all; }
+#panel .source-credit { margin: 19px 0 0; padding-top: 13px; border-top: 1px solid #d1cfc6; color: #5a5c52; font-size: 13px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 599px) {
+  #dock { gap: 1px; padding: 0 8px; }
+  #dock button { min-width: 42px; min-height: 42px; gap: 5px; padding: 0 6px; }
+  #dock #fullBtn { margin-right: 2px; }
+  #dock #fullBtn .tool-label { display: none; }
+  #dock #counter { min-width: unset; padding-left: 10px; margin: 0 2px; font-size: 11px; }
+  #panel header { padding: 14px 18px; }
+  #panelBody { padding: 10px 16px 20px; }
+}
+@media (max-width: 360px) {
+  #dock #sourcesBtn .tool-label { display: none; }
+}
+#imageView{padding:0;border:0;background:transparent;max-height:97vh;max-width:97vw;overflow:visible}
+#imageView::backdrop{background:rgba(2,10,22,.95)}
+#imageView img{display:block;max-height:95vh;max-height:95dvh;max-width:96vw;cursor:zoom-out;width:auto;height:auto;object-fit:contain}
+#imageView button{position:fixed;top:13px;right:15px;border:1px solid #91a9bf;color:#fff;background:#0b263e;padding:8px 16px;font:700 14px DeckSans,sans-serif;cursor:pointer;border-radius:3px}
+#imageView button:focus-visible{outline:2px solid white;outline-offset:2px}
+:root{
+ --ground:#0b0a11;--text:#fdfcff;--quiet:#cdcbd4;--sub:#adabb9;--orange:#ff9062;
+ --accent:#ff89c5;--pink:#ff76b5;--mint:#9eb8ff;--border:#4e4857;--band:linear-gradient(95deg,#ff8859 0%,#ff799d 56%,#ec8fe7 100%);
+ font-family:DeckSans,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-synthesis:none;
+}
+*{box-sizing:border-box}
+html,body {margin:0;padding:0;background:#000;overflow:hidden;width:100%;height:100%;color:var(--text)}
+h1,h2,h3,p,figure {margin:0;word-break:keep-all}
+#deck{position:fixed;left:50%;top:calc(var(--workH,100vh)*.5);width:1600px;height:900px;transform-origin:50% 50%;transform:translate(-50%,-50%) scale(var(--scale,1));touch-action:pinch-zoom pan-y}
+.frame{position:absolute;inset:0;display:none;width:1600px;height:900px;background:var(--ground);overflow:hidden;font-size:27px;letter-spacing:-.045em;line-height:1.47}
+.frame.current{display:block}
+.frame:focus{outline:none}
+.frame>header{position:absolute;top:47px;left:68px;right:60px}
+.frame h2{font-size:53px;font-weight:700;line-height:1.24;letter-spacing:-.055em}
+.kicker{display:flex;align-items:center;gap:14px;font:700 21px/1.38 DeckSans,sans-serif;letter-spacing:-.015em;color:var(--text);margin-bottom:15px}
+.kicker:before{content:'';height:19px;width:38px;background:linear-gradient(90deg,#ff834f 50%,#fe7bb6 50%)}
+.frame footer{position:absolute;bottom:28px;left:68px;right:67px;display:flex;align-items:center;color:#aaa5b6;letter-spacing:-.035em;font:400 17px DeckSans,sans-serif}
+.frame footer strong{color:#faf9fc;font:700 20px DeckSans,sans-serif;letter-spacing:-.055em}
+.frame footer span{padding-left:24px;border-left:1px solid #59555f;margin-left:24px;line-height:1.05}
+.frame footer b{margin-left:auto;color:#c6c1cc;font:700 18px DeckSans,sans-serif;letter-spacing:.06em}
+#dock{background:#14131b;border-color:#2e2d36;color:#eceaf2;font-family:DeckSans,sans-serif}
+#dock #counter{color:#eceaf2;border-color:#484654}
+#dock button:is(:hover,:focus-visible):not(:disabled){color:#fff;background:#332e3b}
+#dock button:focus-visible{outline-color:#ff995f}
+#panel{background:#fff;border-color:#45414e}
+#panel .source-links{font-size:15px;line-height:1.55;padding-left:1.2em;margin:17px 0}
+#panel .source-links li{margin:8px 0}
+#panel .source-links a{color:#683454;text-underline-offset:3px;word-break:keep-all;overflow-wrap:anywhere}
+#panel .source-links a:focus-visible{outline:2px solid #ae391d;outline-offset:3px}
+#imageView{margin:auto;max-width:98vw;max-height:98vh}
+#imageView[open]{display:flex;align-items:center;justify-content:center}
+#imageView canvas{width:min(98vw,171vh);height:auto;max-height:97vh;object-fit:contain;cursor:zoom-out;display:block}
+#imageView img{max-width:98vw;max-height:97vh}
+#imageView button{top:11px;right:14px;border:1px solid #8a8195;background:#171422ec}
+#imageView .original{right:91px}
+#imageView [hidden]{display:none!important}
+#imageView::backdrop{background:#000f}
+.presentation #dock{transform:translateY(100%);opacity:0;transition:opacity .15s,transform .15s}
+.presentation #dock.shown,.presentation #dock:has(button:focus-visible){transform:none;opacity:1}
+@page{size:1600px 900px;margin:0}
+@media print{
+ html,body{overflow:visible!important;width:1600px;height:auto;margin:0!important;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #dock,#imageView,#panel,.swap{display:none!important}
+ #deck{position:static!important;transform:none!important;width:1600px;height:auto}
+ section.frame{display:block!important;position:relative;inset:auto;width:1600px;height:900px;page-break-after:always;break-inside:avoid}
+ section.frame:last-child{page-break-after:auto}
+}
+:root{--apricot:#ffb184;--rose:#ff96c5;--ice:#b0bcff;--body:#e6e2eb;--dim:#b5b2c0;--rule:#4c4759}
+body{font-family:DeckSans,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#000}
+.frame{word-break:keep-all;letter-spacing:-.041em}
+.frame :is(strong,b,h1,h2,h3,th){font-weight:700}
+.frame :is(h1,h2,h3,p,dt,dd,th,td){text-wrap:pretty}
+.frame h3{font-size:32px;line-height:1.35;letter-spacing:-.04em;color:var(--apricot)}
+article:nth-child(2) h3{color:var(--rose)}
+article:nth-child(3) h3{color:var(--ice)}
+.frame em{color:var(--rose);font-style:normal}
+.frame article p,.frame td,.frame dd{font-size:28px;line-height:1.56;color:var(--body)}
+.frame h3+p{margin-top:13px}
+.frame footer strong{font-size:21px}
+.frame footer span{font-size:16px;letter-spacing:.01em}
+.frame .note,.frame .photo figcaption{font-size:20px;color:var(--dim);line-height:1.45;letter-spacing:-.022em}
+.photo{display:flex;flex-direction:column;gap:16px;min-width:0;align-items:start}
+.photo img{width:100%;object-fit:contain;cursor:zoom-in;display:block}
+.photo img:focus-visible,.film:focus-visible{outline:4px solid var(--apricot);outline-offset:6px}
+#imageView img{width:min(94vw,157vh);max-height:91vh}
+#imageView button{font:700 15px DeckSans,sans-serif}
+.pair{display:grid;position:absolute;inset:188px 68px 103px;gap:76px;align-items:center;grid-template-columns:1.45fr 1fr}
+.copy{display:flex;flex-direction:column;gap:45px}
+.question{position:absolute;bottom:110px;left:68px;right:68px;border-top:1px solid var(--rule);padding:35px 0 0;font-size:34px;font-weight:700;line-height:1.45}
+.cover{background:#060710 url('../assets/blue.jpg') no-repeat center 43% / cover}
+.cover:before{content:'';position:absolute;inset:0;background:linear-gradient(94deg,rgba(5,6,18,.85) 0%,rgba(6,6,18,.28) 64%,rgba(4,5,16,.32)),linear-gradient(transparent 35%,#0505183a 65%,#05050ed4)}
+.cover .hero{position:absolute;inset:72px 70px 108px;display:grid;grid-template-columns:1.7fr 1fr;align-items:center;gap:18px}
+.hero h1,.hero h2{font-size:89px;line-height:1.2;letter-spacing:-.067em}
+.hero h1 span{color:#fff}
+.hero .kicker{font-size:24px;margin-bottom:40px}
+.hero p{font-size:34px;line-height:1.52;margin-top:52px;color:#e0dfec;letter-spacing:-.04em}
+.hero img{width:100%;height:auto}
+.end .hero h2{font-size:106px}
+.cover footer span{display:none}
+.stock{grid-template-columns:853px 1fr;gap:66px}
+.stock .copy{gap:42px}
+.stat{border-bottom:1px solid var(--rule);padding-bottom:38px}
+.stat span{font-size:25px;font-weight:700;color:var(--apricot)}
+.stat strong{font-size:72px;display:block;letter-spacing:-.056em;line-height:1.18;margin:16px 0 16px}
+.stat p{color:var(--body);font-size:24px}
+.saas,.usage{bottom:238px;top:177px;grid-template-columns:858px 1fr;gap:66px}
+.saas img{border:1px solid #31303d}
+.news{grid-template-columns:630px 1fr;gap:96px}
+.films{display:flex;justify-content:space-between;gap:34px;padding:0 7px}
+.film{flex:1;display:block;color:white;text-decoration:none;font-size:24px;min-width:0}
+.film img{width:100%;display:block;border:1px solid var(--rule);margin-bottom:14px}
+.film span{display:flex;align-items:center;justify-content:space-between}
+.film b{font:400 28px Arial,sans-serif;color:var(--rose)}
+.film:hover span{text-decoration:underline;text-underline-offset:6px}
+.news .copy{gap:38px}
+.prompt{font-size:39px;font-weight:700;letter-spacing:-.045em;line-height:1.42}
+.news .copy .note{border-top:1px solid var(--rule);padding-top:22px}
+.machine{grid-template-columns:620px 1fr;gap:74px}
+.machine .photo{align-items:center}
+.machine .photo img{max-width:544px}
+.machine .photo figcaption{font-size:22px}
+.numbered{counter-reset:order;gap:43px}
+.numbered article{counter-increment:order;padding-left:70px;position:relative}
+.numbered h3::before{content:counter(order,decimal-leading-zero);position:absolute;left:0;letter-spacing:.012em;font-size:.88em;top:2px}
+.examples,.compare,.paths,.mapping{position:absolute;inset:205px 68px 123px}
+.examples{display:flex;flex-direction:column;justify-content:center}
+.examples article{display:grid;grid-template-columns:360px 1fr 377px;gap:20px;align-items:center;border-top:1px solid var(--rule);height:185px}
+.examples article:last-child{border-bottom:1px solid var(--rule)}
+.caseHead{display:grid;grid-template-columns:82px 1fr;align-items:baseline;row-gap:6px}
+.caseHead strong{color:var(--apricot);font-size:27px;line-height:1;letter-spacing:.01em}
+.examples article:nth-child(2) strong{color:var(--rose)}
+.examples article:nth-child(3) strong{color:var(--ice)}
+.caseHead span{color:var(--dim);font-size:20px;grid-column:2}
+.out{font-size:28px;font-weight:700;display:flex;align-items:center;gap:22px}
+.out:before,.sequence span+span:before{content:'→';font-family:Arial,sans-serif;font-weight:400;color:var(--dim)}
+.paths{display:flex;flex-direction:column;gap:53px;bottom:235px;justify-content:center}
+.paths article{display:grid;grid-template-columns:505px 1fr;gap:60px;align-items:center}
+.paths article+article{border-top:1px solid var(--rule);padding-top:46px}
+.paths article h3{font-size:31px}
+.paths article p{font-size:25px}
+.paths article{grid-template-rows:auto auto;row-gap:12px}
+.paths article p{grid-row:2;margin-top:0}
+.sequence{display:flex;justify-content:space-between;align-items:center;grid-area:1 / 2 / 3 / 3;gap:20px;font-size:29px;font-weight:700}
+.sequence span{color:#fff;display:flex;gap:27px;align-items:center}
+.sequence span+span:before{font-size:39px;line-height:1;color:var(--apricot)}
+.paths article+article .sequence span+span:before{color:var(--rose)}
+.usage{grid-template-columns:817px 1fr;gap:86px}
+.graph figcaption{display:flex;justify-content:space-between;align-items:baseline;font-size:32px;font-weight:700}
+.graph figcaption small{font-size:20px;font-weight:400;color:var(--dim)}
+.bars{display:flex;gap:28px;height:288px;border-bottom:1px solid #67616e;align-items:end;margin:41px 0 78px}
+.bar{height:100%;flex:1;display:flex;align-items:end;position:relative;justify-content:center}
+.barfill{width:92%;background:#908acf;position:relative}
+.bar:nth-child(7) .barfill{background:var(--rose)}
+.bar:first-child .barfill{background:var(--apricot)}
+.bar span,.bar b{position:absolute;left:0;right:0;bottom:-43px;text-align:center;font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:0}
+.bar b{bottom:calc(100% + 10px);font-size:25px}
+.bar:nth-child(7) b{color:var(--rose)}
+.compare{top:208px;bottom:129px}
+.compare table{width:100%;height:100%;text-align:left;border-collapse:collapse;table-layout:fixed}
+.compare :is(td,th){border-bottom:1px solid var(--rule);padding:20px 0 20px 22px;vertical-align:middle;line-height:1.52}
+.compare th{font-size:29px}
+.compare th:first-child{width:18%;padding-left:2px}
+.compare th:nth-child(2){width:39%;color:var(--apricot)}
+.compare th:nth-child(3){color:var(--rose)}
+.compare thead th{padding-top:0;border-bottom:2px solid #92889c}
+.compare thead th:first-child{color:var(--dim)}
+.mapping{display:grid;grid-template-columns:540px 1fr;gap:92px;align-items:center;bottom:229px}
+.mapping .origin{border-right:1px solid var(--rule)}
+.origin h3{margin-bottom:24px}
+.origin>div{font-size:36px;border-bottom:1px solid var(--rule);margin-right:95px;padding:18px 0}
+.model h3{color:var(--rose)}
+.model p{font-size:29px;line-height:1.5}
+.relation{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;align-items:center;font-size:36px;margin:39px 0 22px;text-align:center}
+.relation strong{line-height:1.6;background:#1f1d30;border-bottom:3px solid var(--ice);padding:15px 0}
+.relation strong:last-child{border-color:var(--rose)}
+.relation span{display:flex;align-items:center;gap:18px;color:#e0dbe9;font-size:24px}
+.relation span:before,.relation span:after{content:'';flex:1;border-top:2px solid #8e889c}
+.tasks{grid-template-columns:661px 1fr;gap:73px}
+.tasks dl{margin:0;display:grid;grid-template-columns:196px 1fr;align-items:stretch}
+.tasks :is(dt,dd){padding:23px 0;border-top:1px solid var(--rule);display:flex;align-items:center;margin:0}
+.tasks dt{font-size:27px;font-weight:700;color:var(--apricot)}
+.tasks dt:nth-of-type(2n){color:var(--rose)}
+.tasks dd{font-size:25px}
+.tasks :is(dt,dd):first-of-type{border-top:0}
+.closing{grid-template-columns:1fr 424px;gap:125px}
+.closing .photo{align-items:flex-end}
+.closing img{width:auto;height:593px}
+.closing .copy{gap:37px}
+.closing .copy article{max-width:890px}
+.closing article p{font-size:28px}
+@media screen and (orientation:portrait) and (max-width:960px){
+ #deck{width:100%;height:var(--workH);left:0;top:0;transform:none;touch-action:pan-y pinch-zoom}
+ .frame{width:100%;height:100%;position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:29px clamp(19px,5.3vw,56px) 30px;font-size:18px;letter-spacing:-.041em}
+ .frame>header,.frame footer,.pair,.question,.cover .hero,.examples,.paths,.mapping,.compare{position:relative;inset:auto;width:100%;height:auto}
+ .frame .kicker{font-size:14px;margin-bottom:11px;gap:9px}
+ .kicker:before{width:26px;height:13px}
+ .frame h2{font-size:clamp(27px,6.3vw,40px);line-height:1.36;text-wrap:balance}
+ .frame>header{margin:0 0 26px}
+ .frame footer{font-size:12px;margin-top:32px}
+ .frame footer strong{font-size:15px}.frame footer span{padding-left:12px;margin-left:12px}.frame footer span,.frame footer b{font-size:12px}
+ .frame p br,.frame td br{display:none}
+ .frame h3,.paths article h3{font-size:21px}
+ .frame article p,.frame dd,.frame td,.frame .model p{font-size:17px;line-height:1.54}
+ .frame .photo figcaption,.frame .note,.model p.note{font-size:14px}
+ .frame h3+p{margin-top:7px}
+ .pair,.copy,.examples,.mapping,.paths{display:flex;flex-direction:column;align-items:stretch;gap:25px}
+ .question{font-size:21px;margin-top:24px;padding:23px 0 0}
+ .photo{align-items:center;gap:10px}
+ .photo img{max-height:370px;max-width:100%;object-fit:contain}
+ .cover .hero{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:40px;min-height:calc(var(--workH) - 116px)}
+ .hero h1,.hero h2{font-size:clamp(33px,8.8vw,71px);line-height:1.28}
+ .hero h2{font-size:clamp(40px,10vw,68px)}
+ .hero p{font-size:clamp(19px,4.8vw,28px);margin-top:26px;line-height:1.55}
+ .hero .kicker{margin-bottom:24px}
+ .hero img{width:55%;max-width:300px;align-self:flex-end}
+ .cover .message p br{display:block}
+ .stat{padding:0 0 22px}
+ .stat span,.stat p{font-size:16px}
+ .stat strong{font-size:44px;margin:10px 0}
+ .films{gap:18px;padding:0;max-width:530px;align-self:center}
+ .film img{margin-bottom:6px}.film span{font-size:16px}.film b{font-size:18px}
+ .prompt{font-size:23px}.news .copy{gap:22px}
+ .machine .photo img{width:min(78%,360px)}
+ .numbered article{padding-left:36px}
+ .examples{gap:0}.examples article{display:flex;flex-direction:column;height:auto;gap:14px;align-items:stretch;padding:22px 0}
+ .caseHead{display:flex;align-items:baseline;gap:13px}.caseHead strong{font-size:18px}.caseHead span{font-size:14px}
+ .out{font-size:17px;gap:10px}
+ .paths article{display:block}.paths article+article{padding-top:24px}
+ .sequence{font-size:16px;gap:10px;margin-top:21px}.sequence span{gap:9px}.sequence span+span:before{font-size:25px}
+ .graph figcaption{font-size:18px;gap:8px}.graph figcaption small{font-size:13px;white-space:nowrap}
+ .bars{gap:2.9%;height:183px;margin:28px 0 42px}
+ .bar span,.bar b{font-size:clamp(11px,3.2vw,17px);bottom:-26px;white-space:nowrap;letter-spacing:-.035em}.bar b{bottom:calc(100% + 5px)}
+ .compare table,.compare tr,.compare tbody,.compare th,.frame .compare td{display:block;width:100%;border:none;padding:0}
+ .compare thead{display:none}.compare tr{border-top:1px solid var(--rule);padding:17px 0 19px}
+ .compare th{font-size:22px}.frame .compare td{margin:9px 0 0;font-size:16px}
+ .compare td:before{content:'사람이 준비';display:block;font-weight:700;color:var(--apricot);font-size:15px}
+ .compare td+td:before{content:'에이전트가 수행';color:var(--rose)}
+ .mapping .origin{border:none}
+ .origin h3{margin-bottom:10px}.origin>div{font-size:20px;margin-right:0;padding:11px 0}
+ .relation{font-size:21px;margin:22px 0 13px}.relation span{font-size:15px;gap:9px}.relation strong{padding:7px 0}
+ .tasks dl{grid-template-columns:32% 1fr}.tasks :is(dt,dd){padding:15px 0;align-items:baseline}.tasks dt{font-size:17px}
+ .closing{gap:28px}.closing .photo{align-items:center}.closing .photo img{height:312px}
+}
+@media print{
+ .frame>footer{bottom:28px}
+ #dock{display:none!important}
+}
+</style></head><body><main id="deck" aria-label="OpenClaw가 보여준 Agentic AI의 등장"><section id="s1" class="frame cover current" data-title="OpenClaw가 보여준 Agentic AI의 등장" aria-label="1장 OpenClaw가 보여준 Agentic AI의 등장"><div class="hero"><div class="message"><div class="kicker">AI 기술 세미나　　2026</div><h1>OpenClaw가 보여준 <br><span>Agentic AI의 등장</span></h1><p>AI 에이전트 개발부터 바이브 코딩까지, <br>어디까지 직접 해야 할까?</p></div><img alt="OpenClaw" src="../assets/openclaw.png"></div><footer><strong>OpenClaw</strong><span>AI 기술 세미나　2026</span><b>01</b></footer></section>
+<section id="s2" class="frame " data-title="소프트웨어 주가가 흔들린 이유" aria-label="2장 소프트웨어 주가가 흔들린 이유"><header><div class="kicker">2026년 초 미국 소프트웨어 시장</div><h2>소프트웨어 주가가 흔들린 이유</h2></header><div class="pair stock"><figure class="photo "><img src="../assets/indices.png" alt="연초 대비 두 지수의 수익률 비교. SPSISS는 19.15% 하락, SPXXTSUP는 2.39% 상승"><figcaption>Google Finance　·　2026년 초 두 지수의 연초 대비 수익률</figcaption></figure>
+ <div class="copy"><div class="stat"><span>S&amp;P 500 소프트웨어·서비스 부문</span><strong>약 1조 달러</strong><p>1월 28일부터 2월 5일까지 줄어든 시가총액</p></div>
+ <article><h3>투자자들이 주목한 변화</h3><p>Claude Cowork와 OpenClaw가 여러 앱에서 일을 처리하기 시작하면서 소프트웨어 기업이 지금처럼 수익을 낼 수 있을지 우려가 커졌다.</p></article></div></div><footer><strong>OpenClaw</strong><span>AI 기술 세미나　2026</span><b>02</b></footer></section>
+<section id="s3" class="frame " data-title="AI가 여러 SaaS를 오간다면" aria-label="3장 AI가 여러 SaaS를 오간다면"><header><div class="kicker">SaaS의 수익 모델</div><h2>AI가 여러 SaaS를 오간다면</h2></header><div class="pair saas"><figure class="photo "><img src="../assets/saas.png" alt="OpenClaw가 여러 업무용 소프트웨어와 데이터를 연결하는 개념도"><figcaption>CRM과 ERP 등 여러 업무 시스템에 연결된 에이전트</figcaption></figure><div class="copy"><article><h3>한 사람이 여러 화면에서 하던 일</h3><p>CRM에서 고객을 찾고 ERP에서 거래 내역을 내려받아 보고서에 옮기는 과정</p></article><article><h3>에이전트에게 맡길 수 있는 일</h3><p>필요한 기록을 각 시스템에서 조회하고, 데이터를 대조해 보고서까지 작성</p></article></div></div><p class="question">화면을 직접 쓰는 사람이 줄어도 <em>사용자별 라이선스</em>가 지금만큼 필요할까?</p><footer><strong>OpenClaw</strong><span>AI 기술 세미나　2026</span><b>03</b></footer></section>
+<section id="s4" class="frame " data-title="뉴스에 등장한 OpenClaw" aria-label="4장 뉴스에 등장한 OpenClaw"><header><div class="kicker">국내 언론이 소개한 AI 에이전트</div><h2>뉴스에 등장한 OpenClaw</h2></header><div class="pair news"><div class="films"><a class="film" href="https://www.youtube.com/watch?v=SFO7z_b03kg" target="_blank" rel="noopener noreferrer" aria-label="이것만 보면 오픈클로 아는 척 가능 유튜브에서 보기"><img src="../assets/klab.png" alt="이것만 보면 오픈클로 아는 척 가능"><span>KBS 크랩<b aria-hidden="true">↗</b></span></a><a class="film" href="https://www.youtube.com/watch?v=PbsoifVfRKY" target="_blank" rel="noopener noreferrer" aria-label="오픈클로, 그래서 뭐가 다른데? 유튜브에서 보기"><img src="../assets/vmg.png" alt="오픈클로, 그래서 뭐가 다른데?"><span>SBS 비디오머그<b aria-hidden="true">↗</b></span></a></div>
+ <div class="copy"><div class="prompt">“오늘 저녁에 갈 식당을 예약해 줘.”</div><article><h3>요청은 메신저에서</h3><p>사용자는 원하는 결과와 조건을 전달</p></article><article><h3>실행은 연결한 도구로</h3><p>에이전트가 예약 페이지를 열어 가능한 시간을 찾고, 허용된 범위에서 다음 단계로 진행</p></article><p class="note">썸네일을 누르면 유튜브 원본 영상이 열립니다.</p></div></div><footer><strong>OpenClaw</strong><span>AI 기술 세미나　2026</span><b>04</b></footer></section>
+<section id="s5" class="frame " data-title="메신저에서 시작해 내 기기에서 실행" aria-label="5장 메신저에서 시작해 내 기기에서 실행"><header><div class="kicker">OpenClaw의 작동 방식</div><h2>메신저에서 시작해 내 기기에서 실행</h2></header><div class="pair machine"><figure class="photo "><img src="../assets/tools.png" alt="OpenClaw가 채팅, 파일, 브라우저와 메모리를 연결하는 구성"><figcaption>Clawdbot　 →　 Moltbot　 →　 OpenClaw</figcaption></figure><div class="copy numbered"><article><h3>메신저로 요청</h3><p>Telegram, WhatsApp, Slack 등 평소 쓰는 채널에서 할 일과 조건을 전달</p></article><article><h3>기기에서 실행</h3><p>OpenClaw를 설치한 기기에서 허용한 파일을 읽고 브라우저와 앱을 조작</p></article><article><h3>다음 작업에 기억 활용</h3><p>업무에 필요한 정보를 로컬 파일에 기록해 두고 다음 요청에서 다시 참조</p></article></div></div><footer><strong>OpenClaw</strong><span>AI 기술 세미나　2026</span><b>05</b></footer></section>
+<section id="s6" class="frame " data-title="식당 예약부터 카페 마감까지" aria-label="6장 식당 예약부터 카페 마감까지"><header><div class="kicker">에이전트 활용 사례</div><h2>식당 예약부터 카페 마감까지</h2></header>
+ <div class="examples">
+ <article><div class="caseHead"><strong>01</strong><h3>식당 예약</h3><span>소개 사례</span></div><div><p>온라인 예약에 실패하면 식당 연락처를 찾고 <br>음성 통화 도구로 예약을 다시 시도</p></div><div class="out">예약 가능 여부 확인</div></article>
+ <article><div class="caseHead"><strong>02</strong><h3>아침 뉴스</h3><span>직접 사용</span></div><div><p>매일 아침 WTI 가격에 영향을 줄 만한 <br>해외 뉴스를 찾아 주요 내용 요약</p></div><div class="out">텔레그램으로 브리핑 수신</div></article>
+ <article><div class="caseHead"><strong>03</strong><h3>카페 마감</h3><span>소개 사례</span></div><div><p>장부와 창고 사진을 대조해 재고 차이를 찾고 <br>마감 내역을 엑셀 파일로 정리</p></div><div class="out">마감 자료를 이메일로 발송</div></article>
+ </div><footer><strong>OpenClaw</strong><span>AI 기술 세미나　2026</span><b>06</b></footer></section>
+<section id="s7" class="frame " data-title="누가 다음 단계를 정할까?" aria-label="7장 누가 다음 단계를 정할까?"><header><div class="kicker">워크플로와 에이전트</div><h2>누가 다음 단계를 정할까?</h2></header>
+ <div class="paths">
+  <article><h3>사람이 순서를 정하는 워크플로</h3><p>n8n이나 Dify 등에서 호출할 도구와 실행 순서, 오류가 났을 때의 처리 방법을 미리 설계</p>
+  <div class="sequence"><span>요청 접수</span><span>예약 API 호출</span><span>실패 시 담당자 알림</span></div></article>
+  <article><h3>목표에 따라 방법을 고르는 에이전트</h3><p>OpenClaw가 실행 결과를 확인한 뒤, 다음 단계에 필요한 도구를 허용된 범위에서 선택</p>
+  <div class="sequence"><span>온라인 예약 시도</span><span>오류 확인</span><span>전화 예약 시도</span></div></article>
+ </div>
+ <p class="question">API가 없는 시스템에서도 <em>화면을 읽고 조작하는 방식</em>으로 작업을 이어갈 수 있다.</p><footer><strong>OpenClaw</strong><span>AI 기술 세미나　2026</span><b>07</b></footer></section>
+<section id="s8" class="frame " data-title="한 번의 요청에 AI는 몇 번이나 일할까?" aria-label="8장 한 번의 요청에 AI는 몇 번이나 일할까?"><header><div class="kicker">에이전트의 작업량과 인프라 수요</div><h2>한 번의 요청에 AI는 몇 번이나 일할까?</h2></header><div class="pair usage"><figure class="graph"><figcaption>OpenRouter 주간 토큰 사용량 <small>단위　조 토큰</small></figcaption><div class="bars"><div class="bar"><div class="barfill" style="height:40.000%"><b>5.6</b></div><span>12/29</span></div><div class="bar"><div class="barfill" style="height:45.714%"><b>6.4</b></div><span>1/5</span></div><div class="bar"><div class="barfill" style="height:54.286%"><b>7.6</b></div><span>1/12</span></div><div class="bar"><div class="barfill" style="height:53.571%"><b>7.5</b></div><span>1/19</span></div><div class="bar"><div class="barfill" style="height:59.286%"><b>8.3</b></div><span>1/26</span></div><div class="bar"><div class="barfill" style="height:70.000%"><b>9.8</b></div><span>2/2</span></div><div class="bar"><div class="barfill" style="height:92.857%"><b>13</b></div><span>2/9</span></div></div>
+ <p class="note">2025년 12월 29일~2026년 2월 9일　·　OpenRouter 집계</p></figure><div class="copy"><article><h3>사용자는 한 번 요청</h3><p>에이전트는 자료를 읽고, 도구를 고르고, 결과를 확인할 때마다 모델을 다시 호출할 수 있다.</p></article><article><h3>재시도할 때마다 늘어나는 연산량</h3><p>중간 결과를 다시 읽거나 실패한 작업을 재시도하면 처리할 토큰도 늘어난다.</p></article></div></div><p class="question">에이전트 사용량이 늘면 <em>데이터센터 투자와 기술 개발</em>도 빨라질까?</p><footer><strong>OpenClaw</strong><span>AI 기술 세미나　2026</span><b>08</b></footer></section>
+<section id="s9" class="frame " data-title="AI가 업무에 필요한 자료를 직접 찾는다면" aria-label="9장 AI가 업무에 필요한 자료를 직접 찾는다면"><header><div class="kicker">기업 업무에서 달라지는 점</div><h2>AI가 업무에 필요한 자료를 직접 찾는다면</h2></header>
+ <div class="compare">
+ <table><thead><tr><th>구분</th><th>사람이 자료를 준비할 때</th><th>에이전트에 업무를 맡길 때</th></tr></thead><tbody>
+ <tr><th>파일</th><td>필요한 문서를 찾아 정리한 뒤 <br>AI에 첨부</td><td>에이전트가 허용된 폴더에서 <br>관련 파일을 찾아 필요한 항목 추출</td></tr>
+ <tr><th>업무 시스템</th><td>여러 시스템의 화면을 오가며 <br>조회 결과를 한곳에 정리</td><td>에이전트가 여러 시스템에서 기록을 <br>조회하고 대조한 뒤 다음 작업 실행</td></tr>
+ <tr><th>업무 지식</th><td>담당자가 경험에 따라 판단하고 <br>예외가 생길 때마다 기준을 설명</td><td>담당자가 남긴 판단 기준과 예외 조건을 <br>에이전트가 업무 처리 시 참조</td></tr>
+ </tbody></table></div><footer><strong>OpenClaw</strong><span>AI 기술 세미나　2026</span><b>09</b></footer></section>
+<section id="s10" class="frame " data-title="AI도 거래처를 구분하려면" aria-label="10장 AI도 거래처를 구분하려면"><header><div class="kicker">AI Readable Data와 컨텍스트 엔지니어링</div><h2>AI도 거래처를 구분하려면</h2></header>
+ <div class="mapping">
+ <div class="origin"><h3>시스템마다 다른 식별자</h3><div>고객 ID</div><div>Customer No.</div><div>거래처 코드</div></div>
+ <div class="model"><h3>먼저 확인할 업무 기준</h3><p>각 코드가 가리키는 대상이 고객사인지, <br>그 회사가 운영하는 사업장인지 구분</p>
+ <div class="relation"><strong>고객사</strong><span>운영</span><strong>사업장</strong></div>
+ <p class="note">예시　고객사 한 곳이 여러 사업장을 운영하는 경우</p></div></div>
+ <p class="question"><em>온톨로지</em>는 고객사와 사업장 같은 업무 개념과 속성, 서로의 관계를 정의한 지식 모델이다.</p><footer><strong>OpenClaw</strong><span>AI 기술 세미나　2026</span><b>10</b></footer></section>
+<section id="s11" class="frame " data-title="AI에 어디까지 맡길까?" aria-label="11장 AI에 어디까지 맡길까?"><header><div class="kicker">기업 IT의 역할</div><h2>AI에 어디까지 맡길까?</h2></header><div class="pair tasks"><figure class="photo "><img src="../assets/ai-data.png" alt="업무 데이터와 API, 화면, 승인 절차와 실행 기록을 연결한 개념도"><figcaption>AI가 업무를 처리하는 데 필요한 데이터와 실행 조건</figcaption></figure><dl><dt>데이터</dt><dd>업무 용어와 실제 데이터, 그 관계를 연결</dd>
+ <dt>업무 범위</dt><dd>시작 조건부터 완료 기준까지 업무 단위로 정의</dd>
+ <dt>연결 방식</dt><dd>API로 처리할 구간과 화면 조작이 필요한 구간 구분</dd>
+ <dt>권한과 기록</dt><dd>데이터 접근 범위와 승인 절차, 실행 기록 설계</dd>
+ <dt>사람의 판단</dt><dd>담당자에게 확인할 예외와 최종 승인 시점 지정</dd></dl></div><footer><strong>OpenClaw</strong><span>AI 기술 세미나　2026</span><b>11</b></footer></section>
+<section id="s12" class="frame " data-title="IT를 하는 우리에게 생긴 기회" aria-label="12장 IT를 하는 우리에게 생긴 기회"><header><div class="kicker">기술과 시장을 함께 보는 이유</div><h2>IT를 하는 우리에게 생긴 기회</h2></header><div class="pair closing"><div class="copy"><article><h3>기술을 직접 써 볼 수 있는 자리</h3><p>새 도구가 나오면 우리 업무에 써 보고, 어디까지 맡길 수 있는지 확인할 수 있다.</p></article><article><h3>산업의 변화를 읽는 단서</h3><p>AI가 여러 앱에서 일하는 모습을 보면 시장이 왜 소프트웨어 가격과 수익 모델에 주목했는지도 이해하기 쉽다.</p></article><article><h3>각자 해 본 일을 나누는 시간</h3><p>같은 기술도 맡은 업무에 따라 다른 곳에서 막힌다. 서로 어떻게 풀었는지 들어 보면 다음에 시도할 방법이 늘어난다.</p></article></div><figure class="photo "><img src="../assets/market.png" alt="도시와 시장 그래프를 함께 그린 세미나 원본 일러스트"></figure></div><footer><strong>OpenClaw</strong><span>AI 기술 세미나　2026</span><b>12</b></footer></section>
+<section id="s13" class="frame cover end" data-title="감사합니다" aria-label="13장 감사합니다"><div class="hero"><div class="message"><div class="kicker">AI 기술 세미나　　2026</div><h2>감사합니다</h2></div><img alt="OpenClaw" src="../assets/openclaw.png"></div><footer><strong>OpenClaw</strong><span>AI 기술 세미나　2026</span><b>13</b></footer></section></main><aside id="dock" role="navigation" aria-label="발표 조작"><button type="button" id="tocBtn" aria-label="목차" title="목차"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg><span class="tool-label">목차</span></button><span id="counter">01 / 13</span><button type="button" id="prevBtn" aria-label="이전 장" title="이전 장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 4-8 8 8 8"></path></svg></button><button type="button" id="nextBtn" aria-label="다음 장" title="다음 장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4 8 8-8 8"></path></svg></button><button type="button" id="sourcesBtn" aria-label="참고 자료" title="참고 자료"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"></path></svg><span class="tool-label">참고 자료</span></button><button type="button" id="fullBtn" aria-label="전체 화면" title="전체 화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"></path></svg><span class="tool-label">전체 화면</span></button></aside><dialog id="panel"><header><h2 id="panelTitle"></h2><button type="button" id="closeBtn" aria-label="닫기">닫기</button></header><div id="panelBody"></div></dialog><script id="sourceData" type="application/json">[{"source":"2026년 AI 기술 세미나 · OpenClaw와 기업의 업무 자동화. 기술과 시장 동향은 발표 당시를 기준으로 정리했습니다.","links":[["OpenClaw 공식 소개","https://openclaw.ai/blog/introducing-openclaw/"],["OpenClaw GitHub 저장소","https://github.com/openclaw/openclaw"]]},{"source":"원자료 2~3쪽. 왼쪽은 Google Finance 그래프의 연초 대비 수익률입니다. 오른쪽은 로이터가 2월 5일 보도한 S&P 500 소프트웨어·서비스 부문의 1월 28일 이후 시가총액 감소액입니다. 시장 반응은 당시 여러 요인 중 AI에 초점을 맞춘 발표자의 해석입니다.","links":[["Reuters · 미국 소프트웨어 업종 주가 하락, 2026. 2. 5.","https://www.reuters.com/business/us-software-stocks-stabilize-after-bruising-selloff-ai-disruption-fears-2026-02-05/"],["OpenClaw 공개 당시 소개","https://openclaw.ai/blog/introducing-openclaw/"]]},{"source":"원자료 4쪽. 사용자 수를 기준으로 요금을 매기는 SaaS의 가치가 어떻게 달라질지 던진 질문입니다. 업무 시스템에는 여전히 원본 데이터, 접근 권한, 처리 기록이 남습니다. 그림은 세미나 원본에 실린 개념도입니다.","links":[]},{"source":"원자료 5쪽. 세미나에 사용한 두 영상의 화면입니다. 식당 예약 요청은 에이전트가 작동하는 방식을 설명하기 위한 예시입니다.","links":[["KBS 크랩 · 이것만 보면 오픈클로 아는 척 가능","https://www.youtube.com/watch?v=SFO7z_b03kg"],["SBS 비디오머그 · 오픈클로, 그래서 뭐가 다른데?","https://www.youtube.com/watch?v=PbsoifVfRKY"]]},{"source":"원자료 6~7쪽. 표시된 이름은 프로젝트 명칭의 변천입니다. 메모리에 저장한 내용과 실행 가능한 도구의 범위는 설치 환경과 권한 설정에 따라 달라집니다.","links":[["OpenClaw · 프로젝트 소개와 이름의 유래","https://openclaw.ai/blog/introducing-openclaw/"],["OpenClaw · 브라우저 제어","https://docs.openclaw.ai/ko/tools/browser"],["OpenClaw · 파일 기반 메모리","https://docs.openclaw.ai/concepts/memory"],["원자료에 연결된 GitHub 프로젝트 순위","https://github.com/EvanLi/Github-Ranking/blob/master/Top100/Top-100-stars.md"],["세미나 당시 GitHub 스타 수 비교 그래프","../assets/stars.png"],["세미나에 소개된 Mac mini 사진","../assets/mini.png"]]},{"source":"원자료 8~9쪽. 아침 뉴스 요약은 발표자의 사용 경험입니다. 식당 예약과 카페 마감은 세미나에서 소개한 다른 사용자의 사례로, 필요한 도구와 권한을 연결한 환경을 전제로 합니다. WTI는 서부 텍사스산 원유를 뜻합니다.","links":[["OpenClaw · 연결할 수 있는 기능","https://docs.openclaw.ai/ko/concepts/features"]]},{"source":"원자료 10~11쪽. 식당 예약을 예로 두 가지 실행 방식을 비교했습니다. 제품마다 한 가지 방식만 지원한다는 뜻은 아닙니다. 실제 업무에서는 고정 절차와 에이전트의 판단을 함께 쓸 수 있습니다.","links":[["Anthropic · 워크플로와 에이전트","https://www.anthropic.com/research/building-effective-agents"],["OpenClaw · 브라우저 도구","https://docs.openclaw.ai/ko/tools/browser"]]},{"source":"원자료 12~13쪽의 차트를 다시 그렸습니다. 토큰은 AI 모델이 처리하는 텍스트 등의 단위입니다. 그래프는 OpenRouter에서 처리한 전체 주간 사용량입니다. OpenClaw만의 사용량이나 요청당 호출 수를 측정한 자료는 아닙니다.","links":[["세미나에 사용한 OpenRouter 원본 그래프","../assets/openrouter.png"],["Business Insider · 2월 9일 주간 토큰 집계","https://www.businessinsider.com/openclaw-ai-demand-token-use-surge-nvidia-pricing-jumps-2026-2"]]},{"source":"원자료 14쪽. 회사가 업무 데이터와 도구에 접근할 수 있도록 준비했을 때 예상하는 업무 방식의 변화입니다.","links":[]},{"source":"원자료 15~16쪽. 시스템마다 다른 코드를 공통 업무 개념에 연결하는 예시입니다. 실제 회사의 고객·사업장 코드나 데이터 구조를 공개한 것이 아닙니다. 컨텍스트 엔지니어링은 AI가 판단할 때 필요한 정보와 도구를 적절히 제공하도록 설계하는 일입니다.","links":[["Anthropic · 에이전트를 위한 컨텍스트 엔지니어링","https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"]]},{"source":"원자료 17쪽. 업무 한 건을 끝내려면 어떤 조건이 필요한지 정리한 발표자의 제안입니다. 작은 범위에서 먼저 검증하고 반복해서 쓸 기준을 정리하는 방식입니다.","links":[["OpenClaw · 브라우저 제어","https://docs.openclaw.ai/ko/tools/browser"]]},{"source":"원자료 18~19쪽. 기술을 직접 경험하고 업무와 산업의 변화를 함께 읽어 보자는 발표자의 소감입니다.","links":[]},{"source":"2026년 AI 기술 세미나 · OpenClaw가 보여준 Agentic AI의 등장","links":[["OpenClaw 소개","https://openclaw.ai/blog/introducing-openclaw/"],["OpenClaw 문서","https://docs.openclaw.ai/"]]}]</script>
+<script>(() => {
+  'use strict';
+
+  function initialize() {
+    const deck = document.getElementById('deck');
+    const slides = Array.from(deck.querySelectorAll('.frame'));
+    if (!slides.length) return;
+    const get = id => document.getElementById(id);
+    const counter = get('counter');
+    const previous = get('prevBtn');
+    const next = get('nextBtn');
+    const contents = get('tocBtn');
+    const sourcesButton = get('sourcesBtn');
+    const fullscreen = get('fullBtn');
+    const panel = get('panel');
+    const title = get('panelTitle');
+    const body = get('panelBody');
+    const close = get('closeBtn');
+    const twoDigits = value => String(value).padStart(2, '0');
+    let sourceData = [];
+    try {
+      sourceData = JSON.parse(get('sourceData').textContent);
+    } catch {
+      sourcesButton.hidden = true;
+    }
+    let active = -1;
+    let panelOpener = null;
+
+    contents.setAttribute('aria-label', '목차');
+    sourcesButton.setAttribute('aria-label', '참고 자료');
+    [contents, sourcesButton].forEach(button => {
+      button.setAttribute('aria-controls', 'panel');
+      button.setAttribute('aria-haspopup', 'dialog');
+    });
+    panel.setAttribute('aria-labelledby', 'panelTitle');
+    counter.setAttribute('aria-live', 'polite');
+    counter.setAttribute('aria-atomic', 'true');
+
+    function indexFromLocation() {
+      const index = slides.findIndex(slide => '#' + slide.id === location.hash.split('-')[0]);
+      return index === -1 ? 0 : index;
+    }
+
+    function advance(direction){goTo(active+direction)}
+    function activate(index){
+      if(active===index)return;
+      if(viewer.open)viewer.close();
+      const old = slides[active];
+      const moveFocus = old && old.contains(document.activeElement);
+      active = index;
+      slides.forEach((slide, i) => {
+        const current = i === active;
+        slide.classList.toggle('current', current);
+        slide.inert = !current;
+        slide.setAttribute('aria-hidden', String(!current));
+      });
+      previous.disabled = active === 0;
+      next.disabled = active === slides.length - 1;
+      counter.textContent = twoDigits(active + 1) + ' / ' + twoDigits(slides.length);
+      counter.setAttribute('aria-label', (active + 1) + '장 / 전체 ' + slides.length + '장');
+      slides[active].scrollTop = 0;
+      deck.scrollTop = 0;
+      if (moveFocus) {
+        slides[active].setAttribute('tabindex', '-1');
+        slides[active].focus({preventScroll: true});
+      }
+    }
+
+    function goTo(index) {
+      if (index < 0 || index >= slides.length || index === active) return;
+      const hash = '#' + slides[index].id;
+      try {
+        history.pushState(null, '', hash);
+      } catch {
+        location.hash = hash;
+      }
+      activate(index);
+    }
+
+    function openPanel(opener, label) {
+      panelOpener = opener;
+      title.textContent = label;
+      body.replaceChildren();
+      panel.showModal();
+    }
+
+    function appendText(tag, text, className, parent) {
+      const element = document.createElement(tag);
+      element.textContent = text;
+      if (className) element.className = className;
+      parent.appendChild(element);
+      return element;
+    }
+
+    contents.addEventListener('click', () => {
+      openPanel(contents, '목차');
+      const list = document.createElement('ol');
+      list.className = 'contents-list';
+      body.appendChild(list);
+      slides.forEach((slide, i) => {
+        const item = list.appendChild(document.createElement('li'));
+        const button = item.appendChild(document.createElement('button'));
+        button.type = 'button';
+        if (i === active) button.setAttribute('aria-current', 'page');
+        appendText('span', twoDigits(i + 1), 'contents-index', button);
+        appendText('span', slide.dataset.title || (i + 1) + '장', 'contents-title', button);
+        button.addEventListener('click', () => {
+          panel.close();
+          goTo(i);
+        });
+      });
+      const currentItem = list.querySelector('[aria-current="page"]');
+      currentItem.focus({preventScroll: true});
+      currentItem.scrollIntoView({block: 'nearest'});
+    });
+
+    sourcesButton.addEventListener('click', () => {
+      const entry = sourceData[active];
+      if (!entry) return;
+      openPanel(sourcesButton, '참고 자료');
+      appendText('h3', slides[active].dataset.title, 'source-title', body);
+      if (entry.source) appendText('p', entry.source, 'source-credit', body);
+      if (entry.links?.length) {
+        const links = body.appendChild(document.createElement('ul'));
+        links.className = 'source-links';
+        for (const [label, url] of entry.links) {
+          const li = links.appendChild(document.createElement('li'));
+          const anchor = appendText('a', label, null, li);
+          anchor.href = url;
+          anchor.target = '_blank';
+          anchor.rel = 'noopener noreferrer';
+        }
+      }
+      body.scrollTop = 0;
+      close.focus({preventScroll: true});
+    });
+
+    close.addEventListener('click', () => panel.close());
+    panel.addEventListener('click', event => {
+      if (event.target !== panel) return;
+      const rect = panel.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) panel.close();
+    });
+    panel.addEventListener('close', () => {
+      if (panelOpener) panelOpener.focus({preventScroll: true});
+      panelOpener = null;
+    });
+
+    previous.addEventListener('click', () => advance(-1));
+    next.addEventListener('click', () => advance(1));
+
+    const root = document.documentElement;
+    const request = root.requestFullscreen || root.webkitRequestFullscreen;
+    const leave = document.exitFullscreen || document.webkitExitFullscreen;
+    function inFullscreen() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+    function updateFull() {
+      if(typeof fitViewport==='function')fitViewport();const label = inFullscreen() ? '전체 화면 종료' : '전체 화면';
+      const text = fullscreen.querySelector('.tool-label');
+      if (text) text.textContent = label;
+      fullscreen.setAttribute('aria-label', label);
+      fullscreen.setAttribute('aria-pressed', String(inFullscreen()));
+      fullscreen.title = label;
+    }
+    fullscreen.hidden = !request || !leave ||
+      !(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+    updateFull();
+    fullscreen.addEventListener('click', async () => {
+      try {
+        if (inFullscreen()) await leave.call(document);
+        else await request.call(root);
+      } catch {
+        fullscreen.hidden = true;
+      }
+      updateFull();
+    });
+    document.addEventListener('fullscreenchange', updateFull);
+    document.addEventListener('webkitfullscreenchange', updateFull);
+
+    document.addEventListener('keydown', event => {
+      if (viewer.open || panel.open || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+      if ((event.key===' ' && event.target.closest?.('button,a')) || event.target.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"])')) return;
+      let target;
+      switch (event.key) {
+        case 'ArrowRight': case 'PageDown': target = active + 1; break;
+        case 'ArrowLeft': case 'PageUp': target = active - 1; break;
+        case ' ': target = active + (event.shiftKey ? -1 : 1); break;
+        case 'Home': target = 0; break;
+        case 'End': target = slides.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      if(event.key==='Home'||event.key==='End')goTo(target);else advance(target-active);
+    });
+
+    const viewer = document.createElement('dialog');
+    viewer.id = 'imageView';
+    viewer.setAttribute('aria-label','이미지 확대');
+    const enlarged = viewer.appendChild(document.createElement('img'));
+    const endView = viewer.appendChild(document.createElement('button'));
+    endView.type = 'button';
+    endView.textContent='닫기';
+    document.body.appendChild(viewer);
+    endView.addEventListener('click',()=>viewer.close());
+    viewer.addEventListener('click',e=>{if(!e.target.closest('button'))viewer.close()});
+    viewer.addEventListener('close',()=>{enlarged.removeAttribute('src');});
+    for(const photo of deck.querySelectorAll('.photo img')){
+      photo.tabIndex=0;
+      photo.setAttribute('role','button');
+      photo.setAttribute('aria-label',photo.alt+' 확대');
+      photo.setAttribute('title','이미지 확대');
+      function openPhoto(){
+        enlarged.src=photo.src;enlarged.alt=photo.alt;
+        viewer.showModal();endView.focus({preventScroll:true});
+      }
+      photo.addEventListener('click',openPhoto);
+      photo.addEventListener('keydown',e=>{
+        if(e.key==='Enter'||e.key===' '){
+          e.preventDefault(); e.stopPropagation(); openPhoto();
+        }
+      });
+    }
+
+    let swipe = null;
+    deck.addEventListener('touchstart', event => {
+      if (event.touches.length !== 1 || panel.open ||
+          event.target.closest?.('button,a,input,textarea,select')) { swipe = null; return; }
+      const point = event.touches[0];
+      swipe = {x: point.clientX, y: point.clientY, id: point.identifier};
+    }, {passive: true});
+    deck.addEventListener('touchcancel', () => { swipe = null; }, {passive: true});
+    deck.addEventListener('touchend', event => {
+      if (!swipe) return;
+      const point = Array.from(event.changedTouches).find(touch => touch.identifier === swipe.id);
+      if (!point) { swipe = null; return; }
+      const dx = point.clientX - swipe.x;
+      const dy = point.clientY - swipe.y;
+      swipe = null;
+      if (Math.abs(dx) >= 60 && Math.abs(dx) > 1.8 * Math.abs(dy)) advance(dx < 0 ? 1 : -1);
+    }, {passive: true});
+    function syncLocation() {
+      if (panel.open) panel.close();
+      if(viewer.open)viewer.close();
+      activate(indexFromLocation());
+    }
+    window.addEventListener('hashchange', syncLocation);
+    window.addEventListener('popstate', syncLocation);
+    function fitViewport(){
+      const full=inFullscreen();
+      const utils=document.getElementById('dock');
+      document.documentElement.classList.toggle('presentation',full);
+      const H=window.innerHeight-(full?0:utils.offsetHeight);
+      const width=window.innerWidth;
+      const s=Math.min(width/1600,H/900);
+      deck.style.setProperty('--scale',s);
+      deck.style.setProperty('--workH',H+'px');
+    }
+    window.addEventListener('resize',fitViewport);
+    fitViewport();
+    let hideTimer=0;
+    const dock=get('dock');
+    function revealBar(e){
+      if(!inFullscreen())return;
+      if(e&&e.type==='mousemove'&&e.clientY<innerHeight-85)return;
+      clearTimeout(hideTimer);
+      dock.classList.add('shown');
+      hideTimer=setTimeout(()=>dock.classList.remove('shown'),2200);
+    }
+    document.addEventListener('mousemove',revealBar);
+    document.addEventListener('touchstart',revealBar,{passive:true});
+    document.addEventListener('keydown',e=>{
+       if(e.ctrlKey||e.altKey||e.metaKey||e.defaultPrevented||viewer.open||panel.open)return;
+       switch(e.key.toLowerCase()){
+         case 'f': if(!fullscreen.hidden)fullscreen.click();break;
+         case 't':contents.click();break;
+       }
+    });
+    syncLocation();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize, {once: true});
+  else initialize();
+})();
+</script></body></html>
