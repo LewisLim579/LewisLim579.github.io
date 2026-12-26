@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#111118">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-s/51AL5a52To07nfg4NFrYHVDvaLfB3Gsl0lRnc0VaA='; style-src 'unsafe-inline'; img-src https://lewislim579.github.io data:; frame-src https://lewislim579.github.io; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-usDIwKJkemqzIAE0jS1K5kUkOQNpn4zQmD4Jp4+LnC0='; style-src 'unsafe-inline'; img-src https://lewislim579.github.io data:; frame-src https://lewislim579.github.io; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>AWS re:Invent 2026 참관 후기 · 발표 연습</title>
 <style>
 :root{color-scheme:dark;--bg:#101016;--panel:#17171f;--line:#34343e;--muted:#b0afbe;--accent:#ffac79;--blush:#ffa4ce;--ink:#f6f5fa;--size:23px;--side:clamp(22px,2.75vw,56px);--soft:#22222d}
@@ -278,7 +278,7 @@ const arr=()=>Array(13).fill(0);
 let chapters=null,index=0,startAt=null,secs=arr(),scale=0,auto=false,showing=false,scrollRef=0,scrollTop=0,raf=0;
 const modal=()=>document.querySelector('dialog[open]');
 let beat=0;
-const frameURL=()=>publicURL+'live/?v=seminar27#s'+(index+1)+(beat?'-'+(beat+1):'');
+const frameURL=()=>publicURL+'live/?v=dxapril#s'+(index+1)+(beat?'-'+(beat+1):'');
 function loadPreview(){
  const address=frameURL();
  $('original').href=address;
@@ -351,11 +351,9 @@ function write(c,i,parent,all=false){
   if(type==='seminar'){
     el('div','prompt',txt,parent);
     const links=el('div','seminarNav',undefined,parent);
-    for(const [n,t] of [[1,'OpenClaw 전체 보기'],[6,'6장 식당 예약'],[10,'10장 AI Readable Data']]){
-      const a=el('a','',t+' ↗',links);
-      a.href='https://lewislim579.github.io/ai-seminar-2026/live/?v=tables2#s'+n;
-      a.target='_blank';a.rel='noopener noreferrer';
-    }
+    const a=el('a','','2026년 4월 DX기획팀 세미나 자료 ↗',links);
+    a.href='https://lewislim579.github.io/ai-seminar-2026/live/?v=tables2#s1';
+    a.target='_blank';a.rel='noopener noreferrer';
   }else if(type==='more'){
     const [q,a]=txt.split('|');
     const node=el('details','prep',undefined,parent);
