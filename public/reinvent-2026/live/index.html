@@ -28,8 +28,6 @@
  #s4 .switchstage{grid-template-columns:794px 1fr}
  #s4 .twonames{margin-left:208px}
  #s5 .turncopy h2{margin-bottom:33px}
- #s6 .industry h3{font-size:29px}
- #s6 .industry dl div{grid-template-columns:107px 1fr}
  #s7 .thesis-area{inset:184px 68px auto;width:auto;display:grid;grid-template-columns:1056px 1fr;gap:47px;align-items:start}
  #s7 .photo{height:auto}
  #s9 .pair{grid-template-columns:858px 1fr;gap:47px}
@@ -77,11 +75,6 @@
  #s5 .turncopy .kicker{margin-bottom:35px}
  #s5 .turncopy p{margin-top:23px}
  #s5 .aud-question{font-size:34px}
- #s6 .industry{gap:48px;top:181px}
- #s6 .industry .photo{height:255px}
- #s6 .industry .company{margin-top:15px;font-size:26px}
- #s6 .industry h3{margin:7px 0 16px;font-size:29px}
- #s6 .industry dl div{grid-template-columns:115px 1fr;font-size:23px;padding:11px 0;line-height:1.4;min-height:85px}
  #s7 .thesis-area{grid-template-columns:1010px 1fr;gap:44px}
  #s9 .pair>.copy h3{font-size:27px}
  #s11 .copy h3{font-size:27px}
@@ -109,7 +102,6 @@
 }
 
 #s9 .pair[hidden]{display:none!important}
-#s9 .ctx-switch{margin-left:auto;cursor:pointer;color:#ffaccf;font:700 20px/1.45 DeckSans,sans-serif;letter-spacing:-.04em;white-space:nowrap;border:0;border-bottom:1px solid #a36b88;padding:4px 1px 3px;background:none}
 #s9 .ctx-switch:hover,#s9 .ctx-switch:focus-visible{color:#fff;border-color:#fff}
 #s9 .copy .example-q{font-weight:700;color:white;letter-spacing:-.045em}
 @media print,screen and (orientation:landscape),screen and (min-width:961px){
@@ -120,16 +112,13 @@
  #s9 .pair>.copy p{font-size:24px;line-height:1.48}
  #s9 .pair>.copy h3{font-size:27px;line-height:1.38;margin-bottom:10px}
  #s9 .pair>.copy p.example-q{font-size:29px;line-height:1.45}
- #s6 .industry dl div{grid-template-columns:112px 1fr;font-size:23px;line-height:1.41;min-height:86px;padding:11px 0}
 }
 @media screen and (orientation:portrait) and (max-width:960px){
- #s9 .ctx-switch{font-size:14px;padding:8px 1px}
  #s9 .pair figcaption{flex-wrap:wrap;gap:2px 8px}
  #s9 .pair>.photo{gap:8px}
  #s9 .pair>.copy p.example-q{font-size:19px}
- #s6 .company span{font-size:13px;margin-left:9px}
 }
-@media print{#s9 .ctx-switch{display:none}}
+
 
 #s8 .weights19{display:grid;grid-template-columns:1.24fr 1fr 1fr;gap:58px;align-items:center;padding-bottom:30px;border-bottom:1px solid #514c5c}
 #s8 .question19 h3{font-size:29px;line-height:1.42;letter-spacing:-.045em}
@@ -147,7 +136,6 @@
 #s8 .test19 span{margin-left:21px;padding-left:21px;border-left:1px solid #645b73;font-size:21px;font-weight:400;color:#d4cfdd}
 #s6 .industry dd,#s8 .numbers p,#s9 .copy p,#s11 .copy p{text-wrap:pretty}
 @media print,screen and (orientation:landscape),screen and (min-width:961px){
- #s6 h2{font-size:51px}
  #s8 .bank{top:186px}
  #s8 .numbers{gap:56px;margin-top:20px}
  #s8 .numbers b{font-size:103px}
@@ -190,41 +178,7 @@
  #s13 .outro-copy h2{font-size:clamp(28px,8.45vw,44px)}
 }
 
-#s6 .examples20{position:absolute;left:68px;right:68px;top:184px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
-#s6 .examples20 article{min-width:0;--tone20:#ffa476}
-#s6 .examples20 article:nth-child(2){--tone20:#ff939c}
-#s6 .examples20 article:nth-child(3){--tone20:#ff94c9}
-#s6 .examples20 .photo{height:233px}
-#s6 .co20{font-size:25px;color:var(--tone20);font-weight:700;letter-spacing:-.035em;margin:21px 0 9px;line-height:1.4}
-#s6 .co20 span{font-size:19px;letter-spacing:-.025em;color:#c2bdce;font-weight:400;margin-left:15px}
-#s6 .examples20 h3{font-size:28px;line-height:1.38;letter-spacing:-.053em;margin:0 0 19px;color:white}
-#s6 .examples20 p{font-size:23.5px;line-height:1.5;letter-spacing:-.037em;min-height:122px;color:#e0dce9;text-wrap:pretty}
-#s6 .examples20 p+p{border-top:1px solid #4e495c;padding-top:18px;min-height:0}
-@media screen and (orientation:portrait) and (max-width:960px){
- #s6 .examples20{display:block;position:relative;inset:auto}
- #s6 .examples20 article+article{margin-top:33px}
- #s6 .examples20 .photo{height:auto}
- #s6 .examples20 .mat{aspect-ratio:2 / 1;flex:none}
- #s6 .co20{font-size:18px;margin:14px 0 6px}
- #s6 .co20 span{font-size:14px;margin-left:10px}
- #s6 .examples20 h3{font-size:20px;margin:0 0 9px}
- #s6 .examples20 p{font-size:16.5px;line-height:1.55;min-height:0}
- #s6 .examples20 p+p{border:0;padding:8px 0 0}
-}
 
-#s6 .examples20 .photo{height:208px}
-#s6 .co20{margin:17px 0 5px}
-#s6 .examples20 h3{margin:0 0 15px}
-#s6 .examples20 p{font-size:23px;line-height:1.44;min-height:142px;margin:0;word-break:keep-all;text-wrap:pretty}
-#s6 .examples20 p+p{padding-top:16px;min-height:0}
-#s6 .purpose21{display:block;font-size:20px;line-height:1.3;letter-spacing:-.025em;margin-bottom:6px;font-weight:700;color:var(--tone20)}
-@media screen and (orientation:portrait) and (max-width:960px){
- #s6 .examples20 .photo{height:auto}
- #s6 .examples20 h3{margin-bottom:14px}
- #s6 .examples20 p{font-size:16.5px;min-height:0;line-height:1.52}
- #s6 .examples20 p+p{padding-top:13px}
- #s6 .purpose21{font-size:14px;margin-bottom:4px}
-}
 
 /* Final slide */
 #s13 .closing-scene img{object-position:50% 39%}
@@ -287,32 +241,7 @@
  .agenda small:empty{display:none}
  #s3 .stage .fieldscene{height:auto}
 }
-#s6 .snapshot{display:grid;grid-template-columns:736px minmax(0,1fr);gap:54px;height:100%;align-items:stretch}
-#s6 .evidence{display:grid;min-width:0;grid-template-rows:minmax(0,1fr) 109px;gap:19px}
-#s6 .snapshot .photo{height:100%}
-#s6 .snapshot .mat{background:#0b0a12}
-#s6 .snapshot .mat img{object-fit:contain}
-#s6 .metric{border-top:1px solid #4b4558;display:flex;align-items:center;gap:23px;letter-spacing:-.04em}
-#s6 .metric b{font-size:43px;letter-spacing:-.055em;line-height:1.28;white-space:nowrap;color:#ffac80}
-#s6 .metric span{font-size:24px;line-height:1.46;color:#ede9f5;text-wrap:balance}
-#s6 .casebody{display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:0 0 4px}
-#s6 .casebody article+article{border-top:1px solid #443f50;padding-top:17px}
-#s6 .casebody h3{color:#ffad86;font-size:29px;line-height:1.32;letter-spacing:-.045em;margin:0 0 9px}
-#s6 .casebody p{font-size:25px;line-height:1.48;letter-spacing:-.037em;color:#eeeaf5;text-wrap:pretty}
-#s6 .casebody article:last-of-type h3{color:#ff9acc}
-#s6 .casebody strong{font-weight:700;color:#fff}
-@media screen and (orientation:portrait) and (max-width:960px){
- #s6 .snapshot{display:flex;height:auto;flex-direction:column;gap:20px}
- #s6 .evidence{display:flex;gap:12px;flex-direction:column}
- #s6 .snapshot .photo{height:auto}
- #s6 .snapshot .mat{aspect-ratio:16/9;flex:none}
- #s6 .metric{padding:12px 0;gap:15px;border-bottom:1px solid #4b4558}
- #s6 .metric b{font-size:clamp(21px,6vw,32px)}
- #s6 .metric span{font-size:15px}
- #s6 .casebody{gap:17px}
- #s6 .casebody h3{font-size:20px;margin-bottom:6px}
- #s6 .casebody p{font-size:16.5px;line-height:1.55}
-}
+
 
 #s8 .calc8,#s9 #context-case{letter-spacing:-.037em;word-break:keep-all;line-height:1.45}
 #s8 .calc8{display:grid;grid-template-columns:394px 1fr 1.08fr;gap:56px;align-items:start;padding-bottom:25px;border-bottom:1px solid #514c5c}
@@ -328,14 +257,7 @@
 #s8 .calc8 i{background:#ed8fbb;display:block;flex:1}
 #s8 .pieces i:first-child,#s8 .loans8>div:first-of-type i{background:#ffab7c}
 #s8 .calc8 p{font:700 26px/1.28 InterD,DeckSans,sans-serif;letter-spacing:-.022em;margin:14px 0 5px}
-#s9 #context-case[hidden]{display:none!important}
-#s9 #context-case{position:absolute;inset:186px 68px auto}
-#s9 .bottom9{margin-top:38px;border-top:1px solid #514c5c;padding-top:25px;display:flex;align-items:center;gap:14px}
-#s9 .bottom9 p{font-size:29px}
-#s9 .bottom9 b{color:#ffaccc}
 @media print,screen and (orientation:landscape),screen and (min-width:961px){
- #s6 .casebody p{font-size:24.5px;line-height:1.46}
- #s6 .casebody h3{font-size:28px;margin-bottom:7px}
  #s8 .test19{margin-top:22px}
  #s8 .numbers{margin-top:14px}
  #s8 .numbers b{font-size:84px}
@@ -353,9 +275,6 @@
  #s8 .calc8 h3 b{font-size:33px}
  #s8 .calc8 p{font-size:18px;margin:9px 0 1px}
  #s8 .pieces{height:12px;gap:3px}
- #s9 #context-case{position:static}
- #s9 .bottom9{margin-top:18px;padding-top:18px;flex-wrap:wrap}
- #s9 .bottom9 p{font-size:18px}
 }
 #s8 .calc8 i{margin:0;padding:0}
 #s8 .pieces i{width:auto;min-width:0;height:100%}
@@ -363,90 +282,39 @@
 
 /* Three keynote views */
 #s6 .brief6{display:flex;flex-direction:column;justify-content:space-between;min-width:0;gap:14px}
-#s6 .brief6 article+article{border-top:1px solid #4a4455;padding-top:22px}
-#s6 .brief6 h3{font-size:29px;line-height:1.34;letter-spacing:-.047em;color:#ffab80;margin:0 0 9px}
-#s6 .brief6 article:nth-of-type(2) h3{color:#ff9d99}
-#s6 .brief6 article:nth-of-type(3) h3{color:#ff98c9}
-#s6 .brief6 p{font-size:24.5px;line-height:1.48;letter-spacing:-.036em;color:#e6e2ed;text-wrap:pretty}
-#s6 .path6{margin-top:14px;display:flex;align-items:center;gap:19px;font-weight:700;font-size:23px;letter-spacing:-.035em}
-#s6 .path6 i{color:#ffab80;font-style:normal;font-weight:400}
-#s6 .metric span{font-size:23px}
 #s7 .thesis-area{display:block}
 #s7 header{text-align:center}
 #s7 .photo{height:auto;gap:3px}
 #s7 .photo figcaption{font-size:16.5px;color:#b8b5c6}
 #s7 .point7{text-align:center;font-size:31px;line-height:1.42;color:#f6f4fb;letter-spacing:-.043em}
 #s7 .point7 b{color:#ffabc1}#s7 .point7 span{color:#e3deec;font-size:.89em;padding-left:1.15em;border-left:1px solid #625a6d} @media screen and (orientation:portrait) and (max-width:960px){#s7 .point7 span{display:block;margin-top:9px;border:0;padding:0}}
-#s9 .site9{display:grid;grid-template-columns:740px minmax(0,1fr);gap:76px;align-items:stretch}
-#s9 .site9 h3{font-size:30px;letter-spacing:-.046em;line-height:1.36;color:#ffae85;margin:0 0 13px}
-#s9 .site9 p{font-size:25px;line-height:1.5;letter-spacing:-.035em;color:#e8e4f0;text-wrap:pretty}
 #s9 .history9,#s9 .steps9{min-width:0}
 #s9 .trace9{position:relative;margin-top:27px}
 #s9 .station9{font-size:27px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:15px;background:#211d30;padding:15px 0;line-height:1.36;border-top:2px solid #b6a2e2}
 #s9 .station9 b{color:#d2c3ff;font-family:InterD,sans-serif}
 #s9 .split9{display:flex;align-items:center;gap:14px;margin:15px 0;font-size:21px;color:#dad2e8;font-weight:700}
 #s9 .split9:before,#s9 .split9:after{content:"";height:1px;flex:auto;background:#655875}
-#s9 .period9{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:center}
-#s9 .period9>div{display:grid;justify-items:center;background:#261a1c;padding:14px 5px 19px;gap:4px;border-bottom:3px solid #ffad83}
-#s9 .period9 small{font-size:21px;color:#ffad83;font-weight:700}
-#s9 .period9 b{font-size:31px;letter-spacing:-.04em}
-#s9 .period9 span{font-size:22px;letter-spacing:-.038em;color:#eeeaf4}
-#s9 .period9>div+div{background:#261824;border-color:#ff91c6}
-#s9 .period9>div+div small{color:#ff9aca}
-#s9 .site9 p.missing9{margin-top:20px;font-size:24.5px;line-height:1.45}
-#s9 .missing9 b{color:#ffa4ce}
-#s9 .steps9{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding-bottom:3px}
-#s9 .steps9 article+article{border-top:1px solid #50495e;padding-top:23px}
-#s9 .steps9 article:nth-child(2) h3{color:#ffa4a3}
-#s9 .steps9 article:last-child h3{color:#ff9aca}
-#s9 .bottom9{margin-top:36px;padding-top:23px}
-#s9 .bottom9 p{font-size:27px;line-height:1.44}
 @media print,screen and (orientation:landscape),screen and (min-width:961px){
- #s6 .stage{top:174px;bottom:173px}
- #s6 .snapshot{grid-template-columns:668px minmax(0,1fr);gap:59px}
- #s6 .evidence{grid-template-rows:minmax(0,1fr) 113px;gap:13px}
- #s6 .metric{gap:21px}
- #s6 .metric b{font-size:41px}
- #s6 .metric span{font-size:22px;line-height:1.55}
  #s7 header{top:24px;inset-inline:0}
  #s7 .thesis-area{inset:108px auto auto 245px;width:1110px}
  #s7 header h2{font-size:55px;line-height:1.28}
  #s7 .point7{position:absolute;inset:786px 38px auto}
  #s3 .fieldscene aside p{font-size:24px;line-height:1.5}
- #s9 .ctx-switch{font-size:19px}
- #s9 #context-case{top:184px}
  #s11 .copy{gap:33px}
 }
 @media screen and (orientation:portrait) and (max-width:960px){
- #s6 .brief6{gap:18px}
- #s6 .brief6 article+article{padding-top:16px}
  #s6 .brief6 h3,#s9 .site9 h3{font-size:20px;margin-bottom:8px}
  #s6 .brief6 p,#s9 .site9 p{font-size:16.5px;line-height:1.55}
- #s6 .path6{font-size:clamp(13px,3.8vw,18px);gap:8px;flex-wrap:wrap;margin-top:10px}
- #s6 .metric span{font-size:15px}
- #s6 [data-beat="2"] .metric b{font-size:clamp(17px,5vw,24px)}
  #s7 .photo figcaption{font-size:11.5px}
  #s7 header{margin-bottom:24px}
  #s7 .point7{margin:24px 0 0;font-size:19px;text-wrap:balance}
- #s9 .site9{display:block}
  #s9 .trace9{margin-top:18px}
  #s9 .station9{font-size:18px;padding:12px 0;gap:8px}
  #s9 .split9{font-size:15px;margin:12px 0}
- #s9 .period9{gap:9px}
- #s9 .period9>div{padding:11px 3px 13px}
- #s9 .period9 b{font-size:20px}
  #s9 .period9 small,#s9 .period9 span{font-size:14px}
- #s9 .site9 p.missing9{font-size:16px;margin-top:14px}
- #s9 .steps9{gap:18px;margin-top:24px}
- #s9 .steps9 article+article{padding-top:16px}
- #s9 .bottom9{margin-top:20px;padding-top:16px}
- #s9 .bottom9 p{font-size:17px}
- #s9 .bottom9 b{display:block}
- #s9 .ctx-switch{white-space:normal}
 }
 
 @media screen and (orientation:landscape),screen and (min-width:961px){
-#s6 .brief6 h3{font-size:28px}#s6 .brief6 article+article{padding-top:16px}#s6 .brief6 p{font-size:24px;line-height:1.46}
 #s4 .evolution li{grid-template-columns:76px 168px 1fr}
 #s11 .copy h3,#s9 .copy h3{font-size:27px;line-height:1.36}
 #s11 .copy .focus{font-size:25px;line-height:1.56}
@@ -476,26 +344,7 @@
 #s1 .cover-question{position:absolute;z-index:4;left:76px;right:68px;bottom:53px;color:#fff;pointer-events:none;text-shadow:0 2px 12px #07030c}
 #s1 .cover-question p{font-size:41px;letter-spacing:-.045em;line-height:1.3;font-weight:700}
 #s1 .mainstage:after{background:linear-gradient(180deg,rgba(5,3,14,.86) 0%,rgba(5,3,15,.52) 20%,transparent 43%,transparent 62%,rgba(4,2,14,.65) 79%,rgba(4,2,14,.94) 100%)}
-#s9 .verify9{display:grid;grid-template-columns:680px minmax(0,1fr);gap:88px;align-items:start;word-break:keep-all}
-#s9 .verify9 h3{font-size:32px;line-height:1.35;font-weight:700;letter-spacing:-.046em;color:#ffab7f;margin:0 0 20px}
-#s9 .verify9 .audit9 h3{color:#ff9cc9}
-#s9 .verify9 p{font-size:25px;line-height:1.49;letter-spacing:-.036em;color:#dedbe9;text-wrap:pretty}
-#s9 .trial9 table{border-collapse:collapse;width:100%;margin:26px 0 24px;font-variant-numeric:tabular-nums;border-top:1px solid #605b70}
 #s9 .trial9 td,#s9 .trial9 th{font:400 25px/1.45 DeckSans,sans-serif;letter-spacing:-.032em;text-align:right;padding:16px 5px;border-bottom:1px solid #514b60}
-#s9 .trial9 th:first-child{text-align:left;padding-left:0}
-#s9 .trial9 thead th{font-weight:400;font-size:22px;color:#bdb8cd;padding:13px 5px}
-#s9 .trial9 tbody td:last-child{font:700 36px/1.15 InterD,DeckSans,sans-serif;letter-spacing:-.04em;color:#ffaccf}
-#s9 .trial9 tbody tr:first-child td:last-child{color:#ffb489}
-#s9 .trial9 .calcnote{font-size:24px;line-height:1.62}
-#s9 .calcnote b{color:white}
-#s9 .audit9 ol{padding:0;margin:0;list-style:none;counter-reset:stage}
-#s9 .audit9 li{position:relative;padding:0 0 18px 55px;counter-increment:stage}
-#s9 .audit9 li+li{border-top:1px solid #514b60;padding-top:17px}
-#s9 .audit9 li:before{content:'0' counter(stage);font:700 21px/1.7 InterD,sans-serif;position:absolute;left:0;color:#ff9dc9}
-#s9 .audit9 li b{display:block;font-size:26px;margin:0 0 6px;letter-spacing:-.039em}
-#s9 .audit9 li p{font-size:24px}
-#s9 .audit9 li:last-child{padding-bottom:0}
-#s9 #context-case .bottom9{margin-top:34px}
 #s11 .copy article:nth-child(3) h3{color:#ff99c6}
 #s11 .copy article:nth-child(2) h3{color:#ff999e}
 @media print,screen and (orientation:landscape),screen and (min-width:961px){
@@ -510,17 +359,8 @@
 @media screen and (orientation:portrait) and (max-width:960px){
  #s1 .cover-question{position:static;order:3;padding:22px 0 30px}
  #s1 .cover-question p{font-size:clamp(20px,5.6vw,32px);text-wrap:balance;word-break:keep-all}
- #s9 .verify9{grid-template-columns:1fr;gap:28px}
- #s9 .verify9 h3{font-size:20px;margin:0 0 12px}
  #s9 .verify9 p,#s9 .trial9 .calcnote,#s9 .audit9 li p{font-size:16px}
- #s9 .trial9 table{margin:16px 0}
  #s9 .trial9 table tr>*,#s9 .trial9 table thead th{font-size:clamp(12px,3.6vw,18px);padding:10px 2px}
- #s9 .trial9 tbody td:last-child{font-size:20px}
- #s9 .audit9 li b{font-size:17px}
- #s9 .audit9 li{padding-left:30px;padding-bottom:12px}
- #s9 .audit9 li:before{font-size:14px}
- #s9 #context-case .bottom9{flex-direction:column;align-items:flex-start;margin-top:22px}
- #s9 #context-case .bottom9 p{font-size:17px}
  #s11 .focus br{display:block}
 }
 
@@ -532,16 +372,16 @@
 #s12 .roleIntro h3{color:#ffb184;font-size:31px;line-height:1.36;font-weight:700;margin:0 0 18px}
 #s12 .roleIntro article+article h3{color:#ff9cc7}
 #s12 .roleIntro p{font-size:29px;line-height:1.56}
-#s12 .roleExample{border-top:1px solid #544c60;padding-top:47px;margin-top:60px}
-#s12 .roleExample h3{font-size:40px;font-weight:700;line-height:1.28;color:#fff}
-#s12 .roleExample h3 span{font-size:23px;color:#ffb184;font-weight:700;display:inline-block;vertical-align:middle;border-right:1px solid #736979;padding-right:22px;margin-right:22px;transform:translateY(-3px)}
-#s12 .roleExample ol{display:grid;grid-template-columns:repeat(3,1fr);gap:52px;list-style:none;padding:0;margin:43px 0 0}
-#s12 .roleExample li{margin:0;padding:0}
-#s12 .roleExample h4{font-size:29px;line-height:1.36;font-weight:700;color:#fff}
-#s12 .roleExample h4 b{font:700 24px/1.3 InterD,Arial,sans-serif;margin-right:14px;color:#ffb184}
-#s12 .roleExample li:nth-child(2) b{color:#ff97c4}
-#s12 .roleExample li:nth-child(3) b{color:#baafff}
-#s12 .roleExample p{font-size:26px;line-height:1.55;margin-top:12px;color:#dcd7e7}
+#s12 .roleJudgment{border-top:1px solid #544c60;padding-top:47px;margin-top:60px}
+#s12 .roleJudgment h3{font-size:40px;font-weight:700;line-height:1.28;color:#fff}
+#s12 .roleJudgment h3 span{font-size:23px;color:#ffb184;font-weight:700;display:inline-block;vertical-align:middle;border-right:1px solid #736979;padding-right:22px;margin-right:22px;transform:translateY(-3px)}
+#s12 .roleJudgment ol{display:grid;grid-template-columns:repeat(3,1fr);gap:52px;list-style:none;padding:0;margin:43px 0 0}
+#s12 .roleJudgment li{margin:0;padding:0}
+#s12 .roleJudgment h4{font-size:29px;line-height:1.36;font-weight:700;color:#fff}
+#s12 .roleJudgment h4 b{font:700 24px/1.3 InterD,Arial,sans-serif;margin-right:14px;color:#ffb184}
+#s12 .roleJudgment li:nth-child(2) b{color:#ff97c4}
+#s12 .roleJudgment li:nth-child(3) b{color:#baafff}
+#s12 .roleJudgment p{font-size:26px;line-height:1.55;margin-top:12px;color:#dcd7e7}
 @media print,screen and (orientation:landscape),screen and (min-width:961px){
  #s11 #heroes11.pair{grid-template-columns:916px minmax(0,1fr);top:193px;gap:61px}
  #s11 #heroes11.pair>.photo{height:584px}
@@ -554,14 +394,14 @@
  #s11 #heroes11 .copy p br,#s12 .roleBody br{display:none}
  #s11 #heroes11 .copy article p{font-size:17px}
  #s12 .roleBody{margin-top:28px}
- #s12 .roleIntro,#s12 .roleExample ol{grid-template-columns:1fr;gap:22px}
- #s12 .roleIntro h3,#s12 .roleExample h4{font-size:19px;margin:0 0 5px}
- #s12 .roleIntro p,#s12 .roleExample p{font-size:17px;line-height:1.5;margin-top:0}
- #s12 .roleExample{padding-top:24px;margin-top:24px}
- #s12 .roleExample h3{font-size:23px;line-height:1.4}
- #s12 .roleExample h3 span{font-size:15px;display:block;transform:none;border:0;margin-bottom:6px}
- #s12 .roleExample ol{margin-top:22px;gap:17px}
- #s12 .roleExample h4 b{font-size:16px;margin-right:9px}
+ #s12 .roleIntro,#s12 .roleJudgment ol{grid-template-columns:1fr;gap:22px}
+ #s12 .roleIntro h3,#s12 .roleJudgment h4{font-size:19px;margin:0 0 5px}
+ #s12 .roleIntro p,#s12 .roleJudgment p{font-size:17px;line-height:1.5;margin-top:0}
+ #s12 .roleJudgment{padding-top:24px;margin-top:24px}
+ #s12 .roleJudgment h3{font-size:23px;line-height:1.4}
+ #s12 .roleJudgment h3 span{font-size:15px;display:block;transform:none;border:0;margin-bottom:6px}
+ #s12 .roleJudgment ol{margin-top:22px;gap:17px}
+ #s12 .roleJudgment h4 b{font-size:16px;margin-right:9px}
 }
 
 
@@ -576,6 +416,51 @@
  #s5 .seminar-links a{font-size:16px;padding:7px 0}
 }
 @media print{#s5 .seminar-links{display:none}}
+
+/* One view for each of the three keynote examples. */
+#s6 .companies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;word-break:keep-all}
+#s6 .companies article{min-width:0;--tone:#ffaf82}
+#s6 .companies article:nth-child(2){--tone:#ffa29e}
+#s6 .companies article:last-child{--tone:#ff9dcd}
+#s6 .companies .firm{color:var(--tone);font-weight:700;letter-spacing:-.03em;line-height:1.4}
+#s6 .companies h3{letter-spacing:-.045em;line-height:1.36}
+#s6 .companies p{color:#e0deeb;margin:0;letter-spacing:-.034em;text-wrap:pretty;line-height:1.55}
+#s6 .companies article:first-child img{object-fit:contain}
+#s9 .copy article:nth-child(2) h3{color:#ffa4a3}
+#s9 .copy article:nth-child(3) h3{color:#ff9ac9}
+#s12 .roleIntro p,#s13 .reflections p,#s7 .point7{word-break:keep-all}
+@media print,screen and (orientation:landscape),screen and (min-width:961px){
+ #s6 .companies{position:absolute;left:68px;right:68px;top:185px}
+ #s6 .companies .photo{height:250px}
+ #s6 .companies .firm{margin-top:24px;font-size:26px}
+ #s6 .companies h3{font-size:32px;margin:6px 0 20px}
+ #s6 .companies p{font-size:25.5px;border-top:1px solid #524c5d;padding-top:18px}
+ #s7 .point7{font-size:29px}
+ #s9 #context-map .copy{gap:40px;word-break:keep-all}
+ #s9 #context-map .copy p{font-size:24px;line-height:1.5}
+ #s9 #context-map .copy h3{font-size:26px;line-height:1.34}
+ #s10 .roadmap table tbody td{line-height:1.46;font-size:24px;letter-spacing:-.033em;padding:15px 20px 16px 0}
+ #s10 .roadmap table tbody td:last-child{padding-right:0}
+ #s10 .roadmap .timeline{margin-top:40px}
+ #s10 .roadmap th span{font-size:20px}
+ #s13 .reflections{grid-template-columns:1fr 1.07fr 1.1fr;gap:29px}
+ #s13 .reflections p{font-size:23.5px}
+}
+@media screen and (orientation:portrait) and (max-width:960px){
+ #s6 .companies{display:block}
+ #s6 .companies article+article{margin-top:28px}
+ #s6 .companies .mat{aspect-ratio:1.85;flex:none}
+ #s6 .companies .firm{font-size:17px;margin-top:13px}
+ #s6 .companies h3{font-size:21px;margin:3px 0 8px}
+ #s6 .companies p{font-size:17px;line-height:1.5}
+ #s9 #context-map .copy{height:auto;gap:20px}
+ #s9 #context-map .copy h3{font-size:19px}
+ #s9 #context-map .copy p{font-size:17px}
+ #s13 .reflections{grid-template-columns:1fr;gap:18px}
+}
+
+@font-face{font-family:DeckSans;font-weight:400;font-display:swap;src:url(data:font/woff;base64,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) format("woff");unicode-range:U+D614}
+@font-face{font-family:DeckSans;font-weight:700;font-display:swap;src:url(data:font/woff;base64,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) format("woff");unicode-range:U+D614}
 </style></head><body><main id="deck" aria-label="AWS re:Invent 2026 참관 후기"><section id="s1" data-title="AWS re:Invent 2026 참관 후기" class="frame poster current" aria-label="1장 AWS re:Invent 2026 참관 후기">
 <figure class="photo mainstage" data-ref="0"><div class="mat"><img fetchpriority="high" alt="AWS re:Invent 2026 CEO 키노트의 주황색 무대와 관객석" src="../assets/photo-5798fe307ca5.jpg" style="object-position:50% 48%;object-fit:cover"></div></figure>
 <div class="mast">
@@ -631,17 +516,13 @@
 </div>
 <div class="aud-question">키노트에서 여러 기업이 공통으로 짚은 과제, AI를 위한 데이터 준비</div>
 <footer><strong>AWS re:Invent 2026</strong><b>05</b></footer>
-</section><section id="s6" data-title="세 기업의 데이터 준비와 AI 활용" class="frame showlive" aria-label="6장 세 기업의 데이터 준비와 AI 활용"><header><div class="kicker">아마존　·　AWS CEO 키노트</div><h2 aria-live="polite">아마존은 업무 용어와 대시보드를 어떻게 연결했나</h2></header><div class="stage" data-beat="0" data-head="아마존은 업무 용어와 대시보드를 어떻게 연결했나" data-kicker="아마존　·　AWS CEO 키노트">
- <div class="snapshot"><div class="evidence"><figure class="photo"><div class="mat"><img alt="여러 에이전트가 같은 컨텍스트 그래프를 참조하는 과정을 보여 준 AWS CEO 키노트 장표" src="../assets/ceo-context-graph.jpg"></div></figure>
- <div class="metric"><b>40% 증가</b><span>질문에 맞는 대시보드를 찾은 횟수<br>아마존 내부 실험　·　컨텍스트 그래프 적용 전후</span></div></div>
- <div class="brief6"><article><h3>데이터셋과 대시보드만 100만 개 이상</h3><p>직원이 쓰는 업무 용어와 시스템의 테이블명·컬럼명이 달라 원하는 지표를 찾기 어려운 환경</p></article><article><h3>업무 주제와 출처를 연결한 컨텍스트 그래프</h3><p>아마존이 1년 넘게 운영한 사내용 AWS Context에 업무 주제별 대시보드와 각 지표의 원천 데이터셋을 연결</p><div class="path6"><span>업무 주제</span><i aria-hidden="true">→</i><span>관련 대시보드</span><i aria-hidden="true">→</i><span>원천 데이터셋</span></div></article><article><h3>업무 용어로 질문하면 해당 화면으로 안내</h3><p>AI가 질문 속 용어와 연결된 대시보드를 검색. 아마존은 이 그래프를 하루 수백만 건의 사내 질의에 활용</p></article></div></div></div><div class="stage" data-beat="1" data-head="알리안츠, 조사 자료와 조사 방법을 함께 공유" data-kicker="알리안츠　·　AWS CEO 키노트" hidden>
- <div class="snapshot"><div class="evidence"><figure class="photo"><div class="mat"><img alt="알리안츠 최고운영책임자가 기업 지식과 에이전트를 한곳에서 쓰는 사례를 소개하는 무대" src="../assets/photo-77acfa5ca7ec.jpg"></div></figure>
- <div class="metric"><b>약 10만 명</b><span>AllianzGPT 2.0 월간 사용자 수<br>알리안츠 발표 기준</span></div></div>
- <div class="brief6"><article><h3>팀별 문서와 에이전트를 한곳에</h3><p>AWS Quick의 공유 공간(Spaces)에 팀별 자료를 정리하고 AllianzGPT 2.0에서 사내 문서와 동료가 만든 에이전트를 검색</p></article><article><h3>문서 비교부터 출처 확인까지</h3><p>AI가 여러 문서의 차이와 근거 자료를 제시. 반복하는 조사 업무는 직원이 직접 에이전트로 만들어 공유</p></article><article><h3>알리안츠 COO가 든 가상 예시</h3><p><strong>화요일</strong>　포르투갈 직원이 조사용 에이전트 제작<br><strong>금요일</strong>　브라질 동료가 같은 에이전트로 현지 자료 조사</p></article></div></div></div><div class="stage" data-beat="2" data-head="델타항공, AI가 어떤 데이터를 보고 판단했는지 검증" data-kicker="델타항공　·　AWS CEO 키노트 및 데이터·AI 키노트" hidden>
- <div class="snapshot"><div class="evidence"><figure class="photo"><div class="mat"><img alt="델타항공 수석 아키텍트가 비행 전 점검표를 예로 들어 에이전트의 데이터 준비를 설명하는 무대" src="../assets/photo-7aa64879e6a6.jpg"></div></figure>
- <div class="metric"><b>Data Readiness</b><span>델타항공의 AI 운영 체크리스트<br>첫 번째 항목은 데이터 준비 상태</span></div></div>
- <div class="brief6"><article><h3>운영 전　데이터의 정의와 일관성 확인</h3><p>에이전트가 처리할 업무에 필요한 데이터가 있는지, 여러 시스템에서 같은 용어를 같은 의미로 쓰는지 점검</p></article><article><h3>운영 중　실제 질문과 조회 이력 대조</h3><p>실제 요청 중 일부를 골라 AI가 어떤 도구를 호출해 어떤 값을 받았는지 추적하고, 그 근거가 답변에 맞게 반영됐는지 평가</p></article><article><h3>가족 4명의 재예약　·　AWS CEO의 설명 예시</h3><p>빈자리 4개가 있어도 자녀가 보호자 옆에 앉을 수 있는지는 별도 확인 필요. 기존 예약의 동반 승객 정보와 대체편 좌석 배치, 좌석 배정 규정을 함께 대조</p></article></div></div></div><nav class="scenes" aria-label="장면 선택"><button type="button" data-jump="0" aria-pressed="true"><b>01</b>아마존</button><button type="button" data-jump="1" aria-pressed="false"><b>02</b>알리안츠</button><button type="button" data-jump="2" aria-pressed="false"><b>03</b>델타항공</button></nav><footer><strong>AWS re:Invent 2026</strong><b>06</b></footer></section><section id="s7" data-title="AI 전략은 곧 AI 데이터 전략" class="frame thesis" aria-label="7장 AI 전략은 곧 AI 데이터 전략"><header><h2>AI 전략은 곧 AI 데이터 전략</h2></header>
-<div class="thesis-area"><figure class="photo " data-ref="18"><div class="mat"><img alt="데이터 전략이 AI 전략의 동력이자 기반이라는 AWS Data and AI Strategy Team의 현장 장표" src="../assets/photo-6f413eb0856e.jpg" style="object-position:50% 50%;object-fit:cover" data-points="[[45, 65], [426, 86], [440, 303], [29, 300]]"></div><figcaption><span class="label">12월 1일　·　AWS Data and AI Strategy Team　·　현장 촬영</span></figcaption></figure></div><p class="point7">담당자가 따로 설명하던 <b>업무 기준</b>까지 데이터에 연결　<span>지표의 정의 · 산식 · 예외 조건</span></p><footer><strong>AWS re:Invent 2026</strong><b>07</b></footer></section><section id="s8" data-title="같은 대출 두 건, 평균 부도 확률이 3%와 4.6%로 갈린 이유" class="frame banking" aria-label="8장 같은 대출 두 건, 평균 부도 확률이 3%와 4.6%로 갈린 이유"><header><div class="kicker">AWS CEO 키노트　·　스페인 은행 BBVA의 초기 시험</div><h2>같은 대출 두 건, 평균 부도 확률이 3%와 4.6%로 갈린 이유</h2></header>
+</section><section id="s6" data-title="기업들은 AI에 어떤 정보까지 연결했을까?" class="frame case-summary" aria-label="6장 기업들은 AI에 어떤 정보까지 연결했을까?">
+<header><div class="kicker">AWS CEO 키노트와 데이터·AI 키노트</div><h2>기업들은 AI에 어떤 정보까지 연결했을까?</h2></header>
+<div class="companies"><article><figure class="photo"><div class="mat"><img alt="여러 에이전트가 같은 컨텍스트 그래프를 참조하는 과정을 보여 준 AWS CEO 키노트 장표" src="../assets/ceo-context-graph.jpg"></div></figure><div class="firm">아마존</div><h3>업무 용어와 데이터 출처</h3><p>직원이 쓰는 용어와 대시보드, 지표의 원천 데이터를 연결. 내부 실험에서 원하는 대시보드를 찾은 횟수 40% 증가</p></article>
+<article><figure class="photo"><div class="mat"><img alt="알리안츠 최고운영책임자가 기업 지식과 에이전트를 한곳에서 쓰는 사례를 소개하는 무대" src="../assets/photo-77acfa5ca7ec.jpg"></div></figure><div class="firm">알리안츠</div><h3>조사 자료와 조사 방법</h3><p>팀별 문서를 AWS Quick에 모으고, 자료를 비교하고 출처를 확인하는 에이전트를 다른 팀과 공유</p></article>
+<article><figure class="photo"><div class="mat"><img alt="델타항공 수석 아키텍트가 비행 전 점검표를 예로 들어 에이전트의 데이터 준비를 설명하는 무대" src="../assets/photo-7aa64879e6a6.jpg"></div></figure><div class="firm">델타항공</div><h3>실제 질문과 조회 기록</h3><p>운영 전에 시스템별 용어와 데이터 정의를 확인. 운영 중에는 실제 답변을 조회 기록과 대조해 근거를 점검</p></article></div>
+<footer><strong>AWS re:Invent 2026</strong><b>06</b></footer></section><section id="s7" data-title="AI 전략은 곧 AI 데이터 전략" class="frame thesis" aria-label="7장 AI 전략은 곧 AI 데이터 전략"><header><h2>AI 전략은 곧 AI 데이터 전략</h2></header>
+<div class="thesis-area"><figure class="photo " data-ref="18"><div class="mat"><img alt="데이터 전략이 AI 전략의 동력이자 기반이라는 AWS Data and AI Strategy Team의 현장 장표" src="../assets/photo-6f413eb0856e.jpg" style="object-position:50% 50%;object-fit:cover" data-points="[[45, 65], [426, 86], [440, 303], [29, 300]]"></div><figcaption><span class="label">12월 1일　·　AWS Data and AI Strategy Team　·　현장 촬영</span></figcaption></figure></div><p class="point7"><b>사내 데이터와 사용 이력</b>에서 업무 절차와 관계를 찾고, 기록에 없는 판단 기준은 담당자가 보완</p><footer><strong>AWS re:Invent 2026</strong><b>07</b></footer></section><section id="s8" data-title="같은 대출 두 건, 평균 부도 확률이 3%와 4.6%로 갈린 이유" class="frame banking" aria-label="8장 같은 대출 두 건, 평균 부도 확률이 3%와 4.6%로 갈린 이유"><header><div class="kicker">AWS CEO 키노트　·　스페인 은행 BBVA의 초기 시험</div><h2>같은 대출 두 건, 평균 부도 확률이 3%와 4.6%로 갈린 이유</h2></header>
 <div class="bank">
  <div class="calc8">
 <div class="loans8"><h3>계산 원리 <small>가상 대출 두 건</small></h3><div><i></i>대출 A <span>1억 원</span><strong>1%</strong></div><div><i></i>대출 B <span>9억 원</span><strong>5%</strong></div></div>
@@ -654,55 +535,31 @@
 <div><b>89<span>%</span></b><h3>은행의 계산 기준 연결</h3><p>AWS Context에 업무 규칙을 연결<br>기준이 모호하면 담당자에게 확인</p></div>
 <div><b><em>최대</em>97<span>%</span></b><h3>전문가 검토 후</h3><p>전문가가 확인한 내용을 기준에 반영<br>이후 질문에 같은 기준 적용</p></div>
 </div>
-<div class="takeaway"><p>담당자가 바로잡은 기준을 다른 AI도 쓰려면?</p><button class="bankshow" type="button" aria-haspopup="dialog">키노트 장표 보기</button></div>
-</div><footer><strong>AWS re:Invent 2026</strong><b>08</b></footer></section><section id="s9" data-title="AWS Context로 여러 AI가 업무 기준을 공유하는 방법" class="frame standard qa widecopy journey" aria-label="9장 AWS Context로 여러 AI가 업무 기준을 공유하는 방법"><header><div class="kicker">AWS Context 세션　·　데이터와 AI의 연결</div><h2>AWS Context로 여러 AI가 업무 기준을 공유하는 방법</h2></header>
-<div id="context-map" class="pair" data-beat="0" data-head="AWS Context로 여러 AI가 업무 기준을 공유하는 방법" data-kicker="AWS Context 세션　·　데이터와 AI의 연결">
- <figure class="photo"><div class="mat"><img alt="AWS Context 아키텍처. 아래쪽의 데이터 원천과 중앙의 업무 지식을 위쪽의 Claude, ChatGPT 등에서 MCP나 API로 조회" src="../assets/context-architecture.jpg" data-points="[[14,46],[412,95],[439,323],[13,334]]"></div>
- <figcaption><span class="label">AWS Context 구성도　·　12월 2일 현장 촬영</span><button class="ctx-switch" data-jump="1" type="button" aria-controls="context-case">계산 기준 검증 예시 →</button></figcaption></figure>
+<div class="takeaway"><p>담당자가 바로잡은 기준을 다른 AI도 쓰려면?</p></div>
+</div><footer><strong>AWS re:Invent 2026</strong><b>08</b></footer></section><section id="s9" data-title="AWS Context로 여러 AI가 업무 기준을 공유하는 방법" class="frame standard qa widecopy journey" aria-label="9장 AWS Context로 여러 AI가 업무 기준을 공유하는 방법">
+<header><div class="kicker">AWS Context 세션　·　데이터와 AI의 연결</div><h2>AWS Context로 여러 AI가 업무 기준을 공유하는 방법</h2></header>
+<div id="context-map" class="pair"><figure class="photo"><div class="mat"><img alt="AWS Context 아키텍처. 아래쪽의 데이터 원천과 중앙의 업무 지식을 위쪽의 Claude, ChatGPT 등에서 MCP나 API로 조회" src="../assets/context-architecture.jpg" data-points="[[14,46],[412,95],[439,323],[13,334]]"></div>
+ <figcaption><span class="label">AWS Context 구성도　·　12월 2일 현장 촬영</span></figcaption></figure>
 <aside class="copy">
-<article><h3>온톨로지로 업무 개념과 관계 정의</h3><p>고객과 대출의 관계를 정의하고, 실제로 어느 테이블과 열에 해당하는지 담당자가 확인</p></article>
-<article><h3>AWS Context에 업무 지식 연결</h3><p>지표의 정의와 계산식, 근거 규정을 원천 데이터 항목과 연결해 컨텍스트 그래프 구성</p></article>
-<article><h3>MCP나 API로 기준과 출처 조회</h3><p>심사·보고 에이전트가 같은 업무 기준을 조회하고 각자 필요한 데이터를 바탕으로 계산</p></article>
+<article><h3>온톨로지로 업무 관계 정의</h3><p>고객과 대출처럼 업무에서 쓰는 개념과 관계를 정의하고 실제 데이터 항목에 연결</p></article>
+<article><h3>AWS Context에 업무 지식 연결</h3><p>지표의 정의와 계산식, 근거 규정과 원천 데이터를 연결해 컨텍스트 그래프 구성</p></article>
+<article><h3>MCP나 API로 기준 조회</h3><p>여러 에이전트가 같은 기준과 출처를 찾아 각자 맡은 업무에 활용</p></article>
 </aside></div>
-<div id="context-case" data-beat="1" data-head="계산 기준을 고친 뒤, 다른 질문에도 맞게 답할까?" data-kicker="AWS Context와 피드백 루프　·　가상 대출로 보는 검증 방법" hidden>
-<div class="verify9">
- <div class="trial9">
-  <h3>대출 금액만 바꿔서 다시 묻기</h3>
-  <p>부도 확률은 A 1%, B 5%로 고정하고<br>두 대출의 금액을 서로 바꿔 비교</p>
-  <table aria-label="대출 금액을 맞바꾸는 가상 검증 예시">
-   <thead><tr><th>구분</th><th>대출 A</th><th>대출 B</th><th>금액 가중 평균</th></tr></thead>
-   <tbody>
-    <tr><th>기존 질문</th><td>1억 원</td><td>9억 원</td><td>4.6%</td></tr>
-    <tr><th>금액 변경</th><td>9억 원</td><td>1억 원</td><td>1.4%</td></tr>
-   </tbody>
-  </table>
-  <p class="calcnote">두 건을 같은 비중으로 계산하면 둘 다 <b>3%</b><br>금액에 따라 가중치를 바꾸면 <b>4.6% → 1.4%</b></p>
- </div>
- <div class="audit9">
-  <h3>여러 에이전트가 쓰는 기준의 수정과 검증</h3>
-  <ol>
-   <li><b>오류가 생긴 지점 확인</b><p>원래 질문과 답변, 조회한 데이터와 근거 규정을 비교해 금액이나 산식이 빠진 지점 확인</p></li>
-   <li><b>공통 기준에 반영할지 판단</b><p>AWS Context는 설정한 정책에 따라 변경 제안을 바로 반영하거나 전문가 검토에 넘기거나 제외</p></li>
-   <li><b>원래 질문과 조건을 바꾼 질문으로 재검증</b><p>같은 기준을 조회하는 심사·보고 에이전트에서 계산 결과와 인용한 규정을 각각 확인</p></li>
-  </ol>
- </div>
-</div>
-<div class="bottom9"><p>검증할 대상은 <b>답에 나온 숫자와 그 숫자를 계산한 근거</b></p><button class="ctx-switch" data-jump="0" type="button" aria-controls="context-map">← AWS Context 구성도</button></div>
-</div><footer><strong>AWS re:Invent 2026</strong><b>09</b></footer></section><section id="s10" data-title="다음 AI 과제에서도 바로 쓸 수 있는 데이터와 업무 기준" class="frame shared-2027" aria-label="10장 다음 AI 과제에서도 바로 쓸 수 있는 데이터와 업무 기준"><header><div class="kicker"><span>2027년 추진 계획</span><span>전사 AX 인프라 환경 수립 및 고도화</span></div><h2>다음 AI 과제에서도 바로 쓸 수 있는 데이터와 업무 기준</h2></header>
+<footer><strong>AWS re:Invent 2026</strong><b>09</b></footer></section><section id="s10" data-title="전사 데이터와 업무 지식을 여러 AI가 함께 쓰려면" class="frame shared-2027" aria-label="10장 전사 데이터와 업무 지식을 여러 AI가 함께 쓰려면"><header><div class="kicker"><span>2027년 추진 계획</span><span>전사 AX 인프라 환경 수립 및 고도화</span></div><h2>전사 데이터와 업무 지식을 여러 AI가 함께 쓰려면</h2></header>
 <div class="roadmap">
  <table aria-label="2027년 전사 AI 데이터 준비 과제와 1분기 검토 사항">
- <colgroup><col style="width:23%"><col style="width:38%"><col></colgroup>
+ <colgroup><col style="width:21%"><col style="width:40%"><col></colgroup>
  <thead><tr><th>추진 과제</th><th>준비할 내용</th><th>1분기에 확인할 사항</th></tr></thead>
  <tbody>
- <tr><th>업무 지식 구조화<span>AI SOP</span></th>
- <td><div class="sopdef"><b>SOP</b> <span>업무 절차와 판단 기준, 예외 조건 정리</span></div><div class="sopdef"><b>온톨로지</b> <span>업무 대상과 데이터 간 관계 정의</span></div></td>
- <td>사내에서 만든 SOP·온톨로지와 외부 제안 비교 <br>시범 업무에서 에이전트의 처리 정확도 검증</td></tr>
- <tr><th>전사 데이터 통합<span>AI Readable Data</span></th>
- <td>본부별 AI 과제에 필요한 데이터와 <br>원천 시스템, 연계·적재 범위 파악</td>
- <td>여러 본부의 공통 수요와 연계 난이도, <br>비용을 고려해 통합 순서 결정</td></tr>
- <tr><th>사용자 피드백 반영<span>Feedback Loop</span></th>
- <td>개인별 선호와 공통 지침을 구분하고 <br>담당자 검토 후 공통 지침 수정</td>
- <td>수정 전후의 답변과 다른 질문에 미친 영향 확인 <br>검증에 쓴 질문과 답변, 근거를 함께 기록</td></tr>
+ <tr><th scope="row">업무 지식 구조화<span>AI SOP·온톨로지</span></th>
+  <td>AI가 사내 문서와 시스템 사용 이력을 분석해 <br>업무 절차와 데이터 관계 초안 작성</td>
+  <td>담당자가 빠진 판단 기준과 예외를 보완하고 <br>시범 업무에서 정확도 확인</td></tr>
+ <tr><th scope="row">전사 데이터 통합<span>AI Readable Data</span></th>
+  <td>본부별로 필요한 데이터와 원천 시스템, <br>연계·적재 범위 파악</td>
+  <td>공통 수요와 연계 난이도, 비용을 고려해 <br>통합 순서 결정</td></tr>
+ <tr><th scope="row">사용자 피드백 반영<span>Feedback Loop</span></th>
+  <td>개인 선호는 개인 메모리에 저장하고 <br>공통 업무 기준은 담당자 검토 후 반영</td>
+  <td>구축형 AI와 Enterprise AI가 함께 쓸 <br>저장·검토·배포 절차 설계</td></tr>
  </tbody></table>
  <div class="timeline" aria-label="추진 일정안">
   <p><b>2월</b>전사 데이터 통합 <br>로드맵 보고</p>
@@ -720,19 +577,19 @@
   <article><h3>다른 사람의 시행착오를 줄이는 일</h3><p>개발 중 겪은 문제와 해결 방법을 공유하고<br>직접 만든 도구를 커뮤니티에 공개</p></article>
  </aside></div>
 <footer><strong>AWS re:Invent 2026</strong><b>11</b></footer></section>
-<section id="s12" data-title="AI로 넓어진 IT의 역할" class="frame standard" aria-label="12장 AI로 넓어진 IT의 역할">
-<header><div class="kicker">AWS Heroes를 보며 떠올린 제 역할</div><h2>AI로 넓어진 IT의 역할</h2></header>
+<section id="s12" data-title="AI 시대에 더 깊은 전문성이 필요한 이유" class="frame standard" aria-label="12장 AI 시대에 더 깊은 전문성이 필요한 이유">
+<header><div class="kicker">AWS Heroes를 보며 떠올린 제 역할</div><h2>AI 시대에 더 깊은 전문성이 필요한 이유</h2></header>
 <div class="roleBody">
  <div class="roleIntro">
-  <article><h3>IT의 기본 역량</h3><p>수행사가 제안한 아키텍처의 근거와 한계를 검토하고, <br>대안을 비교해 기술 방향 제시</p></article>
-  <article><h3>현업도 AI로 업무 도구를 직접 만드는 지금</h3><p>AI 기술은 현업보다 더 깊이 이해하고, <br>우리 업무에 맞는 대안을 직접 검증해 먼저 제안</p></article>
+  <article><h3>사내 IT의 기본 역할</h3><p>현업의 요구와 업무 흐름을 이해하고, <br>설계와 구현부터 운영과 개선까지 책임</p></article>
+  <article><h3>현업도 AI로 도구를 직접 만드는 지금</h3><p>현업이 시도한 방법을 이해하고, 직접 검증한 <br>대안과 AI에 맡길 범위를 제안</p></article>
  </div>
- <div class="roleExample">
-  <h3><span>예시</span>여러 AI가 같은 지표를 다르게 계산한다면?</h3>
+ <div class="roleJudgment">
+  <h3>AI를 업무에 도입할 때 필요한 판단</h3>
   <ol>
-   <li><h4><b>01</b>원인 확인</h4><p>조회한 데이터와 적용한 산식을 <br>직접 대조</p></li>
-   <li><h4><b>02</b>설계 제안</h4><p>여러 AI가 같은 계산 기준을 <br>참조하도록 설계</p></li>
-   <li><h4><b>03</b>운영 검증</h4><p>기준이 바뀌어도 과거와 현재의 <br>결과가 각각 맞는지 확인</p></li>
+   <li><h4><b>01</b>업무 이해</h4><p>현업이 원하는 결과와 <br>사람이 판단할 지점 파악</p></li>
+   <li><h4><b>02</b>기술 검증</h4><p>우리 데이터로 직접 시험하고 <br>성능과 한계 확인</p></li>
+   <li><h4><b>03</b>운영과 개선</h4><p>사용 이력과 피드백을 바탕으로 <br>업무 기준과 서비스 개선</p></li>
   </ol>
  </div>
 </div>
@@ -745,12 +602,12 @@
  <p>첫날엔 빈자리가 있는 강연을 찾느라<br>마지막 날엔 한 강연만 더 듣고 싶어서</p></article>
  <article><h3>올해 맡을 일</h3>
  <p>전사 데이터와 업무 지식을 연결해<br>여러 AI 과제에서 함께 쓸 기반 마련</p></article>
- <article><h3>연말에 나누고 싶은 이야기</h3>
- <p>함께 시도해 본 일과 달라진 업무,<br>그 과정에서 서로 배운 것들</p></article>
+ <article><h3>올해 나누고 싶은 이야기</h3>
+ <p>직접 써 보고 알게 된 점과 막혔던 부분,<br>서로의 경험으로 달라진 일</p></article>
 </div>
 <footer><strong>AWS re:Invent 2026</strong><b>13</b></footer></section></main>
-<aside id="dock" role="navigation" aria-label="발표 조작"><button type="button" id="tocBtn" aria-label="목차" title="목차"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg><span class="tool-label">목차</span></button><span id="counter">01 / 13</span><button type="button" id="prevBtn" aria-label="이전 장" title="이전 장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 4-8 8 8 8"></path></svg></button><button type="button" id="nextBtn" aria-label="다음 장" title="다음 장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4 8 8-8 8"></path></svg></button><button type="button" id="sourcesBtn" aria-label="참고 자료" title="참고 자료"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"></path></svg><span class="tool-label">참고 자료</span></button><button type="button" id="fullBtn" aria-label="전체 화면" title="전체 화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"></path></svg><span class="tool-label">전체 화면</span></button></aside><dialog id="panel"><header><h2 id="panelTitle"></h2><button type="button" id="closeBtn" aria-label="닫기">닫기</button></header><div id="panelBody"></div></dialog><script id="sourceData" type="application/json">[{"source":"AWS re:Invent 2026 · CEO 키노트 현장 사진 ITPro / Ross Kelly","links":[["표지 사진 · ITPro 현장 보도","https://www.itpro.com/it-infrastructure/live/aws-re-invent-2026-all-the-news-updates-and-announcements-from-the-day-one-keynote"]]},{"source":"행사 집계 및 이동 안내 AWS · 엑스포 사진 About Amazon · 식당 직접 촬영 · 베네시안 전경 VICI Properties · 참고 사진 중 스트립 야경 King of Hearts / Wikimedia Commons (2023, CC BY-SA 4.0)","links":[["참석 인원 · AWS 행사 결산","https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates"],["행사장과 프로그램 · AWS FAQ","https://aws.amazon.com/events/reinvent/faqs/"],["전시장 내부 · About Amazon","https://www.aboutamazon.com/news/aws/what-is-aws-reinvent"],["행사장 사진 · About Amazon","https://www.aboutamazon.com/aws-reinvent-news-updates"],["행사장 간 예상 이동 시간 · AWS Builder Center","https://builder.aws.com/content/3M1jaspZoTns1i16WgWGvGtrMPy"],["베네시안 회의·전시 공간 225만 ft² · 호텔 공식 안내","https://www.venetianlasvegas.com/meetings/faqs.html"],["베네시안 전경 · VICI Properties","https://investors.viciproperties.com/sites/g/files/knoqqb106746/themes/site/client_site/dist/images/VP_VENETIAN_AERIAL_04.jpg"],["스트립 야경 · King of Hearts (2023)","https://commons.wikimedia.org/wiki/File:Las_Vegas_Strip_from_Resorts_World_February_2023_HDR_1.jpg"],["CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"]]},{"source":"11월 30일 현지 시각 기준. 출국 전 계획을 강연 위주로 재구성한 시간표로, 실제 참석 내역과 다릅니다. 영문은 세션명을 줄여 썼고 한글로 주제를 덧붙였습니다. 대기 줄과 강연장 사진은 행사 기간에 직접 촬영했습니다.","links":[["세션별 예약석 운영 안내","https://aws.amazon.com/events/reinvent/faqs/"],["AWS 행사 가이드 · 데이터와 AI 아키텍처","https://builder.aws.com/content/3M1Zw2flwhXjxp3oQZnE7bh2HTa/aws-reinvent-2026-the-attendee-playbook-for-ai-architects-and-software-architects"],["AWS 행사 가이드 · AI 세션 시간표","https://builder.aws.com/content/3M1bk1qj4MEFNxULv8sLz1o7tuO/aws-reinvent-2026-the-attendee-playbook-ai-track-ai-architectures"],["MCP, ACP, A2A 세션 · COP402-R","https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=COP402"]]},{"source":"12월 1일 AWS CEO 키노트 · 악수 장면 StorageReview, 엑스포 직접 촬영 · Redshift는 2012년 발표 기준.","links":[["AWS 공식 키노트 연사 소개","https://aws.amazon.com/events/reinvent/sessions/keynotes/"],["무대 사진과 대담 · StorageReview","https://www.storagereview.com/news/aws-reinvent-2026-recap-part-1"],["AWS 사업 연혁","https://aws.amazon.com/about-aws/our-origins/"],["Redshift 발표","https://aws.amazon.com/about-aws/whats-new/2012/11/28/announcing-amazon-redshift/"],["SageMaker 발표","https://aws.amazon.com/about-aws/whats-new/2017/11/introducing-amazon-sagemaker/"],["Bedrock 정식 출시","https://aws.amazon.com/about-aws/whats-new/2023/09/amazon-bedrock-generally-available/"],["맷 가먼과 샘 올트먼의 대담 · CEO 키노트 원문","https://www.investing.com/news/transcripts/aws-at-reinvent-2026-betting-on-the-agentic-cloud-93CH-5059875"]]},{"source":"CEO 키노트와 데이터·AI 키노트를 듣고 정리한 개인 소감 · 키노트 사진 About Amazon","links":[["2026년 4월 DX기획팀 세미나 자료","https://lewislim579.github.io/ai-seminar-2026/live/?v=tables2#s1"],["데이터·AI 키노트 사진","https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates"],["연사와 발표 주제","https://aws.amazon.com/events/reinvent/sessions/keynotes/"],["맷 가먼 CEO 키노트","https://www.youtube.com/watch?v=Q4zmoZfJdEs"]]},{"source":"아마존의 내부 실험과 알리안츠의 에이전트 공유 예시는 CEO 키노트에서 소개. 아마존의 40%는 원하는 대시보드를 찾은 횟수의 상대 증가율. 월간 사용자 약 10만 명은 알리안츠의 자사 발표 기준. 델타항공의 운영 점검 절차는 데이터·AI 키노트에서 직접 소개했고 가족 재예약은 AWS CEO가 설명을 위해 든 예시.","links":[["아마존의 사내 데이터 연결과 검색 · AWS News Blog","https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/"],["아마존·알리안츠·델타항공 재예약 설명 · CEO 키노트 원문","https://www.investing.com/news/transcripts/aws-at-reinvent-2026-betting-on-the-agentic-cloud-93CH-5059875"],["아마존의 컨텍스트 그래프 장표 · AI Briefing 19쪽","https://aibriefing.dev/library-assets/aws-reinvent-2026/reinvent26-ceo-keynote_en.pdf#page=19"],["알리안츠 무대 사진","https://aibriefing.dev/library-assets/aws-reinvent-2026/reinvent26-ceo-keynote_en.pdf#page=47"],["AllianzGPT 2.0의 문서 관리와 조사 기능 · 알리안츠 공식 발표","https://www.allianz.com/en/mediacenter/news/articles/261130-how-allianzgpt-evolved-into-the-groups-standard-ai-platform.html"],["델타항공 발표 · AWS 데이터·AI 키노트","https://aws.amazon.com/events/reinvent/sessions/keynotes/"],["델타항공 발표와 사진","https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates"],["알리안츠의 팀 자료와 에이전트 공유 · AWS","https://press.aboutamazon.com/aws/2026/12/from-chatbot-to-ai-workspace-how-allianzgpt-evolved-into-the-groups-standard-ai-platform"],["델타항공의 AI 점검 절차 · AWS 키노트 영상","https://www.youtube.com/watch?v=ig5Wg_Z71h0"]]},{"source":"12월 1일 IND3346 현장 촬영 · Data mesh to agentic AI: Building an AI-ready enterprise on AWS. 한글 제목은 키노트와 세션을 듣고 정리한 참관 소감.","links":[]},{"source":"BBVA가 설명한 대출 금액별 가중 평균을 가상의 대출 두 건으로 재구성. 화면 위의 3%와 4.6%는 예시 계산값이며 아래 54%, 89%, 최대 97%는 BBVA가 공개한 초기 시험의 AI 응답 정답률.","links":[["BBVA 데이터 책임자가 설명한 단순 평균과 가중 평균 사례 · AWS","https://aws.amazon.com/data/context/customers/"],["BBVA의 초기 시험 결과 · AWS","https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/"],["CEO 키노트 원문","https://www.investing.com/news/transcripts/aws-at-reinvent-2026-betting-on-the-agentic-cloud-93CH-5059875"],["발표 장표 출처 · AI Briefing 20쪽","https://aibriefing.dev/library-assets/aws-reinvent-2026/reinvent26-ceo-keynote_en.pdf#page=20"]]},{"source":"12월 2일 ANT351 현장 사진과 AWS Context 공식 문서 참고. 대출 심사와 보고에 같은 기준을 적용하는 과정은 동작 원리를 설명하기 위한 가정입니다. 두 금액을 맞바꾸는 시험은 발표자가 구성한 검증 예시로, BBVA의 실제 실험이나 측정 결과와 구분합니다.","links":[["AWS Context의 필요성과 공통 업무 지식 관리 · AWS","https://aws.amazon.com/ko/data/context/"],["참고 사진 · 전날 CEO 키노트의 AWS Context 소개","https://www.itpro.com/it-infrastructure/live/aws-re-invent-2026-all-the-news-updates-and-announcements-from-the-day-one-keynote"],["AWS Context 작동 방식 · AWS 공식 문서","https://docs.aws.amazon.com/context/latest/userguide/what-is-service.html"],["온톨로지와 관계 정의 · AWS","https://docs.aws.amazon.com/context/latest/userguide/ontology-built-in.html"],["업무 개념과 테이블·열 연결 검토 · AWS","https://docs.aws.amazon.com/context/latest/userguide/ai-suggested-mappings.html"]]},{"source":"2027년 전사 AI-Ready 데이터 체계 구축 추진 계획안 · 발표용으로 재구성한 데이터 수집과 AI 활용 구성도","links":[]},{"source":"12월 1일 AWS CEO 키노트 · 무대 사진 AI Briefing 53쪽 · AWS Heroes의 활동은 AWS 커뮤니티 자료 참고","links":[["AWS CEO 키노트","https://www.youtube.com/watch?v=Q4zmoZfJdEs"],["AWS Heroes 소개","https://builder.aws.com/community/heroes"],["AWS 전문가들의 현장 경험과 기여 사례 · AWS News Blog","https://aws.amazon.com/blogs/aws/four-continents-four-new-aws-heroes-closing-out-2026/"],["무대 사진 출처","https://aibriefing.dev/library-assets/aws-reinvent-2026/reinvent26-ceo-keynote_en.pdf#page=53"],["키노트 연사 사진 · About Amazon","https://www.aboutamazon.com/news/aws/what-is-aws-reinvent"],["키노트 마무리 발언 · 발표 원문","https://www.investing.com/news/transcripts/aws-at-reinvent-2026-betting-on-the-agentic-cloud-93CH-5059875"]]},{"source":"발표자의 견해 · 여러 AI가 같은 지표를 다르게 계산하는 상황은 8~9장의 대출 사례를 바탕으로 구성한 가상 예시","links":[["2026년 4월 DX기획팀 세미나 자료","https://lewislim579.github.io/ai-seminar-2026/live/?v=tables2#s1"],["Grok Bot · 2026년 8월 베타 공개","https://grok.com/news/introducing-grok-bot"],["Meta Muse · 2026년 9월 공개","https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"],["ChatGPT dots · 2026년 9월 발표","https://openai.com/ko-KR/index/introducing-dots/"],["피클 · 2026년 10월 한국 베타 서비스","https://sierra.ai/uk/blog/pickle-joins-poppy"],["Claude Duet · 2026년 10월 연구 프리뷰","https://claude.com/resources/articles/claude-duet"],["모두의 AI · 2026년 12월 국내 서비스 개시","https://www.korea.kr/news/policyNewsView.do?newsId=148977912"]]},{"source":"개인 참관 소감 · re:Invent 행사장 사진 About Amazon","links":[["행사장 사진 · About Amazon","https://www.aboutamazon.com/aws-reinvent-news-updates"]]}]</script>
-<script id="photoData" type="application/json">{"1":[{"src":"../assets/photo-461dd01ef848.webp","caption":"직접 촬영한 행사장 입구","alt":"직접 촬영한 행사장 입구","position":"50% 50%","fit":"cover","points":null}],"2":[{"src":"../assets/las-vegas-strip.jpg","caption":"행사장 위치 참고 · 라스베이거스 스트립 야경 (2023)","alt":"라스베이거스 스트립을 따라 들어선 호텔들","position":"50% 10%","fit":"cover","points":null}],"4":[{"src":"../assets/photo-b71448ecf8d4.webp","caption":"직접 촬영한 샘 올트먼과 맷 가먼의 대담","alt":"직접 촬영한 샘 올트먼과 맷 가먼의 대담","position":"50% 50%","fit":"cover","points":null},{"src":"../assets/photo-cc154e975b8f.webp","caption":"Anthropic 부스의 Claude 시연","alt":"Anthropic 부스의 Claude 시연","position":"50% 50%","fit":"cover","points":null},{"src":"../assets/photo-e1de92498fe0.webp","caption":"AWS의 에이전트 시연","alt":"AWS의 에이전트 시연","position":"50% 50%","fit":"cover","points":null}],"5":[{"src":"../assets/photo-6ea7a9c77af5.jpg","caption":"직접 찍은 장표 · 에이전트의 기반은 데이터","alt":"직접 찍은 장표 · 에이전트의 기반은 데이터","position":"50% 50%","fit":"cover","points":null},{"src":"../assets/photo-ba84bf76a8f7.jpg","caption":"에이전트에 필요한 데이터 환경","alt":"에이전트에 필요한 데이터 환경","position":"50% 50%","fit":"cover","points":null}],"8":[{"src":"../assets/photo-9b68c27a5d26.jpg","caption":"BBVA 사례 · AWS CEO 키노트 장표","alt":"BBVA 사례 · AWS CEO 키노트 장표","position":"50% 50%","fit":"cover","points":null}],"9":[{"src":"../assets/photo-0dcc4351f6e4.jpg","caption":"직접 찍은 장표 · 사용자 의견 검토와 수정 사항 반영","alt":"직접 찍은 장표 · 사용자 의견 검토와 수정 사항 반영","position":"50% 50%","fit":"cover","points":[[20,29],[426,97],[443,338],[6,330]]},{"src":"../assets/photo-83ca66bde0e0.jpg","caption":"데이터를 최신 상태로 유지하는 방법","alt":"데이터를 최신 상태로 유지하는 방법","position":"50% 50%","fit":"cover","points":null},{"src":"../assets/photo-96661d0d9644.jpg","caption":"수정 내용을 검토하고 반영하는 과정","alt":"수정 내용을 검토하고 반영하는 과정","position":"50% 50%","fit":"cover","points":[[12,23],[425,82],[448,323],[7,329]]},{"src":"../assets/photo-46252fca7f7b.jpg","caption":"12월 1일 CEO 키노트 · AWS Context 소개","alt":"CEO 키노트에서 소개한 AWS Context","position":"50% 68%","fit":"cover","points":null}],"10":[{"src":"../assets/ai-data-flow.svg","caption":"전사 데이터 수집과 AI 활용 구성도","alt":"업무 시스템과 문서, 업무 기록, 외부 자료를 AI SOP 및 온톨로지에 연결하고 AI의 답변을 현업과 검토하는 흐름","position":"50% 50%","fit":"cover","points":null},{"src":"../assets/photo-047d8ff61289.jpg","caption":"여러 에이전트가 공유하는 기능","alt":"여러 에이전트가 공유하는 기능","position":"50% 50%","fit":"cover","points":null}],"11":[{"src":"../assets/photo-3198bc494655.jpg","caption":"참가자들에게 이번 행사의 의미를 설명하는 맷 가먼","alt":"참가자들에게 이번 행사의 의미를 설명하는 맷 가먼","position":"50% 50%","fit":"cover","points":null}]}</script>
+<aside id="dock" role="navigation" aria-label="발표 조작"><button type="button" id="tocBtn" aria-label="목차" title="목차"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg><span class="tool-label">목차</span></button><span id="counter">01 / 13</span><button type="button" id="prevBtn" aria-label="이전 장" title="이전 장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 4-8 8 8 8"></path></svg></button><button type="button" id="nextBtn" aria-label="다음 장" title="다음 장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4 8 8-8 8"></path></svg></button><button type="button" id="sourcesBtn" aria-label="참고 자료" title="참고 자료"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"></path></svg><span class="tool-label">참고 자료</span></button><button type="button" id="fullBtn" aria-label="전체 화면" title="전체 화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"></path></svg><span class="tool-label">전체 화면</span></button></aside><dialog id="panel"><header><h2 id="panelTitle"></h2><button type="button" id="closeBtn" aria-label="닫기">닫기</button></header><div id="panelBody"></div></dialog><script id="sourceData" type="application/json">[{"source":"AWS re:Invent 2026 · CEO 키노트 현장 사진 ITPro / Ross Kelly","links":[["표지 사진 · ITPro 현장 보도","https://www.itpro.com/it-infrastructure/live/aws-re-invent-2026-all-the-news-updates-and-announcements-from-the-day-one-keynote"]]},{"source":"행사 집계 및 이동 안내 AWS · 엑스포 사진 About Amazon · 식당 직접 촬영 · 베네시안 전경 VICI Properties · 참고 사진 중 스트립 야경 King of Hearts / Wikimedia Commons (2023, CC BY-SA 4.0)","links":[["참석 인원 · AWS 행사 결산","https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates"],["행사장과 프로그램 · AWS FAQ","https://aws.amazon.com/events/reinvent/faqs/"],["전시장 내부 · About Amazon","https://www.aboutamazon.com/news/aws/what-is-aws-reinvent"],["행사장 사진 · About Amazon","https://www.aboutamazon.com/aws-reinvent-news-updates"],["행사장 간 예상 이동 시간 · AWS Builder Center","https://builder.aws.com/content/3M1jaspZoTns1i16WgWGvGtrMPy"],["베네시안 회의·전시 공간 225만 ft² · 호텔 공식 안내","https://www.venetianlasvegas.com/meetings/faqs.html"],["베네시안 전경 · VICI Properties","https://investors.viciproperties.com/sites/g/files/knoqqb106746/themes/site/client_site/dist/images/VP_VENETIAN_AERIAL_04.jpg"],["스트립 야경 · King of Hearts (2023)","https://commons.wikimedia.org/wiki/File:Las_Vegas_Strip_from_Resorts_World_February_2023_HDR_1.jpg"],["CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"]]},{"source":"11월 30일 현지 시각 기준. 출국 전 계획을 강연 위주로 재구성한 시간표로, 실제 참석 내역과 다릅니다. 영문은 세션명을 줄여 썼고 한글로 주제를 덧붙였습니다. 대기 줄과 강연장 사진은 행사 기간에 직접 촬영했습니다.","links":[["세션별 예약석 운영 안내","https://aws.amazon.com/events/reinvent/faqs/"],["AWS 행사 가이드 · 데이터와 AI 아키텍처","https://builder.aws.com/content/3M1Zw2flwhXjxp3oQZnE7bh2HTa/aws-reinvent-2026-the-attendee-playbook-for-ai-architects-and-software-architects"],["AWS 행사 가이드 · AI 세션 시간표","https://builder.aws.com/content/3M1bk1qj4MEFNxULv8sLz1o7tuO/aws-reinvent-2026-the-attendee-playbook-ai-track-ai-architectures"],["MCP, ACP, A2A 세션 · COP402-R","https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=COP402"]]},{"source":"12월 1일 AWS CEO 키노트 · 악수 장면 StorageReview, 엑스포 직접 촬영 · Redshift는 2012년 발표 기준.","links":[["AWS 공식 키노트 연사 소개","https://aws.amazon.com/events/reinvent/sessions/keynotes/"],["무대 사진과 대담 · StorageReview","https://www.storagereview.com/news/aws-reinvent-2026-recap-part-1"],["AWS 사업 연혁","https://aws.amazon.com/about-aws/our-origins/"],["Redshift 발표","https://aws.amazon.com/about-aws/whats-new/2012/11/28/announcing-amazon-redshift/"],["SageMaker 발표","https://aws.amazon.com/about-aws/whats-new/2017/11/introducing-amazon-sagemaker/"],["Bedrock 정식 출시","https://aws.amazon.com/about-aws/whats-new/2023/09/amazon-bedrock-generally-available/"],["맷 가먼과 샘 올트먼의 대담 · CEO 키노트 원문","https://www.investing.com/news/transcripts/aws-at-reinvent-2026-betting-on-the-agentic-cloud-93CH-5059875"]]},{"source":"CEO 키노트와 데이터·AI 키노트를 듣고 정리한 개인 소감 · 키노트 사진 About Amazon","links":[["2026년 4월 DX기획팀 세미나 자료","https://lewislim579.github.io/ai-seminar-2026/live/?v=tables2#s1"],["데이터·AI 키노트 사진","https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates"],["연사와 발표 주제","https://aws.amazon.com/events/reinvent/sessions/keynotes/"],["맷 가먼 CEO 키노트","https://www.youtube.com/watch?v=Q4zmoZfJdEs"]]},{"source":"아마존과 알리안츠 사례는 AWS CEO 키노트, 델타항공의 운영 점검 절차는 데이터·AI 키노트에서 소개했습니다. 40%는 아마존 내부 실험에서 질문에 맞는 대시보드를 찾은 횟수의 상대 증가율입니다.","links":[["아마존의 사내 데이터 연결과 검색 · AWS News Blog","https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/"],["아마존과 알리안츠 사례 · CEO 키노트 원문","https://www.investing.com/news/transcripts/aws-at-reinvent-2026-betting-on-the-agentic-cloud-93CH-5059875"],["아마존의 컨텍스트 그래프 장표 · AI Briefing 19쪽","https://aibriefing.dev/library-assets/aws-reinvent-2026/reinvent26-ceo-keynote_en.pdf#page=19"],["알리안츠 무대 사진","https://aibriefing.dev/library-assets/aws-reinvent-2026/reinvent26-ceo-keynote_en.pdf#page=47"],["AllianzGPT 2.0의 문서 관리와 조사 기능 · 알리안츠 공식 발표","https://www.allianz.com/en/mediacenter/news/articles/261130-how-allianzgpt-evolved-into-the-groups-standard-ai-platform.html"],["델타항공 발표 · AWS 데이터·AI 키노트","https://aws.amazon.com/events/reinvent/sessions/keynotes/"],["델타항공 발표와 사진","https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates"],["알리안츠의 팀 자료와 에이전트 공유 · AWS","https://press.aboutamazon.com/aws/2026/12/from-chatbot-to-ai-workspace-how-allianzgpt-evolved-into-the-groups-standard-ai-platform"],["델타항공의 AI 점검 절차 · AWS 키노트 영상","https://www.youtube.com/watch?v=ig5Wg_Z71h0"]]},{"source":"12월 1일 IND3346 세션에서 촬영한 장표입니다. 한글 제목은 참관 소감이며, 하단은 올해 검토 중인 사내 데이터 활용 방향입니다.","links":[]},{"source":"BBVA가 설명한 대출 금액별 가중 평균을 가상의 대출 두 건으로 재구성. 화면 위의 3%와 4.6%는 예시 계산값이며 아래 54%, 89%, 최대 97%는 BBVA가 공개한 초기 시험의 AI 응답 정답률.","links":[["BBVA 데이터 책임자가 설명한 단순 평균과 가중 평균 사례 · AWS","https://aws.amazon.com/data/context/customers/"],["BBVA의 초기 시험 결과 · AWS","https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/"],["CEO 키노트 원문","https://www.investing.com/news/transcripts/aws-at-reinvent-2026-betting-on-the-agentic-cloud-93CH-5059875"],["발표 장표 출처 · AI Briefing 20쪽","https://aibriefing.dev/library-assets/aws-reinvent-2026/reinvent26-ceo-keynote_en.pdf#page=20"]]},{"source":"12월 2일 ANT351 현장 사진과 AWS Context 공식 문서. 구성도는 업무 지식을 연결하고 여러 에이전트가 참조하는 방식을 보여 줍니다.","links":[["AWS Context의 필요성과 공통 업무 지식 관리 · AWS","https://aws.amazon.com/ko/data/context/"],["참고 사진 · 전날 CEO 키노트의 AWS Context 소개","https://www.itpro.com/it-infrastructure/live/aws-re-invent-2026-all-the-news-updates-and-announcements-from-the-day-one-keynote"],["AWS Context 작동 방식 · AWS 공식 문서","https://docs.aws.amazon.com/context/latest/userguide/what-is-service.html"],["온톨로지와 관계 정의 · AWS","https://docs.aws.amazon.com/context/latest/userguide/ontology-built-in.html"],["업무 개념과 테이블·열 연결 검토 · AWS","https://docs.aws.amazon.com/context/latest/userguide/ai-suggested-mappings.html"]]},{"source":"2027년 전사 AI-Ready 데이터 체계 구축 추진안. 사내 데이터와 사용 이력을 활용한 초안 작성, 피드백 관리와 저장 절차는 올해 검토할 내용입니다.","links":[]},{"source":"12월 1일 AWS CEO 키노트 · 무대 사진 AI Briefing 53쪽 · AWS Heroes의 활동은 AWS 커뮤니티 자료 참고","links":[["AWS CEO 키노트","https://www.youtube.com/watch?v=Q4zmoZfJdEs"],["AWS Heroes 소개","https://builder.aws.com/community/heroes"],["AWS 전문가들의 현장 경험과 기여 사례 · AWS News Blog","https://aws.amazon.com/blogs/aws/four-continents-four-new-aws-heroes-closing-out-2026/"],["무대 사진 출처","https://aibriefing.dev/library-assets/aws-reinvent-2026/reinvent26-ceo-keynote_en.pdf#page=53"],["키노트 연사 사진 · About Amazon","https://www.aboutamazon.com/news/aws/what-is-aws-reinvent"],["키노트 마무리 발언 · 발표 원문","https://www.investing.com/news/transcripts/aws-at-reinvent-2026-betting-on-the-agentic-cloud-93CH-5059875"]]},{"source":"AWS Heroes의 활동을 보며 생각한 사내 IT의 역할입니다.","links":[["2026년 4월 DX기획팀 세미나 자료","https://lewislim579.github.io/ai-seminar-2026/live/?v=tables2#s1"],["Grok Bot · 2026년 8월 베타 공개","https://grok.com/news/introducing-grok-bot"],["Meta Muse · 2026년 9월 공개","https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"],["ChatGPT dots · 2026년 9월 발표","https://openai.com/ko-KR/index/introducing-dots/"],["피클 · 2026년 10월 한국 베타 서비스","https://sierra.ai/uk/blog/pickle-joins-poppy"],["Claude Duet · 2026년 10월 연구 프리뷰","https://claude.com/resources/articles/claude-duet"],["모두의 AI · 2026년 12월 국내 서비스 개시","https://www.korea.kr/news/policyNewsView.do?newsId=148977912"]]},{"source":"개인 참관 소감 · re:Invent 행사장 사진 About Amazon","links":[["행사장 사진 · About Amazon","https://www.aboutamazon.com/aws-reinvent-news-updates"]]}]</script>
+<script id="photoData" type="application/json">{"1":[{"src":"../assets/photo-461dd01ef848.webp","caption":"직접 촬영한 행사장 입구","alt":"직접 촬영한 행사장 입구","position":"50% 50%","fit":"cover","points":null}],"2":[{"src":"../assets/las-vegas-strip.jpg","caption":"행사장 위치 참고 · 라스베이거스 스트립 야경 (2023)","alt":"라스베이거스 스트립을 따라 들어선 호텔들","position":"50% 10%","fit":"cover","points":null}],"4":[{"src":"../assets/photo-b71448ecf8d4.webp","caption":"직접 촬영한 샘 올트먼과 맷 가먼의 대담","alt":"직접 촬영한 샘 올트먼과 맷 가먼의 대담","position":"50% 50%","fit":"cover","points":null},{"src":"../assets/photo-cc154e975b8f.webp","caption":"Anthropic 부스의 Claude 시연","alt":"Anthropic 부스의 Claude 시연","position":"50% 50%","fit":"cover","points":null},{"src":"../assets/photo-e1de92498fe0.webp","caption":"AWS의 에이전트 시연","alt":"AWS의 에이전트 시연","position":"50% 50%","fit":"cover","points":null}],"5":[{"src":"../assets/photo-6ea7a9c77af5.jpg","caption":"직접 찍은 장표 · 에이전트의 기반은 데이터","alt":"직접 찍은 장표 · 에이전트의 기반은 데이터","position":"50% 50%","fit":"cover","points":null},{"src":"../assets/photo-ba84bf76a8f7.jpg","caption":"에이전트에 필요한 데이터 환경","alt":"에이전트에 필요한 데이터 환경","position":"50% 50%","fit":"cover","points":null}],"8":[{"src":"../assets/photo-9b68c27a5d26.jpg","caption":"BBVA 사례 · AWS CEO 키노트 장표","alt":"BBVA 사례 · AWS CEO 키노트 장표","position":"50% 50%","fit":"cover","points":null}],"9":[{"src":"../assets/photo-0dcc4351f6e4.jpg","caption":"직접 찍은 장표 · 사용자 의견 검토와 수정 사항 반영","alt":"직접 찍은 장표 · 사용자 의견 검토와 수정 사항 반영","position":"50% 50%","fit":"cover","points":[[20,29],[426,97],[443,338],[6,330]]},{"src":"../assets/photo-83ca66bde0e0.jpg","caption":"데이터를 최신 상태로 유지하는 방법","alt":"데이터를 최신 상태로 유지하는 방법","position":"50% 50%","fit":"cover","points":null},{"src":"../assets/photo-96661d0d9644.jpg","caption":"수정 내용을 검토하고 반영하는 과정","alt":"수정 내용을 검토하고 반영하는 과정","position":"50% 50%","fit":"cover","points":[[12,23],[425,82],[448,323],[7,329]]},{"src":"../assets/photo-46252fca7f7b.jpg","caption":"12월 1일 CEO 키노트 · AWS Context 소개","alt":"CEO 키노트에서 소개한 AWS Context","position":"50% 68%","fit":"cover","points":null}],"10":[{"src":"../assets/ai-data-flow.svg?v=flow27","caption":"전사 데이터 수집과 AI 활용 구성도","alt":"사내 문서와 사용 이력에서 AI SOP와 온톨로지 초안을 만들고 담당자가 보완하는 과정, 개인 메모리와 공통 업무 지식을 구분해 구축형 AI와 Enterprise AI에 적용하는 흐름","position":"50% 50%","fit":"cover","points":null},{"src":"../assets/photo-047d8ff61289.jpg","caption":"여러 에이전트가 공유하는 기능","alt":"여러 에이전트가 공유하는 기능","position":"50% 50%","fit":"cover","points":null}],"11":[{"src":"../assets/photo-3198bc494655.jpg","caption":"참가자들에게 이번 행사의 의미를 설명하는 맷 가먼","alt":"참가자들에게 이번 행사의 의미를 설명하는 맷 가먼","position":"50% 50%","fit":"cover","points":null}]}</script>
 <script>(() => {
   'use strict';
 
@@ -1137,12 +994,6 @@
       enlarged.alt=p.alt;enlarged.src=p.src;
       viewer.showModal();endView.focus({preventScroll:true});
     });
-    document.querySelector('.bankshow').addEventListener('click',()=>{
-        const p=gallery['8'][0]; enlarged.hidden=false;enlargedCanvas.hidden=true; toggleView.hidden=true;
-        viewer.setAttribute('aria-label',p.caption);enlarged.alt=p.alt;enlarged.src=p.src;
-        viewer.showModal();endView.focus({preventScroll:true});
-    });
-
     syncLocation();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize, {once: true});
