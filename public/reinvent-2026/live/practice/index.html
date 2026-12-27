@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c111d">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RBMJn2FyjpED+FvuR1jT+1DEgvfw40ZPGDbpCESsxMQ='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src blob:; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pNghayjt/7/89MDgonBTkk6pdVCJ0Qm7LkCys+7FZZc='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src blob:; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>AWS re:Invent 2026 · 발표 연습</title>
 <style>
 :root{color-scheme:dark;--bg:#0c111d;--line:#293244;--ink:#f5f7fc;--soft:#a3b0c6;--shade:#161f30;--hot:#ffad69;--dim:#7587a4;--g:clamp(14px,3vw,34px);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.45;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
@@ -224,13 +224,21 @@ h1,h2,.railhead b,.modalhead b,.options button,.rate,#count{font-weight:600}
 .progress{height:4px;overflow:hidden;border-radius:8px;margin:17px 0 12px;background:#273751}
 #meter{display:block;height:100%;background:var(--hot);width:3%;transition:width .15s}
 .cue.on{font-weight:600}
-</style></head>
+
+ #planNav{display:flex;gap:5px;align-items:center;margin-top:6px}
+ #planNav button{color:#b9c6d8;font-size:14px;padding:8px 12px;font-weight:600;border-radius:8px}
+ #planNav button[aria-pressed="true"]{color:var(--hot);background:#ffab651a}
+ #planNav #diagram{margin-left:auto;border:1px solid #425270;gap:5px}
+ #diagram svg{height:16px;width:16px}
+ @media(max-width:480px){#planNav button{font-size:13px;padding:8px 9px}#planNav{gap:2px}}
+ @media(max-width:350px){#planNav button{font-size:12px;padding:7px}#diagram svg{display:none}}
+ </style></head>
 <body>
 <div id="gate">
   <div class="intro">
     <div class="marker"><span aria-hidden="true"></span> AWS re:Invent 2026</div>
     <h1>참관 후기 발표 연습</h1>
-    <p class="info">장표 13장 <i></i> 27분 <i></i> 음성 · 대본</p>
+    <p class="info">장표 14장 <i></i> 27분 <i></i> 음성 · 대본</p>
     <form id="enter">
       <label for="pin">연습용 비밀번호</label>
       <div class="pin-wrap"><input type="password" id="pin" inputmode="numeric" autocomplete="current-password" autocapitalize="off" spellcheck="false" required aria-describedby="feedback" maxlength="40"><button id="start" type="submit">열기 <span aria-hidden="true">→</span></button></div>
@@ -253,6 +261,7 @@ h1,h2,.railhead b,.modalhead b,.options button,.rate,#count{font-weight:600}
 <div class="title"><p><span id="count"></span><span id="range"></span><button id="advance" data-icon="play" hidden>다음 장표 재생</button></p><h2 id="name"></h2></div>
 <div class="step"><button id="prev" title="이전 장표" aria-label="이전 장표" data-icon="left"></button><button id="next" title="다음 장표" aria-label="다음 장표" data-icon="right"></button></div>
 </div>
+<nav id="planNav" aria-label="10장 세부 화면" hidden><button id="plan" aria-pressed="true">추진 계획</button><button id="feedbackJump" aria-pressed="false">피드백 루프</button><button id="diagram" aria-label="전사 데이터 전체 구성도 보기" data-icon="expand">전체 구성도</button></nav>
 <div class="scrub" id="scrub"><div class="bar" id="bar"></div><input id="progress" type="range" aria-label="재생 위치" min="0" step=".01" value="0"></div>
 <div class="times"><span id="elapsed">00:00</span><span id="full"></span></div>
 <div class="transport">
@@ -284,7 +293,12 @@ h1,h2,.railhead b,.modalhead b,.options button,.rate,#count{font-weight:600}
 <script>const byId=id=>document.getElementById(id);
 const form=byId('enter'), pin=byId('pin'), btn=byId('start'), state=byId('feedback'), bar=byId('meter');
 const gate=byId('gate'), panel=byId('session');
-const bundle={"salt":"6OORHH0m0CLCJPxF992lXQ==","header":"+WPH6abFIgot5MCBAm3NUPqMHW4yE8Ui9v5SpQs1ib1AuETpBtpk6HZj","offset":3604596,"bytes":23046540,"parts":[{"file":"p-a16c49d3632dca.bin","size":630028},{"file":"p-4219c62bc4d6b4.bin","size":630028},{"file":"p-06a55d04b6384b.bin","size":630028},{"file":"p-85f33be1ec5030.bin","size":630028},{"file":"p-1c3e27762d6ee8.bin","size":630028},{"file":"p-9999a000da91a3.bin","size":630028},{"file":"p-9370c7a504d171.bin","size":630028},{"file":"p-f0a483dabf2cec.bin","size":630028},{"file":"p-225b2aeedd99ff.bin","size":630028},{"file":"p-01ad24c9517d72.bin","size":630028},{"file":"p-6467fd4d13719b.bin","size":630028},{"file":"p-2dc4c42809f649.bin","size":630028},{"file":"p-cd6046afff93e5.bin","size":630028},{"file":"p-53e442d759be5e.bin","size":630028},{"file":"p-6d31b95ad55cfc.bin","size":630028},{"file":"p-1e8d951936a58a.bin","size":630028},{"file":"p-e304f420d76027.bin","size":630028},{"file":"p-3e556a5a62bf98.bin","size":630028},{"file":"p-fb54da1e5e1632.bin","size":630028},{"file":"p-3fb129fb70b429.bin","size":630028},{"file":"p-dacb6dc00cdd2d.bin","size":630028},{"file":"p-359efb67359219.bin","size":630028},{"file":"p-b7101c8367a20b.bin","size":630028},{"file":"p-85df559883a5fd.bin","size":630028},{"file":"p-a65dd1725cc125.bin","size":630028},{"file":"p-3fc343840696ab.bin","size":630028},{"file":"p-32dea4826e42bb.bin","size":630028},{"file":"p-b66eee565f13c6.bin","size":630028},{"file":"p-124bd1d6083b0d.bin","size":630028},{"file":"p-289376b8dc6fcd.bin","size":630028},{"file":"p-21f89afee91469.bin","size":630028},{"file":"p-ee1c8ff84f60e3.bin","size":630028},{"file":"p-cd4092c369cacd.bin","size":630028},{"file":"p-ed5ccf81808fb0.bin","size":630028},{"file":"p-71419ba7d3f260.bin","size":630028},{"file":"p-bc202e3dfbc43d.bin","size":630028},{"file":"p-593b0652742b28.bin","size":365532}]};
+const bundle={"salt":"6OORHH0m0CLCJPxF992lXQ==","header":"+WPH6abFIgot5MCBAm3NUPqMHW4yE8Ui9v5SpQs1ib1AuETpBtpk6HZj","offset":3604596,"bytes":23750793,"parts":[{"file":"p-a16c49d3632dca.bin","size":630028},{"file":"p-4219c62bc4d6b4.bin","size":630028},{"file":"p-06a55d04b6384b.bin","size":630028},{"file":"p-85f33be1ec5030.bin","size":630028},{"file":"p-1c3e27762d6ee8.bin","size":630028},{"file":"p-9999a000da91a3.bin","size":630028},{"file":"p-9370c7a504d171.bin","size":630028},{"file":"p-f0a483dabf2cec.bin","size":630028},{"file":"p-225b2aeedd99ff.bin","size":630028},{"file":"p-01ad24c9517d72.bin","size":630028},{"file":"p-6467fd4d13719b.bin","size":630028},{"file":"p-2dc4c42809f649.bin","size":630028},{"file":"p-cd6046afff93e5.bin","size":630028},{"file":"p-53e442d759be5e.bin","size":630028},{"file":"p-6d31b95ad55cfc.bin","size":630028},{"file":"p-1e8d951936a58a.bin","size":630028},{"file":"p-e304f420d76027.bin","size":630028},{"file":"p-3e556a5a62bf98.bin","size":630028},{"file":"p-fb54da1e5e1632.bin","size":630028},{"file":"p-3fb129fb70b429.bin","size":630028},{"file":"p-dacb6dc00cdd2d.bin","size":630028},{"file":"p-359efb67359219.bin","size":630028},{"file":"p-b7101c8367a20b.bin","size":630028},{"file":"p-85df559883a5fd.bin","size":630028},{"file":"p-a65dd1725cc125.bin","size":630028},{"file":"p-3fc343840696ab.bin","size":630028},{"file":"p-32dea4826e42bb.bin","size":630028},{"file":"p-b66eee565f13c6.bin","size":630028},{"file":"p-124bd1d6083b0d.bin","size":630028},{"file":"p-289376b8dc6fcd.bin","size":630028},{"file":"p-21f89afee91469.bin","size":630028},{"file":"p-ee1c8ff84f60e3.bin","size":630028},{"file":"p-cd4092c369cacd.bin","size":630028},{"file":"p-ed5ccf81808fb0.bin","size":630028},{"file":"p-71419ba7d3f260.bin","size":630028},{"file":"p-bc202e3dfbc43d.bin","size":630028},{"file":"p-593b0652742b28.bin","size":365532},{"file":"v14-1428986d0ae52c19.bin","size":605028},{"file":"v14-171af2130d943c45.bin","size":99225}]};
+function apply(data,patch){
+  data.slides=patch.slides;data.frames=patch.frames;data.cues=patch.cues;data.feedback=patch.feedback;data.diagram=patch.diagram;
+  for(const id of Object.keys(patch.images))data.images[id]=patch.images[id];
+  return data
+ }
 const asBytes=str=>Uint8Array.from(atob(str),c=>c.charCodeAt(0));
 async function getKey(pw){
  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
@@ -313,10 +327,11 @@ async function loadMedia(key){
  }
  const result=await Promise.allSettled(Array.from({length:5},()=>pull()));
  if(result.some(x=>x.status==='rejected'))throw Error('media');
- const packed=new Blob(parts);
+ const packed=new Blob(parts.slice(0,37));
+ const patch=JSON.parse(await new Blob(parts.slice(37)).text());
  const data=JSON.parse(await packed.slice(0,bundle.offset).text());
  data.src=URL.createObjectURL(packed.slice(bundle.offset,undefined,'audio/mpeg'));
- return data;
+ return apply(data,patch);
 }
 form.addEventListener('submit',async e=>{
  e.preventDefault();
@@ -389,7 +404,16 @@ function setSlide(i){
 function sync(t,force=false){
  t=clamp(t);const s=at(S,t), f=at(F,t,'at'), moved=s!==slide;
  if(moved)setSlide(s);
- if(f!==frame){frame=f;$('photo').src=F[f].src;$('photo').alt=S[s].title;if($('zoom').open)$('big').src=F[f].src}
+ if(f!==frame){
+  frame=f;const title=F[f].title||S[s].title;
+  $('photo').src=F[f].src;$('photo').alt=title;$('name').textContent=title;
+  $('planNav').hidden=s!==9;
+  if(s===9){
+   const feedback=t+.001>=DATA.feedback;
+   $('plan').setAttribute('aria-pressed',String(!feedback));$('feedbackJump').setAttribute('aria-pressed',String(feedback))
+  }
+  if($('zoom').open&&$('zoom').dataset.kind!=='diagram'){$('big').src=F[f].src;$('big').alt=title}
+ }
  const group=indices[s], c=group.length?Math.max(group[0],Math.min(group[group.length-1],at(C,t))):-1;
  if(c!==cue||force){
   list.querySelector('.on')?.classList.remove('on');
@@ -456,7 +480,16 @@ function setup(){
  $('closeMenu').onclick=()=>$('menu').close();
  $('menu').onclick=e=>{if(e.target===$('menu')){const r=$('menu').getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom)$('menu').close()}};
  const pan=$('pan');
- $('frame').onclick=()=>{$('big').src=F[frame].src;pan.classList.remove('detail');$('mag').innerHTML=icon('expand')+'확대';$('zoom').showModal()};
+ const showZoom=(diagram=false)=>{
+  $('zoom').dataset.kind=diagram?'diagram':'slide';
+  $('big').src=diagram?DATA.images[DATA.diagram]:F[frame].src;
+  $('big').alt=diagram?'AI SOP와 전사 데이터의 연계 구조':$('photo').alt;
+  pan.classList.remove('detail');$('mag').innerHTML=icon('expand')+'확대';$('zoom').showModal()
+ };
+ $('frame').onclick=()=>showZoom();
+ $('plan').onclick=()=>jump(9);
+ $('feedbackJump').onclick=()=>seek(DATA.feedback);
+ $('diagram').onclick=()=>{if(!a.paused)a.pause();showZoom(true)};
  $('big').onclick=$('mag').onclick=()=>{let on=pan.classList.toggle('detail');$('mag').innerHTML=icon('expand')+(on?'전체 보기':'확대');if(on)pan.scrollLeft=(pan.scrollWidth-pan.clientWidth)/2};
  $('closeZoom').onclick=()=>$('zoom').close();
  document.addEventListener('keydown',e=>{
