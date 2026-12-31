@@ -164,6 +164,67 @@ details[open]>summary>span.right svg,details[open]>summary>svg{transform:rotate(
 @media(max-width:373px){:root{--pad:15px;--nav:62px}.word{font-size:15px}.word i{margin-right:6px}.hero{padding:19px}.head{gap:4px}.chip{font-size:12px;padding:0 10px}.clusters summary{gap:10px}.clusters summary>.num{padding-left:8px;font-size:15px}.clusters summary b{font-size:16px}.clusters summary small{font-size:12.5px}.cue{padding:18px 15px}.btn{font-size:15px;padding-inline:10px}.title{font-size:23px}.timer{font-size:16px}.navin button{font-size:11.5px}.tctrl{gap:0}.tctrl button{width:33px}.right{gap:3px}}
 @media(max-height:490px){:root{--nav:49px}.head{min-height:46px}.navin button{flex-direction:row;gap:6px}.navin svg{width:18px}}
 @media (hover:hover){button:hover:not(:disabled),.biglinks a:hover,.clusters summary:hover{color:var(--peach)}button.primary:hover{color:#160d0b;background:#ffc29e}}
+
+.maphead h1{font-size:clamp(20px,5.4vw,26px)}
+.maphead button{color:var(--peach)}
+.ladder{display:flex;justify-content:space-between;align-items:center;gap:2px;position:relative;isolation:isolate;overflow:hidden;background:#211b2a;border:1px solid #3c3245;border-radius:15px;padding:8px 10px;margin:10px 0 12px}
+.ladder:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#14101efa,#1d1527c9),url(../assets/photo-5798fe307ca5.jpg) center 56%/cover}
+.ladder button{flex:auto;min-height:46px;font-size:clamp(13px,3.7vw,18px);text-align:center;font-weight:710;white-space:nowrap;color:var(--tone)}
+.ladder i{font:21px/1 Arial;color:#bdb7c7}
+.mapactions{display:grid;grid-template-columns:1.1fr 1fr .95fr;gap:7px}
+.mapactions .btn{min-height:46px;font-size:clamp(13px,3.65vw,16px);padding:8px 4px;gap:5px;border-radius:12px}
+.mapactions .btn svg{width:17px;height:17px}
+.maplead{font-size:14px;color:#cbcbd7;margin-top:15px}
+.clusters summary small{font-size:14px;line-height:1.5;color:#bcbdce;text-wrap:pretty}
+.routegroup{padding:18px 0 9px;scroll-margin-top:6px}
+.routegroup>.row{font-size:13px;color:var(--muted);margin-bottom:10px}
+.routegroup h2{color:var(--tone);font-size:18px}
+.piece{border-top:1px solid var(--line)}
+.piece>summary{display:flex;align-items:center;gap:10px;min-height:48px;font-size:15px;padding:12px 0}
+.piece>summary>.index{color:var(--muted);font:600 13px/1.2 Arial,sans-serif}
+.piece>summary svg{width:16px;margin-left:auto;color:var(--muted)}
+.piece>p{font-size:16px;line-height:1.6;margin:2px 0 9px}
+.piece[open]{padding-bottom:6px}
+.routeparts{flex:1;line-height:1.7}
+.routeparts i{font-style:normal;margin:0 5px;color:var(--tone)}
+.cross{display:flex;align-items:flex-start;gap:9px;font-size:15px;line-height:1.6;border-radius:12px;padding:12px 14px;color:#faf2fc;background:#211d2b}
+.cross svg{color:var(--tone);width:16px;margin-top:2px}
+.closing{padding:22px 0;color:var(--muted);text-align:center;font-size:18px}
+.segbar{display:flex;align-items:stretch;gap:4px;background:#1b1b26;border-radius:13px;padding:4px;margin:17px 0 10px}
+.segbar button{flex:1;min-height:42px;font-size:14px;color:#c4c1d1;font-weight:600;border-radius:10px;text-align:center;padding:4px}
+.segbar button[aria-pressed=true]{background:#3a3132;color:#ffc39f;box-shadow:inset 0 0 0 1px #5b443e}
+.waitopts{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:14px}
+.waitopts span{margin-right:auto}
+.waitopts button{min-width:40px;min-height:43px;font-size:14px;text-align:center}
+.waitopts button[aria-pressed=true]{color:var(--peach);text-decoration:underline;text-underline-offset:6px;font-weight:680}
+.voicecard{margin:10px 0 16px}
+.voicecard h2{margin-top:6px;font-size:clamp(19px,5.7vw,24px);line-height:1.45}
+.voicecard .spoken{margin-top:16px;color:#dedbe6;font-size:16px}
+.voicekeys{display:grid;grid-template-columns:50px auto 50px;align-items:center;gap:9px}
+.voicekeys .icon{width:50px;height:50px}
+.voiceerror{font-size:14px;color:#ffbb9b}
+.voiceerror{margin-top:12px}
+#waitTime{font-size:22px;font-variant-numeric:tabular-nums;color:var(--peach);margin-top:12px}
+@media(max-width:373px){.mapactions .btn{font-size:13px;gap:4px}.mapactions .btn svg{width:15px}.ladder{padding:6px}.ladder button{font-size:13px}.navin button{font-size:11px}.clusters summary{gap:9px}.segbar button{font-size:13px}.voicekeys .icon{width:46px}.piece>summary{gap:7px}}
+@media(min-width:700px){.ladder{padding:16px 28px}.ladder button{font-size:20px}.maplead br{display:none}.routeparts{font-size:17px}}
+.smallrow{border-bottom:1px solid var(--line);padding:6px 0 5px}
+.statline{font-size:14px;color:var(--muted);padding:14px 0 8px}
+.statline b{font-size:19px;color:var(--mint);font-variant-numeric:tabular-nums}
+.scene{background:#1b1b26;border-radius:14px;padding:15px 15px 5px;margin:3px 0 9px}
+.scene p{line-height:1.6;margin:4px 0 8px;font-size:16px}
+.scene .eyebrow{color:var(--tone);font-size:14px}
+.sceneactions{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);padding:4px 0;justify-content:space-between}
+.sceneactions a{gap:3px;min-height:44px;font-size:14px}
+.sceneactions a svg{width:14px}
+.sceneactions button{margin-left:auto;color:#f9dfd2;font-size:13px;min-height:40px}
+.sceneactions .chip[aria-pressed=true]{color:var(--mint);background:#14342c;border-color:#27594a}
+.statline .chip[aria-pressed=true],.maphead .chip[aria-pressed=true]{color:var(--peach);background:#362624;border-color:#765444}
+.piece>summary .done svg{width:18px;color:var(--mint)}
+.piece>p.connect{font-size:15px;padding:5px 4px 0;margin-bottom:0;color:#d4d6e2}
+.connect b{color:var(--tone);display:block;font-size:13px}
+@media(max-width:373px){.scene{padding:13px 10px 3px}.sceneactions{gap:9px}.sceneactions a{font-size:13px}.sceneactions button{padding-inline:9px}.mapactions .btn{font-size:13px}.waitopts button{min-width:38px}}
+@media(max-width:343px){.sceneactions a svg,.mapactions .btn svg,.maphead button svg{display:none}.ladder{padding-inline:3px}.ladder button{font-size:12px}}
+@media(max-height:490px) and (max-width:550px){.navin button{flex-direction:column;gap:1px}}
 </style>
 </head>
 <body>
@@ -237,9 +298,245 @@ const cards=[
  bridge:'감사합니다.'}
 ];
 
+// Recall prompts about the published slides.
+const anchors=['대기 줄','세 회사','대출 두 건','구성도','무대'];
+const lines=[
+ ['현장에 간 이유','6만 명','계획표와 만석','AWS의 변화'],
+ ['왜 데이터일까?','연결·공유·검증'],
+ ['AI 데이터 전략','3%와 4.6%','은행의 기준'],
+ ['공통 기준','업무 절차','데이터 통합','피드백'],
+ ['Heroes','IT의 역할','나의 경쟁력','책임감','연말']
+];
+const questions=[
+ ['대기 줄부터 키노트까지, 어떤 일이 있었죠?','직접 가 본 이유, 육만 명, 첫날 두 번의 만석, 그리고 인프라에서 인공지능으로 달라진 AWS 이야기입니다.'],
+ ['세 회사가 각각 뭘 했죠?','아마존은 용어와 데이터를 연결했고, 알리안츠는 조사 방법을 공유했고, 델타항공은 실제 대화로 검증했습니다.'],
+ ['대출 두 건에서, 무엇을 기준으로 잡았죠?','건수로 보면 삼 퍼센트, 금액으로 보면 사 점 육 퍼센트입니다. 은행의 업무 기준을 알아야 합니다.'],
+ ['구성도에서 출발해서, 우리가 할 일 세 가지까지 떠올려 보세요.','여러 인공지능이 같은 기준을 쓰려면 업무 절차를 정리하고, 데이터를 연결하고, 검토한 피드백을 반영해야 합니다.'],
+ ['마지막 무대에서 연말 이야기까지, 어떻게 이어가죠?','경험을 나눈 히어로즈, 사내 아이티의 역할, 나의 전문성, 확신과 책임감, 마지막으로 시도한 일과 달라진 업무, 각자 배운 것입니다.']
+];
+// Each entry is one presentation scene, in actual slide order.
+const trail=[
+ [['왜 직접 갔나','현장에서 직접 들으면 뭐가 달랐을까?','현장에서 본 것과 돌아와서 할 일을 이야기합니다.']],
+ [['6만 명과 거리','행사 규모를 어떤 장면으로 보여 주죠?','육만 명 넘는 참가자와 이천이백 개 이상의 세션과 워크숍. 행사장 사이 이동에 삼십 분에서 사십오 분을 잡았습니다.']],
+ [['첫날 시간표','첫날엔 뭘 잘못 짚었죠?','시간에 맞춰 가면 들을 수 있을 줄 알았습니다.'],['두 번 만석','막상 강연장 앞에 서 보니 어땠죠?','아침 아홉 시와 정오에 모두 만석이었습니다. 특히 데이터 세션에 사람이 몰렸습니다.']],
+ [['인프라에서 AI로','키노트에서 본 변화는 뭐였죠?','서버와 저장 공간을 빌려주던 AWS가 베드록을 거쳐 업무 지식과 에이전트를 연결하기 시작했습니다.']],
+ [['데이터가 왜 나올까','키노트를 들으며 떠오른 두 가지 질문은요?','기업은 무엇부터 준비할까? 클라우드는 데이터와 업무 규정을 어떻게 연결할까?']],
+ [['아마존은 연결','아마존이 연결한 건 뭘까요?','직원이 쓰는 말과 대시보드의 지표, 원천 데이터를 연결했습니다.'],['알리안츠는 공유','알리안츠에서는 무엇이 국경을 넘었죠?','포르투갈 직원의 조사 방법이 에이전트를 통해 브라질까지 전해졌습니다.'],['델타는 검증','델타항공은 운영 전후에 뭘 확인했죠?','운영 전에는 데이터의 뜻을 맞추고, 운영 중에는 실제 대화에서 사용한 자료와 도구, 답변 근거를 점검했습니다.']],
+ [['AI 전략과 데이터','세 회사가 공통으로 보여 준 건 뭘까요?','인공지능 전략은 곧 인공지능 데이터 전략이라는 점입니다.'],['모으고 정리하고 검토','기록을 모은 다음에는 누가 무엇을 하죠?','인공지능이 절차와 관계를 찾고, 담당자가 판단 기준과 예외를 확인한 뒤 공유합니다.']],
+ [['건수 3%와 금액 4.6%','같은 대출인데 왜 두 숫자가 나왔죠?','일억 원은 일 퍼센트, 구억 원은 오 퍼센트입니다. 건수로는 삼 퍼센트, 금액으로는 사 점 육 퍼센트입니다.'],['정답률 54 → 89 → 최대 97%','이번에는 은행의 시험 결과입니다. 정답률은 어떻게 달라졌죠?','원천 데이터만 주면 오십사 퍼센트, 업무 기준을 연결하면 팔십구 퍼센트, 전문가가 검토한 뒤에는 최대 구십칠 퍼센트였습니다.']],
+ [['공통 기준','AI가 바뀌어도 남아야 하는 건 뭘까요?','회사에서 쌓은 업무 지식과 그 근거입니다.'],['AI와 원천 데이터','구성도 양쪽에는 각각 뭐가 있죠?','한쪽에는 여러 인공지능 서비스, 반대쪽에는 사내 문서와 데이터베이스가 있습니다.'],['온톨로지와 그래프','고객과 대출, 계산 규정은 어떻게 연결되죠?','온톨로지로 개념과 관계를 정의하고, 컨텍스트 그래프에서 실제 대출에 적용할 규정을 찾습니다.'],['MCP·API 조회','에이전트는 어떤 통로로 그 기준을 찾죠?','엠씨피나 에이피아이로 필요한 계산식과 규정을 조회합니다.']],
+ [['세 가지 추진 과제','우리 회사가 할 일 세 가지는요?','업무 지식 구조화, 데이터 통합, 그리고 피드백 반영입니다.'],['AI SOP와 예외','절차를 정리할 때 사람의 역할은 뭘까요?','AI가 만든 초안과 실제 업무를 대조해 빠진 조건과 예외를 보완합니다.'],['적재와 직접 조회','필요한 데이터를 어떻게 연결하죠?','원천과 갱신 주기를 보고 미리 적재할지 바로 조회할지 나눕니다. 공통 수요와 비용으로 순서를 정합니다.'],['개인 선호와 공통 기준','어떤 피드백을 다른 사람도 쓰게 하죠?','최신순으로 보여 달라는 건 개인 선호입니다. 금액별 가중 평균은 검토하고 검증한 뒤 함께 쓸 업무 기준입니다.']],
+ [['Heroes의 경험 공유','키노트의 마지막 무대가 왜 기억에 남았죠?','자기 경험을 나눠 다른 사람의 시행착오를 줄이고 세상을 조금 더 낫게 만드는 사람들이었습니다.']],
+ [['사내 IT의 역할','현업이 직접 자동화할 때 나는 무엇을 더할 수 있죠?','현업은 자기 업무를 가장 잘 압니다. 기술 트렌드를 꾸준히 공부해야 수행사에 구체적으로 묻고 현업에 더 나은 방법을 제안할 수 있습니다.'],['나의 전문성과 AI 활용','세 가지 역량과 나의 경쟁력을 생각해 보세요.','기획과 프로젝트 관리, 기술 검토 모두 AI가 돕습니다. 프로그래밍에 한정하지 않고 내 전문성을 살려 AI를 얼마나 잘 활용하는지 돌아봅니다.']],
+ [['확신과 책임감','돌아와서 더 분명해진 내 일은 무엇이죠?','여러 과제에 필요한 전사 데이터와 AI 활용 환경을 준비하는 일입니다. 그 방향에 확신이 생기면서 책임감도 커졌습니다.']],
+ [['시도·변화·배움','연말에 나누고 싶은 이야기 세 가지와 끝인사는요?','직접 시도한 일, 실제로 달라진 업무, 각자 배운 점입니다. 한 박자 쉬고 마지막 장에서 감사합니다.']]
+];
+const handoffs=['왜 AI 행사에서 자꾸 데이터 얘기가 나왔을까요?', '세 회사가 공통으로 먼저 챙긴 건 뭘까요?', '이 기준을 다른 AI도 똑같이 쓰려면 어떻게 해야 할까요?', '제가 마지막까지 기억하는 건 무대에 오른 사람들이었습니다.', '연말에는 어떤 이야기를 나눌 수 있을까요?'];
+const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const seq=a=>a.map(x=>'<span>'+esc(x)+'</span>').join('<i aria-hidden="true">→</i>');
+
+let blind=false,onlyLeft=false;
+const markerKey='reInvent-public-scene-checks-v1';
+const available=trail.flatMap((a,i)=>a.map((_,b)=>i*10+b));
+const checks=new Set();
+try{
+ const set=JSON.parse(localStorage.getItem(markerKey)||'[]');
+ if(Array.isArray(set))for(const n of set)if(available.includes(n))checks.add(n)
+}catch{}
+function storeChecks(){
+ try{localStorage.setItem(markerKey,JSON.stringify([...checks]))}
+ catch{notify('확인 표시는 이번에만 유지됩니다.')}
+}
+const sceneRef=(i,b=0,keys=false)=>(keys?'../practice/?view=keys#s'+(i+1):practice(i))+(b?'-'+(b+1):'');
+function ladder(){
+ return '<div class="ladder">'+anchors.map((s,g)=>button('section',s,'',g,'style="--tone:'+tones[g]+'"')).join('<i aria-hidden="true">›</i>')+'</div>'
+}
+function mentalHome(){
+ return '<div class="row maphead"><h1>머릿속 발표 순서</h1>'+button('quick',ico('play')+'3분 연습','smallbtn')+'</div>'+ladder()+
+ '<div class="mapactions">'+button('recall',ico('flow')+'순서 연습','btn primary')+button('listen',ico('ear')+'귀로 연습','btn')+link(practice(0),'내 대본','btn')+'</div>'+
+ '<div class="maplead">다섯 단어만 보고 화면을 덮어 보세요.<br>무슨 일이 있었고, 왜 다음 이야기로 이어졌을까요?</div>'+
+ '<div class="row smallrow">'+button('recall','대본과 대조한 장면 '+checks.size+' / 26','link')+link(sceneRef(0,0,true),ico('lock')+'말 순서')+'</div>'
+}
+const checkedLabel=b=>b?ico('check')+'확인 완료':'다 말했어요';
+function markScene(n){
+ if(!available.includes(n))return;
+ if(checks.has(n))checks.delete(n);else checks.add(n);
+ storeChecks();
+ if(onlyLeft){
+  const open=Array.from(document.querySelectorAll('.piece')).filter(x=>x.open).map(x=>x.id);
+  render(false);for(const id of open){const node=$(id);if(node)node.open=true}
+  if(checks.size===available.length)window.scrollTo(0,0);
+  return
+ }
+ const el=$('ok'+n);
+ el.setAttribute('aria-pressed',String(checks.has(n)));
+ el.innerHTML=checkedLabel(checks.has(n));
+ $('checkedN').textContent=String(checks.size);
+ const i=Math.trunc(n/10);
+ $('partDone'+i).hidden=!trail[i].every((_,b)=>checks.has(i*10+b));
+ $('clearAll').hidden=!checks.size
+}
+function sceneRow(i,b){
+ const n=10*i+b,done=checks.has(n);
+ if(onlyLeft&&done)return '';
+ const [name,q]=trail[i][b];
+ return '<div class="scene"><div class="eyebrow">'+(trail[i].length>1?(b+1)+'. ':'')+esc(name)+'</div><p>'+esc(q)+'</p><div class="sceneactions">'+
+ link(sceneRef(i,b,true),'말 순서')+link(sceneRef(i,b),'대본 원문')+
+ button('tick',checkedLabel(done),'chip',n,'id="ok'+n+'" aria-pressed="'+done+'"')+'</div></div>'
+}
+function outlineMap(){
+ const parts=stories.map((s,g)=>{
+  const list=all.filter(i=>group(i)===g).map(i=>{
+   const text=trail[i].map((v,b)=>!onlyLeft||!checks.has(i*10+b)?v[0]:null).filter(Boolean);
+   if(!text.length)return '';
+   const done=trail[i].every((v,b)=>checks.has(i*10+b));
+   return '<details id="ch'+i+'" class="piece"><summary><span class="index">'+two(i+1)+'</span><span class="routeparts">'+(blind?esc(i===0?'어떤 질문으로 시작했지?':i===s.start-1?anchors[g]+'에서 먼저 할 말은?':'그다음은?'):seq(text))+'</span><span class="done" id="partDone'+i+'" '+(done?'':'hidden')+'>'+ico('check')+'</span>'+ico('down')+'</summary>'+
+   trail[i].map((_,b)=>sceneRow(i,b)).join('')+
+   '<p class="connect"><b>'+(i===13?'끝인사':two(i+2)+'장으로')+'</b> '+esc(cards[i].bridge)+'</p>'+
+   '<div class="row">'+button('card','키워드 카드 '+ico('right'),'link',i)+link(path(i),'장표 보기')+'</div></details>'
+  }).join('');
+  if(!list)return '';
+  return '<section id="part'+g+'" class="routegroup" style="--tone:'+tones[g]+'"><div class="row"><h2>'+two(g+1)+'　'+anchors[g]+'</h2><span>'+range(s)+'</span></div>'+list+(blind?'':'<p class="cross">'+ico('next')+handoffs[g]+'</p>')+'</section>'
+ }).join('');
+ return '<div class="row maphead"><h1>순서 연습</h1>'+button('hidechain',blind?'단서 보기':'단서 가리기','chip','','aria-pressed="'+blind+'"')+'</div>'+ladder()+
+ '<p class="maplead">'+(blind?'한 장씩 떠올리고 번호를 눌러 확인하세요.':'각 장을 눌러 질문을 보고, 화면을 덮고 말해 보세요.')+'<br>원문과 대조한 뒤 말로 덧붙인 사례와 다음 장으로 넘어가는 말까지 떠올렸을 때만 표시하세요.</p>'+
+ '<div class="row statline"><span aria-live="polite"><b id="checkedN">'+checks.size+'</b> / 26개 확인</span>'+button('pending',onlyLeft?'전체 보기':'남은 장면만','chip','','aria-pressed="'+onlyLeft+'"')+'</div>'+
+ '<div class="row">'+button('listen',ico('ear')+'귀로 연습','link')+link(sceneRef(0,0,true),ico('lock')+'대본의 말 순서')+'</div>'+
+ (parts||'<div class="panel"><h2>26개 장면을 모두 확인했어요.</h2><p class="subtext">이제 다섯 단어만 떠올리고 끝까지 이어서 말해 보세요.</p>'+button('full','전체 리허설 시작','btn primary wide')+'</div>')+
+ '<div class="closing">15장　감사합니다.</div><div class="flex">'+button('hidechain',blind?'단서 보기':'가리고 다시 하기','btn')+button('listen','귀로 연습','btn primary')+'</div>'+
+ '<p class="fine">질문과 연결 멘트는 공개 장표를 바탕으로 만든 연습 예시입니다. 말 순서와 원문은 기존 연습 페이지에서 비밀번호로 여세요. 확인 표시는 이 브라우저에만 저장됩니다.</p>'+
+ '<div id="clearAll" '+(checks.size?'':'hidden')+'>'+button('clearScenes','장면 확인 표시 지우기','smallbtn wide')+'</div>'
+}
+function openSection(g){
+ if(screen!=='recall'||onlyLeft){onlyLeft=false;blind=false;go('recall')}
+ const n=$('part'+g);if(n)n.scrollIntoView({block:'start'})
+}
+
+const sequence5=questions.map(([q,a],g)=>({q,a,label:anchors[g],i:stories[g].start-1}));
+const sequence14=cards.map((c,i)=>({q:c.ask,a:trail[i].map(v=>v[2]).join(' '),label:String(i+1).padStart(2,'0')+'장 · '+c.title,i}));
+const sequence26=trail.flatMap((slides,i)=>slides.map(([k,q,a],b)=>({q,a,label:String(i+1).padStart(2,'0')+'장'+(slides.length===1?'':' · '+(b+1)+'번째 장면'),i,b})));
+const sets=[sequence5,sequence14,sequence26];
+let setIdx=0,gap=8,idx=0,phase='ready',running=false,deadline=0,remainMs=0,limiter=0,tokenAudio=0,voiceLine=null,awake=null,listenWarning='';
+const publicSpeak=txt=>txt.replace(/AWS Context/g,'아마존 웹 서비스 컨텍스트').replace(/AWS/g,'에이 더블유 에스').replace(/AI/g,'에이아이').replace(/IT/g,'아이티').replace(/Context/g,'컨텍스트').replace(/Heroes/g,'히어로즈').replace(/6만/g,'육만');
+function speechAPI(){try{return window.speechSynthesis&&window.SpeechSynthesisUtterance?window.speechSynthesis:null}catch{return null}}
+function deviceVoice(){
+ let voices=[];
+ try{voices=speechAPI()?.getVoices()||[]}catch{}
+ const ko=voices.filter(v=>/^ko(?:[_-]|$)/i.test(v.lang));
+ return ko.find(v=>v.localService)||ko[0]
+}
+async function stayOn(){
+ try{
+  if(!navigator.wakeLock||awake||!running||document.hidden)return;
+  const wake=await navigator.wakeLock.request('screen');
+  if(!running||awake){await wake.release();return}
+  awake=wake;wake.addEventListener('release',()=>{if(awake===wake)awake=null})
+ }catch{}
+}
+function letSleep(){
+ const w=awake;awake=null;
+ if(w)try{w.release()?.catch(()=>{})}catch{}
+}
+function cancelVoice(){
+ tokenAudio++;clearTimeout(limiter);
+ if(voiceLine){
+  voiceLine.onend=voiceLine.onerror=null;voiceLine=null;
+  try{speechAPI()?.cancel()}catch{}
+ }
+}
+function exitListen(){
+ cancelVoice();letSleep();running=false;phase='ready';remainMs=0;listenWarning=''
+}
+function failVoice(){
+ cancelVoice();running=false;letSleep();phase='ready';
+ listenWarning='한국어 음성을 재생하지 못했습니다. 휴대폰의 한국어 음성 설정과 미디어 음량을 확인하거나 기존 연습 페이지에서 음성을 들으세요.';
+ if(screen==='listen')render(false)
+}
+function readPublic(text,after){
+ const api=speechAPI();
+ if(!api)return failVoice();
+ const at=++tokenAudio;
+ let u;
+ try{
+  u=new SpeechSynthesisUtterance(publicSpeak(text));u.lang='ko-KR';u.rate=.96;
+  const v=deviceVoice();if(v)u.voice=v;
+  voiceLine=u;
+  const active=()=>at===tokenAudio&&running&&screen==='listen';
+  u.onend=()=>{if(!active())return;clearTimeout(limiter);voiceLine=null;after()};
+  u.onerror=()=>{if(active())failVoice()};
+  limiter=setTimeout(()=>{if(active())failVoice()},Math.max(20000,text.length*540));
+  api.speak(u)
+ }catch{failVoice()}
+}
+function waitForRecall(ms){
+ phase='think';remainMs=Math.max(ms,0);deadline=Date.now()+remainMs;
+ const stamp=++tokenAudio;
+ render(false);
+ limiter=setTimeout(()=>{if(tokenAudio===stamp&&running&&screen==='listen')sayAnswer()},remainMs)
+}
+function speakQuestion(){
+ cancelVoice();running=true;phase='question';listenWarning='';remainMs=0;
+ stayOn();render(false);
+ const n=sets[setIdx][idx];
+ readPublic(n.q,()=>waitForRecall(gap*1000))
+}
+function sayAnswer(){
+ cancelVoice();running=true;phase='answer';stayOn();render(false);
+ const n=sets[setIdx][idx],stamp=tokenAudio+1;
+ readPublic(n.a,()=>{
+  limiter=setTimeout(()=>{
+   if(!running||screen!=='listen'||stamp!==tokenAudio)return;
+   if(idx+1<sets[setIdx].length){idx++;speakQuestion();return}
+   running=false;phase='end';letSleep();render(false)
+  },1300)
+ })
+}
+function voiceToggle(){
+ if(running){
+  if(phase==='think')remainMs=Math.max(0,deadline-Date.now());
+  running=false;cancelVoice();letSleep();render(false);return
+ }
+ if(phase==='end')idx=0;
+ if(phase==='think'){running=true;stayOn();waitForRecall(remainMs)}
+ else if(phase==='answer')sayAnswer();
+ else speakQuestion()
+}
+function moveVoice(i){
+ const play=running;
+ exitListen();idx=Math.min(Math.max(0,i),sets[setIdx].length-1);
+ if(play)speakQuestion();else render(false)
+}
+function showCount(){
+ if(screen==='listen'&&running&&phase==='think'){
+  const el=$('waitTime');
+  if(el)el.textContent=Math.max(0,Math.ceil((deadline-Date.now())/1000))+'초'
+ }
+}
+function listenView(){
+ const qs=sets[setIdx],item=qs[idx],ended=phase==='end',hasAnswer=phase==='answer'||ended;
+ const label=phase==='ready'?'듣기 시작':ended?'처음부터 다시':running?'잠시 멈춤':'계속 듣기';
+ const state=phase==='ready'?'질문 듣기':ended?'연습 완료':!running?'일시 정지':phase==='question'?'질문 듣는 중':phase==='think'?'속으로 답해 보세요':'답 확인';
+ return '<h1>귀로 연습</h1><p class="hint">질문을 듣고 머릿속으로 답해 보세요. 잠시 뒤 짧은 단서를 들려드리고 다음 질문으로 넘어갑니다.</p>'+
+ '<div class="segbar">'+['다섯 구간','본문 14장','장면 26개'].map((name,k)=>button('voiceSet',name,'',k,'aria-pressed="'+(setIdx===k)+'"')).join('')+'</div>'+
+ '<div class="waitopts"><span>생각할 시간</span>'+[5,8,15,30].map(n=>button('gap',n+'초','',n,'aria-pressed="'+(gap===n)+'"')).join('')+'</div>'+
+ '<div class="cue voicecard">'+head(state,two(idx+1)+' / '+two(qs.length))+track(qs.length,idx)+
+ '<div class="eyebrow">'+esc(item.label)+'</div><h2>'+esc(item.q)+'</h2>'+
+ (phase==='think'?'<div id="waitTime">'+Math.ceil((running?Math.max(0,deadline-Date.now()):remainMs)/1000)+'초</div>':hasAnswer?'<p class="spoken">'+esc(item.a)+'</p>':'')+'</div>'+
+ '<div class="voicekeys">'+button('voiceMove',ico('left'),'icon',idx-1,'aria-label="이전 질문" '+(idx===0?'disabled':''))+
+ button('voiceToggle',ico(running?'pause':'play')+label,'btn primary')+
+ button('voiceMove',ico('right'),'icon',idx+1,'aria-label="다음 질문" '+(idx===qs.length-1?'disabled':''))+'</div>'+
+ (listenWarning||!speechAPI()?'<p role="alert" class="voiceerror">'+(listenWarning||'이 브라우저에서는 음성 읽기를 지원하지 않습니다. 기존 연습 페이지의 음성을 이용하세요.')+'</p>':'')+
+ '<div class="row">'+button('voiceRepeat',ico('retry')+'이 질문 다시 듣기','smallbtn')+button('recall','순서 연습 '+ico('right'),'link')+'</div>'+
+ '<p class="fine">공개 장표에서 만든 질문과 답만 기기 음성으로 읽습니다. 휴대폰에 따라 화면을 잠그거나 앱을 바꾸면 멈출 수 있습니다.</p>'+
+ link(sceneRef(item.i,item.b||0),ico('lock')+'이 부분 대본과 음성 열기','btn wide')
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&running)stayOn()});
+setInterval(showCount,220);
+
 const $=id=>document.getElementById(id);
 const app=$('app'),nav=$('nav');
 const glyph={
+ ear:'M4 15v-4a8 8 0 1 1 16 0v4M4 12H3a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h4v-7H4Zm16 0h1a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-4v-7h3Z',
  play:'M6 4L20 12 6 20Z',pause:'M8 5v14M16 5v14',
  clock:'M10 2h4m-2 4a8 8 0 1 1 0 16 8 8 0 1 1 0-16m0 4v4l3 2m3-9 2-2',
  right:'M9 5l7 7-7 7',left:'M15 5l-7 7 7 7',down:'M5 9l7 7 7-7',next:'M4 12h16m-7-7 7 7-7 7',
@@ -274,22 +571,21 @@ let last=isCard(progress.last)?progress.last:0;
 let marks=all.map(i=>[1,2].includes(progress.marks?.[i])?progress.marks[i]:0);
 const save=()=>{try{localStorage.setItem(saveKey,JSON.stringify({last,marks}))}catch(e){keep=false}};
 const by=v=>all.filter(i=>marks[i]===v);
-const topics=[['home','flow','전체 흐름'],['key','key','키워드'],['test','test','기억 테스트'],['guide','guide','연습 가이드']];
+const topics=[['home','flow','전체 흐름'],['listen','ear','귀로 연습'],['key','key','키워드'],['test','test','기억 테스트'],['guide','guide','연습 가이드']];
 let screen='home',slot=last,openAnswer=false,hint=false,queue=[],qpos=0,graded=[],session=null,noticeTimeout;
 function notify(t){
  clearTimeout(noticeTimeout);$('notice').textContent=t;$('notice').hidden=false;
  noticeTimeout=setTimeout(()=>$('notice').hidden=true,2300)
 }
 function home(){
- const rows=stories.map((s,g)=>'<details style="--tone:'+tones[g]+'"><summary><span class="num">'+two(g+1)+'</span><span><b>'+s.name+'</b><small>'+s.small+'</small></span><span class="right">'+range(s)+ico('down')+'</span></summary><div class="sublist">'+
+ const rows=stories.map((s,g)=>'<details style="--tone:'+tones[g]+'"><summary><span class="num">'+two(g+1)+'</span><span><b>'+s.name+'</b><small>'+lines[g].join(' → ')+'</small></span><span class="right">'+range(s)+ico('down')+'</span></summary><div class="sublist">'+
  all.filter(i=>group(i)===g).map(i=>button('card','<span class="index">'+two(i+1)+'</span><span>'+cards[i].title+'</span>'+ico('right'),'',i)).join('')+
  '<p class="oneLine">'+s.ask+'</p></div></details>').join('');
- return '<section class="hero"><div class="eyebrow">참관 후기　·　본문 14장</div><h1>다섯 장면으로<br>발표 흐름 익히기</h1>'+
- button('quick',ico('play')+'3분 요약 연습','btn primary')+'</section>'+
- '<div class="under"><h2>발표 순서</h2>'+button('expand','모두 펼치기 '+ico('down'),'smallbtn')+'</div><div class="clusters">'+rows+'</div>'+
+ return mentalHome()+
+ '<div class="under"><h2>본문 14장</h2>'+button('expand','모두 펼치기 '+ico('down'),'smallbtn')+'</div><div class="clusters">'+rows+'</div>'+
  '<div class="row endline"><span>15장　감사합니다.</span>'+link(path(14),'마지막 장')+'</div>'+
  (by(1).length?button('retry',ico('retry')+' 막힌 '+by(1).length+'장 다시 연습','btn wide'):'')+
- '<div class="panel"><h2>어디서부터 연습할까요?</h2><p class="subtext">먼저 위 다섯 장면을 순서대로 떠올려 보세요. 각 장면을 누르면 장표별 키워드와 연결 멘트를 볼 수 있습니다.</p><div class="flex">'+button('card',two(last+1)+'장 키워드','btn',last)+button('guide','연습 가이드','btn primary')+'</div></div>'+resources()
+ '<div class="panel"><h2>어디서부터 연습할까요?</h2><p class="subtext">첫 문장을 떠올리고 사례를 말한 다음, 다음 장으로 어떻게 넘어갈지 한 문장만 덧붙여 보세요.</p><div class="flex">'+button('card',two(last+1)+'장 키워드','btn',last)+button('guide','연습 가이드','btn primary')+'</div></div>'+resources()
 }
 function resources(){
  return '<div class="biglinks">'+link(path(0),ico('view')+'발표자료 열기','')+link(practice(0),ico('lock')+'기존 대본과 연습 음성','')+'</div><p class="fine">키워드와 연결 멘트는 공개 장표로 구성한 연습 예시입니다. 기존 대본과 음성은 연습 페이지 비밀번호로 열어 주세요.</p>'
@@ -355,14 +651,15 @@ function guide(){
  return '<div class="eyebrow">연습 가이드</div><h1 class="title">한 줄로 시작해 30분까지</h1>'+
  '<p class="hint">먼저 이 한 줄을 자기 말로 바꿔 보세요. 이동 중에는 눈앞에 자료가 없어도 다음 장면을 떠올릴 수 있으면 됩니다.</p>'+
  '<div class="bridge"><h3>발표 전체를 한 문장으로</h3><p>AI 이야기를 들으러 갔다가 기업들이 데이터를 어떻게 준비하는지 봤고, 돌아와서는 우리가 할 일과 제 역할을 다시 생각하게 됐습니다.</p></div>'+
- '<section class="part"><h2>1분　순서만 떠올리기</h2><p>대기 줄 → 세 회사 → 대출 두 건 → Context 구성도 → Heroes 무대. 화면을 덮고 다섯 장면을 말해 보세요. 막히면 그 앞 장면부터 다시 이어 봅니다.</p></section>'+
+ '<section class="part"><h2>1분　순서만 떠올리기</h2><p>대기 줄 → 세 회사 → 대출 두 건 → Context 구성도 → Heroes 무대. 화면을 덮고 다섯 장면을 말해 보세요. 막히면 그 앞 장면부터 다시 이어 봅니다.</p><div class="flex">'+button('recall','순서 연습','btn')+button('listen','귀로 연습','btn primary')+'</div></section>'+
+ '<section class="part"><h2>말로만 덧붙인 이야기까지 챙기기</h2><ol><li>순서 연습에서 단서를 가리고 한 장씩 떠올립니다. 어떤 일이 있었는지, 그때 무슨 생각이 들었는지, 그래서 왜 다음 장으로 넘어가는지 말해 보세요.</li><li>각 장면의 말 순서와 원문을 열어 빠뜨린 대목을 확인하세요. 한 문장이라도 빠졌다면 앞 문장부터 다시 이어 봅니다.</li><li>사례와 연결 멘트까지 말한 장면에만 표시하세요. 다음에는 남은 장면만 골라서 연습할 수 있습니다.</li></ol>'+link(sceneRef(0,0,true),ico('lock')+'기존 대본의 말 순서 보기','btn wide')+'</section>'+
  '<section class="part"><h2>3분　다섯 질문에 답하기</h2><p>각 장면에서 핵심 한 문장과 사례 하나를 말하세요. 예시를 펼치기 전에 먼저 입으로 꺼내 보는 게 중요합니다.</p>'+steps('quick')+'<p class="fine">오른쪽은 각 구간을 마칠 때의 권장 누적 시간입니다. 장면은 직접 넘기세요.</p>'+button('quick',ico('play')+'3분 요약 연습','btn primary wide')+'</section>'+
  '<section class="part"><h2>10분　막히는 곳부터 연습하기</h2><ol><li>3분 동안 다섯 장면을 설명하세요.</li><li>5분 동안 6·8·9·10·12장을 한 장에 1분씩 말해 보세요. 핵심과 연결 멘트가 모두 떠올랐는지 표시하세요.</li><li>남은 2분은 막혔던 장만 다시 말하세요. 헷갈린 숫자는 내용을 확인하고 나서 한 번 더 말해 보세요.</li></ol>'+button('focus','다섯 장 집중 테스트 '+ico('right'),'btn wide')+'</section>'+
  '<section class="part"><h2>연결이 끊기기 쉬운 세 곳</h2><p class="subtext">화면을 넘기기 전에 다음 이야기가 왜 나오는지 한 문장으로 말해 보세요.</p></section>'+
  [5,7,9].map(i=>'<div class="bridge"><h3>'+two(i+1)+' → '+two(i+2)+'장　'+({5:'사례에서 공통점으로',7:'계산 기준에서 공유로',9:'추진 계획에서 사람으로'})[i]+'</h3><p>'+cards[i].bridge+'</p></div>').join('')+
  '<section class="part"><h2>30분　처음부터 끝까지 말하기</h2><p>실제 발표자료를 띄워 놓고 휴대폰으로 시간을 확인하세요. 중간에 말이 막혀도 타이머는 그대로 두고, 연결 멘트로 다음 장을 시작합니다.</p>'+steps('full')+
- '<p class="fine">권장 누적 시간입니다. 본문 28분에 마지막 인사와 여유 시간 2분을 더했습니다. 원본 연습 음성은 29분 50초입니다.</p>'+button('full',ico('clock')+'30분 리허설 시작','btn primary wide')+'</section>'+
- '<section class="part"><h2>시간이 밀리면</h2><p>첫날 시간표와 AWS 연혁은 한 문장으로 줄이세요. 9장에서는 대출 규정을 찾는 경로 하나만 따라가세요. 11장부터는 내 경험과 역할을 이야기할 시간을 남겨 둡니다.</p></section>'+
+ '<p class="fine">권장 누적 시간입니다. 본문 28분에 마지막 인사와 여유 시간 2분을 더했습니다. 시간이 지나도 계속 측정합니다.</p>'+button('full',ico('clock')+'30분 리허설 시작','btn primary wide')+'</section>'+
+ '<section class="part"><h2>30분을 넘겼다면</h2><p>처음에는 시간에 구애받지 말고 사례와 소감까지 모두 말해 보세요. 어디서 멈칫했는지, 같은 설명을 반복한 곳은 없는지 확인한 다음 그 앞뒤를 이어서 다시 말해 보세요.</p></section>'+
  '<section class="part"><h2>끝나고 한 가지만 고치기</h2><p>어느 장에서 다음 말이 안 나왔는지 표시해 두세요. 다음 연습은 그 장 바로 앞에서 시작하세요. 마지막 질문 뒤에는 한 박자 쉬고 15장에서 인사합니다.</p></section>'+resources()
 }
 function begin(mode){
@@ -428,6 +725,7 @@ function shuffle(){
  return ids
 }
 function go(mode){
+ if(screen==='listen'&&mode!=='listen')exitListen();
  screen=mode;openAnswer=false;hint=false;
  render()
 }
@@ -435,10 +733,10 @@ function showCard(i){
  if(!isCard(i))return;
  last=slot=i;save();go('key')
 }
-const screens={home,key:keyword,test:testMenu,quiz,results:scorePage,guide,quick:timed,full:timed,done};
+const screens={home,recall:outlineMap,listen:listenView,key:keyword,test:testMenu,quiz,results:scorePage,guide,quick:timed,full:timed,done};
 function render(top=true){
  const timing=['quick','full'].includes(screen);
- const active=timing?(screen==='quick'?'home':'guide'):['quiz','results'].includes(screen)?'test':screen;
+ const active=screen==='recall'?'home':timing?(screen==='quick'?'home':'guide'):['quiz','results'].includes(screen)?'test':screen;
  const g=screen==='quiz'?group(queue[qpos]):timing?(screen==='quick'?session.at:group(session.at)):screen==='key'?group(slot):0;
  app.style.setProperty('--tone',tones[g]);
  const tool=$('tools');
@@ -454,17 +752,30 @@ function render(top=true){
 function route(){
  const hash=location.hash.slice(1);
  if(/^key\d+$/.test(hash)&&isCard(+hash.slice(3)-1))showCard(+hash.slice(3)-1);
+ else if(hash==='recall'||hash==='listen')go(hash);
  else if(hash==='key')showCard(last);
  else if(hash==='test'||hash==='guide')go(hash);
  else if(hash==='quick'||hash==='full')begin(hash);
  else go('home')
 }
 function action(a,i,el){
- if(['quick','full'].includes(screen)&&['home','test','key','guide'].includes(a)&&session.start!==null&&elapsed()>=5){
+ if(['quick','full'].includes(screen)&&['home','test','key','guide','listen'].includes(a)&&session.start!==null&&elapsed()>=5){
   if(!window.confirm('진행 중인 연습을 끝내고 이동할까요? 이번 타이머 기록은 남지 않습니다.'))return
  }
  switch(a){
   case 'guide':case 'home':case 'test':go(a);break;
+  case 'recall':blind=false;onlyLeft=false;go('recall');break;
+  case 'hidechain':blind=!blind;render();break;
+  case 'section':openSection(i);break;
+  case 'tick':markScene(i);break;
+  case 'pending':onlyLeft=!onlyLeft;render();break;
+  case 'clearScenes':if(window.confirm('이 브라우저에서 26개 장면의 확인 표시를 지울까요?')){checks.clear();storeChecks();onlyLeft=false;render()}break;
+  case 'listen':if(screen!=='listen'){exitListen();idx=0;go('listen')}break;
+  case 'voiceSet':exitListen();setIdx=i;idx=0;render(false);break;
+  case 'voiceMove':moveVoice(i);break;
+  case 'voiceToggle':voiceToggle();break;
+  case 'voiceRepeat':speakQuestion();break;
+  case 'gap':gap=i;if(phase==='think'){if(running){clearTimeout(limiter);waitForRecall(gap*1000)}else{remainMs=gap*1000;render(false)}}else render(false);break;
   case 'key':showCard(last);break;
   case 'card':showCard(i);break;
   case 'quick':case 'full':begin(a);break;
@@ -507,6 +818,8 @@ document.addEventListener('click',e=>{
  if(t&&!t.disabled)action(t.dataset.act,Number(t.dataset.i),t)
 });
 document.addEventListener('toggle',e=>{if(screen==='home'&&e.target.tagName==='DETAILS')toggleText()},true);
+window.addEventListener('pagehide',()=>exitListen());
+window.addEventListener('pageshow',e=>{if(e.persisted&&screen==='listen')render()});
 window.addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',paintClock);
 setInterval(paintClock,400);
