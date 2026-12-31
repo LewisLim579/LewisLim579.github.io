@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#101017">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="발표 연습">
+<meta name="description" content="AWS re:Invent 2026 참관 후기. 다섯 장면으로 흐름을 떠올리고 장표별 키워드와 연결 멘트를 연습합니다.">
+<title>발표 연습 · AWS re:Invent 2026</title>
+<style>:root{color-scheme:dark;--bg:#101017;--card:#1b1b26;--ink:#f7f6fb;--muted:#b3b4c6;--line:#31313e;--peach:#ffb58c;--pink:#f69cc7;--mint:#83ddbf;--pad:20px;--safe:env(safe-area-inset-bottom,0px);--top:env(safe-area-inset-top,0px);--nav:68px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:calc(72px + var(--top));scroll-padding-bottom:calc(92px + var(--safe));background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.56 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;letter-spacing:-.027em;word-break:keep-all;overflow-wrap:anywhere}
+button,a,summary{touch-action:manipulation;cursor:pointer;color:inherit;font:inherit;text-decoration:none;letter-spacing:inherit}
+button{margin:0;border:0;padding:0;background:none;text-align:inherit}
+button:disabled{opacity:.36;cursor:default}
+button:active:not(:disabled),a:active{filter:brightness(.82)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--peach);outline-offset:2px}
+main:focus{outline:0}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3{line-height:1.33;letter-spacing:-.048em;text-wrap:balance}
+b,strong,h1,h2,h3{font-weight:720}
+h1{font-size:clamp(23px,6.1vw,30px)}
+h2{font-size:19px}
+h3{font-size:16px}
+svg{display:inline-block;vertical-align:middle;width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex:none}
+.wrap{max-width:670px;margin:0 auto;padding:0 max(var(--pad),env(safe-area-inset-left,0px)) 0 max(var(--pad),env(safe-area-inset-right,0px))}
+header{position:sticky;top:0;background:var(--bg);padding-top:var(--top);z-index:10;border-bottom:1px solid #262632}
+.head,.word,#tools,.flex,.meta,.row,.right,.navin,.clusters summary,.chip,.btn,.icon,.track,.bar,.marks,.biglinks a,.under,.smallbtn,.link,.choice,.jump{display:flex;align-items:center}
+.head,.row,.meta,.under{justify-content:space-between;gap:10px}
+.head{min-height:56px}
+.word{letter-spacing:-.04em;font:700 16px/1.1 Arial,sans-serif;letter-spacing:-.045em;min-height:44px;white-space:nowrap}
+.word i{width:5px;height:21px;margin-right:9px;background:linear-gradient(#ff9b71 0 50%,#ff94c5 50% 100%)}
+.word span{font-weight:400;margin-left:4px;color:#c5c3d1}
+#tools{gap:8px}
+#app{padding-top:18px;padding-bottom:calc(32px + var(--safe) + var(--nav))}
+#nav{position:fixed;z-index:10;bottom:0;left:0;right:0;border-top:1px solid var(--line);background:#17171ff7;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding-bottom:var(--safe)}
+.navin{height:var(--nav);max-width:670px;margin:auto;justify-content:space-evenly}
+.navin button{position:relative;flex:1;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;font-size:12px;color:var(--muted);white-space:nowrap;font-weight:580}
+.navin svg{width:22px;height:22px}
+.navin button[aria-current]{color:var(--peach);font-weight:700}
+.navin button[aria-current]:before{content:"";position:absolute;top:-1px;height:2px;width:40px;background:var(--peach)}
+.icon{height:44px;width:44px;justify-content:center;border-radius:15px;background:#242431;flex-shrink:0}
+.smallbtn,.chip,.link{justify-content:center;gap:6px;font-weight:600;font-size:13px;min-height:42px}
+.chip{color:#efedf9;padding:0 13px;min-height:40px;border:1px solid #404051;border-radius:14px;white-space:nowrap}
+.link,.smallbtn{color:var(--muted)}
+.link svg,.smallbtn svg,.chip svg{width:16px;height:16px}
+.link{color:var(--peach)}
+.btn{min-height:50px;padding:12px 16px;gap:8px;justify-content:center;background:#272735;border:1px solid #414150;border-radius:14px;font-size:16px;font-weight:680;text-align:center;line-height:1.35}
+.btn svg{width:19px;height:19px}
+.primary{background:var(--peach);color:#201417;border-color:transparent}
+.wide{width:100%}
+.flex{gap:10px;flex-wrap:wrap}
+.flex>.btn{flex:1}
+.right{gap:6px;flex-shrink:0}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;padding:22px 21px;background:#211c2a;box-shadow:inset 0 0 0 1px #ffffff18}
+.hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-1}
+.hero:before{background:center 57%/cover no-repeat url(../assets/photo-5798fe307ca5.jpg)}
+.hero:after{background:linear-gradient(96deg,rgba(19,15,30,.99) 3%,rgba(19,15,30,.89) 34%,rgba(19,15,30,.19) 97%),linear-gradient(0deg,#0e0c19aa,transparent 57%);border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff13}
+.eyebrow,.num,.total,.timer,.deadline,.index{font-variant-numeric:tabular-nums}
+.eyebrow,.num{font-size:13px;font-weight:650;color:var(--peach)}
+.hero h1{font-size:clamp(25px,7.4vw,34px);line-height:1.24;margin:9px 0 21px;letter-spacing:-.05em}
+.hero .btn{font-size:15px;min-height:44px;border-radius:12px;padding:10px 16px}
+.hero .btn svg{width:16px;height:16px}
+.under{margin:19px 0 5px}
+.under .smallbtn{min-height:36px}
+.clusters{border-top:1px solid var(--line)}
+.clusters details{border-bottom:1px solid var(--line)}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+.clusters summary{gap:14px;min-height:76px;padding:14px 0;line-height:1.45}
+.clusters summary>.num{font:650 16px/1.2 Arial,sans-serif;color:var(--tone);border-left:3px solid var(--tone);padding-left:10px}
+.clusters summary b{font-size:17px;letter-spacing:-.034em;display:block}
+.clusters summary small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.clusters summary .right{font-size:12.5px;color:var(--muted);margin-left:auto}
+.clusters summary svg{width:17px;height:17px}
+details[open]>summary>span.right svg,details[open]>summary>svg{transform:rotate(180deg)}
+.sublist{padding:0 0 14px 6px}
+.sublist button,.biglinks a,.jump{display:flex;width:100%;align-items:center;gap:11px;min-height:50px;padding:11px 12px;background:#21212d;font-size:15px;font-weight:620}
+.sublist button{margin-bottom:3px;border-radius:10px}
+.sublist .index{font-size:13px;color:var(--tone);flex-shrink:0}
+.sublist svg,.biglinks svg:last-child,.jump svg:last-child{margin-left:auto;width:16px;color:#b9b8c9}
+.endline{font-size:14px;color:var(--muted);margin-top:14px}
+.hint,.muted,.subtext,.fine{color:var(--muted)}
+.hint,.subtext{font-size:15px;line-height:1.63}
+.hint{margin:10px 0}
+.fine{font-size:13px;line-height:1.6;margin:14px 0}
+.oneLine{padding:15px 0 4px;font-size:15px;line-height:1.6;color:#e4e3ed}
+.panel{padding:19px;background:var(--card);border:1px solid var(--line);border-radius:19px;margin:15px 0}
+.panel h2{margin-bottom:8px}
+.panel>:last-child{margin-bottom:0}
+.panel>.btn,.panel>.flex,.part>.btn{margin-top:16px}
+.panel p+p{margin-top:10px}
+.meta{font-size:14px;font-weight:600;color:var(--muted)}
+.meta .num{color:var(--tone,var(--peach));font-size:14px}
+.track{gap:4px;margin:14px 0 20px;height:4px}
+.track i{height:100%;flex:1;border-radius:5px;background:#383846}
+.track i.past{background:#8b7a78}
+.track i.now{background:var(--tone,var(--peach))}
+.title{margin-top:6px}
+.total{font:600 14px/1.5 Arial,sans-serif;letter-spacing:.02em}
+.activecard{padding:20px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}
+.tags span{color:#ffcbad;background:#392a28;border-radius:9px;padding:6px 10px;font-size:15px;font-weight:630;line-height:1.5}
+.beats{padding:0;list-style:none;counter-reset:item}
+.beats li{display:grid;grid-template-columns:25px 1fr;gap:8px;padding:15px 0;border-top:1px solid var(--line)}
+.beats li:before{counter-increment:item;content:counter(item,decimal-leading-zero);color:var(--muted);font:600 13px/1.65 Arial,sans-serif}
+.beats p{font-size:16px;line-height:1.66;margin-top:5px;color:#d9d9e5}
+.bridge{padding:17px 18px;background:#261e2a;border-left:3px solid var(--pink);border-radius:0 13px 13px 0;margin:6px 0 12px}
+.bridge h3{font-size:14px;color:var(--pink);letter-spacing:-.018em;display:flex;align-items:center;gap:5px;margin-bottom:7px}
+.bridge h3 svg{width:16px}
+.bridge p,.spoken{font-size:17px;line-height:1.63;font-weight:540;letter-spacing:-.027em}
+.jump{margin:6px 0 12px;border-radius:12px}
+.sourcebar{display:flex;gap:25px;align-items:center;justify-content:center;margin:4px 0}
+.sourcebar a{font-size:14px;min-height:44px}
+.pager{display:grid;grid-template-columns:1fr 1.55fr;gap:10px;margin:10px 0}
+.pager .btn{padding-inline:10px}
+.cue{background:var(--card);border:1px solid var(--line);padding:22px 18px;border-radius:18px;margin:16px 0}
+.cue h1{margin:12px 0}
+.cue .eyebrow{color:var(--tone,var(--peach))}
+.cue .ask{font-size:16px;color:#d3d1df;line-height:1.65;margin-top:10px}
+.cue .tags{margin:18px 0 0}
+.cue .smallbtn{color:var(--peach);margin:18px auto 0}
+.cue .btn{margin-top:22px}
+#trust{color:var(--mint)}
+.marks{flex-wrap:wrap;gap:7px;margin:18px 0}
+.marks button{width:calc((100% - 42px)/7);border:1px solid #393949;aspect-ratio:1.05;min-height:40px;border-radius:11px;text-align:center;font:600 14px/1.3 Arial,sans-serif;position:relative;background:#20202b}
+.marks button.good{color:var(--mint);background:#1a322e;border-color:#2e5d51}
+.marks button.again{color:var(--peach);background:#3b2926;border-color:#ae6b46}
+.marks b{position:absolute;top:1px;right:4px;font-size:10px}
+.stat{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0;font-size:14px;flex-wrap:wrap}
+.stat b{font-size:17px}
+.dim{border:1px dashed #505062;padding:20px;border-radius:16px;margin:23px 0;font-size:16px;line-height:1.7;color:var(--muted)}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.session{font:700 13px/1.5 Arial,sans-serif;color:var(--peach);letter-spacing:0}
+.timer{font:660 18px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.035em}
+.timer.late{color:#fda2bc}
+.deadline{font-size:14px;color:var(--muted)}
+.tctrl{display:flex;gap:6px;align-items:center}
+.tctrl button{background:none;width:38px}
+.part{margin:17px 0 24px}
+.part h2{margin:0 0 8px}
+.part>p{color:#d5d5e0;font-size:16px;line-height:1.68}
+.part ol,.part ul{padding-left:20px;margin:10px 0 0}
+.part li{padding:3px;color:#e1e1eb}
+.part li::marker{color:var(--peach);font-weight:700}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:flex;gap:10px;align-items:baseline;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.steps .total{color:var(--peach);min-width:48px;text-align:right}
+.steps small{display:block;color:var(--muted);font-size:13px;line-height:1.5;margin-top:2px}
+.biglinks{border-radius:14px;overflow:hidden;margin-top:15px}
+.biglinks a+a{border-top:1px solid var(--line)}
+.jump .num{flex:none}
+.study{margin:24px 0 10px}
+.study summary{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:12px;border-top:1px solid var(--line);font-size:17px;font-weight:650}
+.study p{font-size:16px;padding:2px 0 13px;color:var(--muted)}
+.bigtime{font:700 43px/1.2 ui-monospace,monospace;letter-spacing:-.05em;margin:10px 0;color:var(--peach)}
+#notice{position:fixed;bottom:calc(86px + var(--safe));left:50%;width:max-content;max-width:90%;transform:translateX(-50%);z-index:20;padding:11px 16px;border-radius:14px;background:#f0ebf9;color:#16151c;box-shadow:0 6px 20px #0004;font-size:14px;pointer-events:none}
+@media(min-width:700px){:root{--pad:29px;--nav:74px}.head{min-height:66px}.hero{padding:28px 32px}.hero h1{font-size:36px}.clusters summary{min-height:80px}.clusters summary small{font-size:14px}.panel,.cue{padding:24px}.marks button{aspect-ratio:auto;min-height:56px}.navin button{font-size:14px}.btn{font-size:17px}}
+@media(max-width:373px){:root{--pad:15px;--nav:62px}.word{font-size:15px}.word i{margin-right:6px}.hero{padding:19px}.head{gap:4px}.chip{font-size:12px;padding:0 10px}.clusters summary{gap:10px}.clusters summary>.num{padding-left:8px;font-size:15px}.clusters summary b{font-size:16px}.clusters summary small{font-size:12.5px}.cue{padding:18px 15px}.btn{font-size:15px;padding-inline:10px}.title{font-size:23px}.timer{font-size:16px}.navin button{font-size:11.5px}.tctrl{gap:0}.tctrl button{width:33px}.right{gap:3px}}
+@media(max-height:490px){:root{--nav:49px}.head{min-height:46px}.navin button{flex-direction:row;gap:6px}.navin svg{width:18px}}
+@media (hover:hover){button:hover:not(:disabled),.biglinks a:hover,.clusters summary:hover{color:var(--peach)}button.primary:hover{color:#160d0b;background:#ffc29e}}
+</style>
+</head>
+<body>
+<header><div class="wrap head"><button class="word" data-act="home" aria-label="AWS re:Invent 2026 발표 연습 홈"><i></i>AWS re:Invent <span>2026</span></button><div id="tools"></div></div></header>
+<main id="app" class="wrap" tabindex="-1"><noscript>발표 연습을 시작하려면 브라우저에서 자바스크립트를 켜 주세요.</noscript></main>
+<nav id="nav" aria-label="연습 방식"></nav>
+<div id="notice" role="status" hidden></div>
+<script>
+'use strict';
+// The five intervals below are rehearsal targets. The audio lives in /practice/.
+const stories=[
+ {name:'첫날의 대기 줄',small:'6만 명이 모인 현장과 AWS의 변화',start:1,end:4,quick:30,full:240,
+ ask:'직접 가 보니 뭐가 달랐을까?',keys:['6만 명','첫 세션 만석','AWS의 변화'],
+ say:'6만 명이 넘게 모인 행사에서 첫날 오전 9시부터 강연장에 못 들어갔습니다. 특히 데이터 세션에 사람이 몰렸어요. 키노트에선 클라우드 인프라로 출발한 AWS가 이제 AI 에이전트까지 이야기하고 있었습니다.'},
+ {name:'세 회사',small:'아마존은 연결, 알리안츠는 공유, 델타는 검증',start:5,end:6,quick:60,full:480,
+ ask:'AI를 쓰는 기업들은 어디에 공을 들였을까?',keys:['아마존 · 연결','알리안츠 · 공유','델타항공 · 검증'],
+ say:'아마존은 직원이 쓰는 말과 원천 데이터를 연결했고, 알리안츠는 한 사람이 터득한 조사 방법을 다른 나라 직원도 쓰게 했습니다. 델타항공은 서비스가 시작된 뒤에도 실제 대화에서 답변의 근거를 확인했습니다.'},
+ {name:'대출 두 건',small:'같은 데이터로 3%와 4.6%가 나온 이유',start:7,end:8,quick:100,full:780,
+ ask:'같은 대출 두 건인데 왜 답이 다를까?',keys:['1억과 9억','건수와 금액','은행의 업무 기준'],
+ say:'1억 원짜리 대출의 부도 확률이 1%, 9억 원짜리가 5%라면 두 건의 단순 평균은 3%입니다. 금액에 비례해 계산하면 4.6%가 되죠. 어느 쪽을 써야 하는지는 은행의 업무 기준을 알아야 답할 수 있습니다.'},
+ {name:'AWS Context 구성도',small:'여러 AI가 함께 쓸 업무 지식과 데이터',start:9,end:10,quick:150,full:1260,
+ ask:'한 번 정리한 기준을 여러 AI가 함께 쓰려면?',keys:['업무 지식','데이터 연결','피드백'],
+ say:'AI 서비스가 바뀌어도 대출 계산식과 근거 규정은 남아야 합니다. AWS Context에서 눈여겨본 부분이 바로 이 점이었어요. 우리도 업무 절차와 판단 기준을 정리하고, 필요한 데이터를 연결하고, 담당자가 바로잡은 내용을 다른 AI도 쓰게 해야 합니다.'},
+ {name:'AWS Heroes 무대',small:'경험을 나누는 사람들, 그리고 나의 역할',start:11,end:14,quick:180,full:1680,
+ ask:'무대에 오른 사람들을 보며 내 역할을 어떻게 돌아봤나?',keys:['시행착오','나의 전문성','연말에 나눌 경험'],
+ say:'자신이 겪은 시행착오를 나누는 분들을 보면서 저도 제 역할을 돌아봤습니다. 기술의 변화를 꾸준히 공부하고 AI를 잘 활용해야 더 나은 질문과 제안을 할 수 있겠더라고요. 연말에는 각자 해 본 일과 실제로 달라진 업무를 함께 이야기할 수 있으면 좋겠습니다.'}
+];
+// Each array of beats follows the order of the scenes in the presentation.
+const cards=[
+ {title:'현장에서 직접 들으면 뭐가 다를까?',ask:'왜 라스베이거스까지 갔는지 어떻게 이야기를 시작할까?',keys:['라스베이거스','직접 본 것','돌아와서 할 일'],
+ beats:[['첫 질문','현장에서 직접 들으면 뭐가 다를까? 이 질문을 먼저 던지고, 현장에서 본 것과 돌아와서 해 보고 싶은 일을 나눠 말하기.']],
+ bridge:'우선 행사가 얼마나 컸는지부터 잠깐 보여드릴게요.'},
+ {title:'스트립에 모인 6만여 명',ask:'규모가 얼마나 컸는지 사진 한 장으로 설명한다면?',keys:['6만 명 이상','2,200개 이상','이동 30~45분'],
+ beats:[['규모와 이동','닷새간 여러 호텔에 걸쳐 열린 행사. 참가자는 6만 명 이상, 세션과 워크숍은 2,200개 이상. AWS는 행사장 사이를 이동할 때 30~45분 여유를 두라고 권했다.']],
+ bridge:'저도 이동 시간까지 계산해서 첫날 계획을 꽤 꼼꼼하게 짰거든요.'},
+ {title:'첫날의 계획표와 대기 줄',ask:'시간표대로 움직였는데 왜 첫 세션부터 놓쳤을까?',keys:['오전 9시','현장 대기','데이터 세션'],
+ beats:[['처음 짠 계획','시간만 맞춰 가면 들을 수 있을 줄 알았다. 첫날 시간표에서 오전 9시와 정오 세션만 짚기.'],['강연장 입구','예약자부터 입장하고 빈자리가 나야 현장 대기자가 들어갔다. 두 번 다 만석이었다. 특히 데이터 세션 앞에 사람이 많았다.']],
+ bridge:'강연장 앞에서 느낀 관심의 변화를 키노트에서도 볼 수 있었습니다.'},
+ {title:'인프라에서 AI 에이전트까지',ask:'AWS가 하는 일이 어떻게 달라졌을까?',keys:['S3·EC2','Bedrock','AWS Context'],
+ beats:[['키노트와 연표','샘 올트먼과 맷 가먼의 대담을 짚고, 저장 공간과 서버를 빌려주던 AWS가 모델 활용과 업무 지식 연결까지 다루게 된 흐름을 설명하기.']],
+ bridge:'듣다 보니 여기가 클라우드 행사인지, AI 행사인지, 데이터 행사인지 헷갈리기 시작했습니다.'},
+ {title:'왜 자꾸 데이터 이야기가 나올까?',ask:'여러 회사의 발표를 들으며 떠오른 두 가지 질문은?',keys:['기업의 우선순위','클라우드의 역할','데이터 준비'],
+ beats:[['두 가지 질문','AI를 실제 업무에 쓰는 기업은 무엇부터 준비할까? AWS는 여러 시스템에 흩어진 데이터와 규정을 어떻게 AI에 연결할까?']],
+ bridge:'첫 번째 질문부터, 세 회사가 실제로 한 일을 보겠습니다.'},
+ {title:'세 회사가 AI에 연결한 것',ask:'아마존, 알리안츠, 델타항공을 각각 한 동사로 설명할 수 있을까?',keys:['연결','공유','검증'],
+ beats:[['아마존 · 연결','직원이 쓰는 업무 용어부터 대시보드 지표와 원천 데이터까지 연결했다. 시스템 이름으로 AWS 청구 내역을 찾는 예를 들기.'],['알리안츠 · 공유','포르투갈 직원이 자료 조사 과정을 에이전트로 만들어 공유했다. 며칠 뒤 브라질 직원도 같은 방법을 썼다.'],['델타항공 · 검증','운영 전에는 시스템마다 데이터의 뜻이 같은지 확인했다. 운영 중에는 실제 대화를 뽑아 AI가 쓴 자료와 도구, 답변의 근거를 점검했다.']],
+ bridge:'세 회사가 하는 일은 다른데, AI가 무엇을 근거로 일할지부터 챙겼다는 점은 같았습니다.'},
+ {title:'AI 전략은 곧 AI 데이터 전략',ask:'업무 기록을 모은 뒤 사람이 꼭 확인할 것은?',keys:['수집','구조화','검토와 공유'],
+ beats:[['현장에서 본 메시지','AI 전략은 곧 AI 데이터 전략이라는 말이 세 회사의 사례와 어떻게 이어지는지 한 문장으로 설명하기.'],['업무에 적용하는 순서','허용된 업무 기록을 모은다. AI가 절차와 데이터의 관계를 찾으면 담당자가 기준과 예외를 확인한다. 검증한 내용은 여러 AI가 함께 쓴다.']],
+ bridge:'업무 기준 하나가 빠졌을 때 답이 얼마나 달라지는지, 대출 두 건으로 설명해 볼게요.'},
+ {title:'같은 대출 두 건, 다른 평균',ask:'은행의 기준을 모르면 왜 두 답이 모두 그럴듯할까?',keys:['3%와 4.6%','건수와 금액','54% → 89% → 최대 97%'],
+ beats:[['가상 대출 두 건','1억 원은 부도 확률 1%, 9억 원은 5%. 한 건씩 똑같이 보면 평균 3%, 금액에 따라 1대 9로 가중치를 주면 4.6%다.'],['BBVA 초기 시험','앞의 숫자는 계산 예시다. 이번 숫자는 AI 답변의 정답률이다. 원천 데이터만 주면 54%, 은행 기준을 연결하면 89%, 전문가가 검토한 뒤에는 최대 97%였다.']],
+ bridge:'한 번 바로잡은 계산 기준을 다른 AI도 똑같이 쓰려면 어떻게 해야 할까요?'},
+ {title:'AWS Context를 눈여겨본 이유',ask:'구성도를 가리키며 대출 기준을 찾아가는 과정을 설명한다면?',keys:['공통 기준','온톨로지','컨텍스트 그래프','MCP·API'],
+ beats:[['전체 구성','AI가 바뀌어도 업무 지식과 그 근거를 계속 쓸 수 있도록 따로 관리한다.'],['AI와 원천 데이터','한쪽에는 Claude와 ChatGPT, 다른 쪽에는 데이터베이스와 사내 문서가 있다. 가운데서 무엇을 연결해야 할까?'],['업무 지식','온톨로지는 고객과 대출 같은 개념과 관계를 정의한다. 컨텍스트 그래프에서는 실제 고객의 대출과 적용할 규정을 따라갈 수 있다.'],['조회','에이전트는 MCP나 API로 필요한 계산식과 규정을 찾는다. 담당자가 확인한 기준을 다른 AI도 조회할 수 있다.']],
+ bridge:'그럼 우리 회사에서는 어떤 기준을 정리하고, 어떤 데이터부터 연결해야 할까요?'},
+ {title:'우리가 준비할 세 가지',ask:'업무 지식, 데이터, 피드백을 각각 어떤 순서로 준비할까?',keys:['AI SOP·온톨로지','AI Readable Data','피드백 루프'],
+ beats:[['추진 계획','업무 기준을 정리하고, 필요한 데이터를 연결하고, 틀린 답을 바로잡는 세 가지 과제를 먼저 소개하기.'],['업무 지식','AI가 사내 기록에서 절차와 판단 기준을 뽑아 초안을 만들면 담당자가 실제 업무와 대조해 예외를 보완한다.'],['데이터 통합','원천 시스템과 갱신 주기를 확인한다. 미리 적재할 것과 필요할 때 조회할 것을 나누고 공통 수요와 비용을 따져 순서를 정한다.'],['피드백','최근 자료를 먼저 보는 건 개인 선호다. 대출 금액으로 가중평균하는 건 공통 기준이다. 담당자가 확인한 기준은 답변까지 검증한 뒤 다른 AI에 반영한다.']],
+ bridge:'여기까지가 돌아와서 해 보고 싶은 일이고요. 키노트가 끝나고도 계속 생각난 장면이 하나 있었습니다.'},
+ {title:'마지막 무대에 오른 AWS Heroes',ask:'이 사람들이 무대에 오른 모습이 왜 오래 기억에 남았을까?',keys:['전문성','경험 공유','시행착오'],
+ beats:[['사람 이야기로 전환','직접 문제를 풀어 본 사람들이 경험을 나누면 다른 사람의 시행착오가 줄어든다. 그런 노력이 세상을 조금 더 나은 곳으로 만든다는 점을 내 말로 풀기.']],
+ bridge:'그분들을 보면서 저도 생각해 봤습니다. 저는 같이 일하는 분들의 시행착오를 얼마나 줄여 주고 있을까요?'},
+ {title:'사내 IT의 역할과 나의 경쟁력',ask:'현업도 AI를 잘 쓰는 시대에 나는 어떤 가치를 더할까?',keys:['기술 트렌드','구체적인 질문','더 나은 제안','AI 활용 능력'],
+ beats:[['사내 IT의 역할','현업은 자기 업무를 가장 잘 안다. 기술 트렌드를 꾸준히 공부해 가능성과 한계를 알아야 수행사에 구체적으로 묻고 현업에 더 나은 방법을 제안할 수 있다.'],['개인의 경쟁력','기획, 프로젝트 관리, 기술 검토 모두 AI의 도움을 받을 수 있다. 프로그래밍 실력에 한정하지 말고, 내 전문성을 살려 AI를 얼마나 잘 활용하는지 돌아보기.']],
+ bridge:'그렇게 제 역할을 다시 생각해 보니, 돌아와서 해야 할 일이 더 분명해졌습니다.'},
+ {title:'출장에서 얻은 확신과 책임감',ask:'돌아와서 내가 맡은 일은 왜 더 중요하게 느껴졌을까?',keys:['확신','책임감','전사 데이터 통합'],
+ beats:[['내가 할 일','여러 AX 과제가 함께 쓸 데이터와 AI 활용 환경을 마련하는 일. 그 방향에 대한 확신이 생기면서 책임감도 커졌다는 소감으로 정리하기.']],
+ bridge:'그래서 올해 연말에 다시 모이면 이런 얘기를 나눠 보고 싶습니다.'},
+ {title:'연말에는 어떤 이야기를 나눌까?',ask:'듣는 분들에게 마지막으로 남기고 싶은 질문은?',keys:['시도한 일','달라진 업무','각자 배운 것'],
+ beats:[['세 가지를 천천히','우리가 직접 시도해 본 일, AI로 실제 달라진 업무, 그리고 각자 배운 것. 연말에는 어떤 이야기를 나눌 수 있을지 묻고 한 박자 쉬기.']],
+ bridge:'감사합니다.'}
+];
+
+const $=id=>document.getElementById(id);
+const app=$('app'),nav=$('nav');
+const glyph={
+ play:'M6 4L20 12 6 20Z',pause:'M8 5v14M16 5v14',
+ clock:'M10 2h4m-2 4a8 8 0 1 1 0 16 8 8 0 1 1 0-16m0 4v4l3 2m3-9 2-2',
+ right:'M9 5l7 7-7 7',left:'M15 5l-7 7 7 7',down:'M5 9l7 7 7-7',next:'M4 12h16m-7-7 7 7-7 7',
+ flow:'M5 4a2 2 0 1 1 0 4 2 2 0 1 1 0-4Zm14 12a2 2 0 1 1 0 4 2 2 0 1 1 0-4ZM7 6h10a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h10',
+ key:'M3 7h15v14H3zm4-4h14v14M7 12h7M7 16h4',
+ test:'M9 8a3 3 0 1 1 5 2c-1 1-2 1-2 3m0 3v.4M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20Z',
+ guide:'M12 6C10 4 6 3 2 4v15c4-1 8 0 10 2 2-2 6-3 10-2V4c-4-1-8 0-10 2Zm0 0v15',
+ external:'M7 17 19 5M8 5h11v11',retry:'M3 12a9 9 0 1 0 3-6l-3 3m0-6v6h6',check:'M4 12l5 5L20 6',
+ shuffle:'M3 6h3c5 0 6 12 12 12h3l-3-3m3 3-3 3M3 18h3c2 0 3-1 4-3m4-6c1-2 2-3 4-3h3l-3-3m3 3-3 3',
+ lock:'M5 11h14v10H5zm3 0V7a4 4 0 0 1 8 0v4m-4 4v2',
+ view:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm10-3a3 3 0 1 1 0 6 3 3 0 1 1 0-6Z',
+ menu:'M4 6h.4M9 6h11M4 12h.4M9 12h11M4 18h.4M9 18h11'
+};
+const ico=n=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+glyph[n]+'"'+(n==='play'?' fill="currentColor"':'')+'/></svg>';
+const two=n=>String(n).padStart(2,'0'),clock=t=>two(Math.floor(t/60))+':'+two(Math.floor(t%60));
+const all=cards.map((_,i)=>i), group=i=>stories.findIndex(s=>i+1<=s.end), tones=['#ffb68a','#ffa595','#fb9fc2','#d8acf5','#abbbff'];
+const range=s=>s.start+'~'+s.end+'장';
+const button=(act,label,cl='btn',i='',extra='')=>'<button type="button" class="'+cl+'" data-act="'+act+'" data-i="'+i+'" '+extra+'>'+label+'</button>';
+const link=(href,label,cl='smallbtn')=>'<a href="'+href+'" class="'+cl+'" target="_blank" rel="noopener noreferrer">'+label+ico('external')+'</a>';
+const path=i=>'../?v=stages-38#s'+(i+1),practice=i=>'../practice/?v=38#s'+(i+1);
+const head=(a,b)=>'<div class="meta"><span class="num">'+a+'</span><span class="total">'+b+'</span></div>';
+const track=(n,k)=>'<div class="track" aria-hidden="true">'+Array.from({length:n},(_,i)=>'<i class="'+(i===k?'now':i<k?'past':'')+'"></i>').join('')+'</div>';
+const tags=keys=>'<div class="tags">'+keys.map(x=>'<span>'+x+'</span>').join('')+'</div>';
+const next=(a,i,label='다음 장')=>button(a,label+ico('right'),'btn primary',i);
+const prev=(a,i,label='이전 장')=>button(a,ico('left')+label,'btn',i,i<0?'disabled':'');
+const steps=mode=>'<ol class="steps">'+stories.map(s=>'<li><span>'+s.name+'<small>'+range(s)+'</small></span><span class="total">'+clock(s[mode])+'</span></li>').join('')+'</ol>';
+const saveKey='reinvent-26-mobile-recall-1';
+let keep=true, progress={};
+try{progress=JSON.parse(localStorage.getItem(saveKey)||'{}')||{}}catch(e){keep=false}
+const isCard=i=>Number.isInteger(i)&&i>=0&&i<cards.length;
+let last=isCard(progress.last)?progress.last:0;
+let marks=all.map(i=>[1,2].includes(progress.marks?.[i])?progress.marks[i]:0);
+const save=()=>{try{localStorage.setItem(saveKey,JSON.stringify({last,marks}))}catch(e){keep=false}};
+const by=v=>all.filter(i=>marks[i]===v);
+const topics=[['home','flow','전체 흐름'],['key','key','키워드'],['test','test','기억 테스트'],['guide','guide','연습 가이드']];
+let screen='home',slot=last,openAnswer=false,hint=false,queue=[],qpos=0,graded=[],session=null,noticeTimeout;
+function notify(t){
+ clearTimeout(noticeTimeout);$('notice').textContent=t;$('notice').hidden=false;
+ noticeTimeout=setTimeout(()=>$('notice').hidden=true,2300)
+}
+function home(){
+ const rows=stories.map((s,g)=>'<details style="--tone:'+tones[g]+'"><summary><span class="num">'+two(g+1)+'</span><span><b>'+s.name+'</b><small>'+s.small+'</small></span><span class="right">'+range(s)+ico('down')+'</span></summary><div class="sublist">'+
+ all.filter(i=>group(i)===g).map(i=>button('card','<span class="index">'+two(i+1)+'</span><span>'+cards[i].title+'</span>'+ico('right'),'',i)).join('')+
+ '<p class="oneLine">'+s.ask+'</p></div></details>').join('');
+ return '<section class="hero"><div class="eyebrow">참관 후기　·　본문 14장</div><h1>다섯 장면으로<br>발표 흐름 익히기</h1>'+
+ button('quick',ico('play')+'3분 요약 연습','btn primary')+'</section>'+
+ '<div class="under"><h2>발표 순서</h2>'+button('expand','모두 펼치기 '+ico('down'),'smallbtn')+'</div><div class="clusters">'+rows+'</div>'+
+ '<div class="row endline"><span>15장　감사합니다.</span>'+link(path(14),'마지막 장')+'</div>'+
+ (by(1).length?button('retry',ico('retry')+' 막힌 '+by(1).length+'장 다시 연습','btn wide'):'')+
+ '<div class="panel"><h2>어디서부터 연습할까요?</h2><p class="subtext">먼저 위 다섯 장면을 순서대로 떠올려 보세요. 각 장면을 누르면 장표별 키워드와 연결 멘트를 볼 수 있습니다.</p><div class="flex">'+button('card',two(last+1)+'장 키워드','btn',last)+button('guide','연습 가이드','btn primary')+'</div></div>'+resources()
+}
+function resources(){
+ return '<div class="biglinks">'+link(path(0),ico('view')+'발표자료 열기','')+link(practice(0),ico('lock')+'기존 대본과 연습 음성','')+'</div><p class="fine">키워드와 연결 멘트는 공개 장표로 구성한 연습 예시입니다. 기존 대본과 음성은 연습 페이지 비밀번호로 열어 주세요.</p>'
+}
+function bridge(i){
+ return '<div class="bridge"><h3>'+ico('next')+(i===13?'한 박자 쉬고 15장에서 인사':two(i+2)+'장으로 이어서')+'</h3><p>'+cards[i].bridge+'</p></div>'
+}
+function answer(i,showTags=true){
+ const c=cards[i];
+ return (showTags?tags(c.keys):'')+'<ol class="beats">'+c.beats.map(([key,t])=>'<li><div><h3>'+key+'</h3><p>'+t+'</p></div></li>').join('')+'</ol>'+bridge(i);
+}
+function references(i){
+ return '<div class="sourcebar">'+link(path(i),'장표 보기')+link(practice(i),ico('lock')+'이 장의 대본')+'</div>'
+}
+function keyword(){
+ const c=cards[slot],g=group(slot);
+ return head(stories[g].name,two(slot+1)+' / 14')+track(14,slot)+
+ '<h1 class="title">'+c.title+'</h1>'+tags(c.keys)+
+ '<p class="hint">'+c.ask+'</p>'+
+ button('answer',ico(openAnswer?'key':'view')+(openAnswer?'키워드만 보기':'할 말과 연결 멘트 보기'),'btn wide '+(openAnswer?'':'primary'),'','aria-expanded="'+openAnswer+'"')+
+ (openAnswer?'<section class="activecard">'+answer(slot,false)+'</section>':'')+
+ '<div class="pager">'+prev('card',slot-1)+(slot===13?next('test',0,'기억 테스트'):next('card',slot+1))+'</div>'+
+ references(slot)+
+ '<div class="study"><details><summary>바로 이동 '+ico('down')+'</summary>'+grid(false)+'</details></div>'+
+ '<p class="fine">키워드만 보고 한두 문장으로 말해 보세요. 내용을 확인한 뒤 마지막 연결 멘트를 소리 내어 읽고 다음 장으로 넘어갑니다.</p>'
+}
+function grid(quiz){
+ return '<div class="marks">'+all.map(i=>{
+  const result=quiz?marks[i]:0;
+  return button(quiz?'single':'card',two(i+1)+(result?'<b aria-hidden="true">'+(result===1?'↻':'✓')+'</b>':''),['','again','good'][result],i,'aria-label="'+(i+1)+'장 '+cards[i].title+(result===1?' 다시 연습':result===2?' 말했어요':'')+'"')
+ }).join('')+'</div>'
+}
+function testMenu(){
+ const pending=by(0).length,weak=by(1).length,done=by(2).length;
+ return '<h1 class="title">기억 테스트</h1><p class="hint">제목을 보고 핵심 내용과 다음 장의 첫마디를 말해 보세요. 답을 확인한 뒤 스스로 표시하면 됩니다.</p>'+
+ '<div class="stat"><b id="trust">말했어요 '+done+'장</b><b style="color:var(--peach)">다시 연습 '+weak+'장</b><span class="muted">남은 '+pending+'장</span></div>'+grid(true)+
+ '<p class="fine">번호를 누르면 그 장만 연습할 수 있습니다.</p>'+
+ '<div class="panel"><h2>어떤 순서로 해 볼까요?</h2>'+
+ (weak?button('retry',ico('retry')+'막힌 '+weak+'장만 다시 하기','btn wide primary'):'')+
+ (pending&&pending<14?button('remaining','남은 '+pending+'장 이어서','btn wide primary'):'')+
+ button('ordered','1장부터 순서대로 '+ico('right'),'btn wide '+(!weak&&pending===14?'primary':''))+
+ button('shuffle',ico('shuffle')+'순서 섞기','btn wide')+'</div>'+
+ '<div class="row"><span class="fine">'+(keep?'기록은 이 브라우저에만 저장됩니다.':'지금은 이 페이지를 닫으면 기록이 사라집니다.')+'</span>'+(done+weak?button('reset','기록 지우기','smallbtn'):'')+'</div>'
+}
+function quiz(){
+ const i=queue[qpos],c=cards[i];
+ return head('기억 테스트',two(qpos+1)+' / '+two(queue.length))+track(queue.length,qpos)+
+ '<section class="cue"><div class="eyebrow">'+two(i+1)+'장</div><h1>'+c.title+'</h1>'+
+ (!openAnswer?'<p class="ask">무슨 이야기로 시작할까요? '+(i===13?'마지막 인사까지 해 보세요.':'다음 장으로 이어지는 말까지 해 보세요.')+'</p>'+
+ (hint?tags(c.keys):button('hint',ico('key')+'키워드 힌트','smallbtn'))+
+ button('answer','내용 확인하기 '+ico('down'),'btn primary wide'):'<p class="ask">'+c.ask+'</p>')+'</section>'+
+ (openAnswer?answer(i)+'<p class="fine">핵심을 빠뜨렸거나 힌트가 필요했다면 다시 연습하세요. 문장이 달라도 요점과 연결이 맞으면 충분합니다.</p><div class="flex">'+button('score',ico('retry')+'다시 연습','btn',1)+button('score',ico('check')+'말했어요','btn primary',2)+'</div>'+references(i):'')+
+ button('test','테스트 목록으로','smallbtn wide')
+}
+function scorePage(){
+ const weak=graded.filter(i=>marks[i]===1);
+ return '<div class="eyebrow">기억 테스트 결과</div><h1 class="title">'+graded.length+'장 중 '+(graded.length-weak.length)+'장을 말했어요</h1><div class="panel">'+
+ (weak.length?'<h2>조금 더 연습할 장표</h2>'+weak.map(i=>button('card','<span class="num">'+two(i+1)+'</span>'+cards[i].title+ico('right'),'jump',i)).join('')+
+ button('againset','이번에 막힌 '+weak.length+'장 다시 하기','btn wide primary'):'<h2>이번 순서를 마쳤습니다.</h2><p class="subtext">이번에는 8장이나 11장부터 시작해 보세요. 중간에 막혀도 다음 이야기로 이어 가는 연습입니다.</p>'+button('shuffle','순서 섞어 연습하기','btn primary wide'))+
+ button('test','전체 기록 보기','btn wide')+'</div>'+button('home','처음으로','smallbtn wide')
+}
+function guide(){
+ return '<div class="eyebrow">연습 가이드</div><h1 class="title">한 줄로 시작해 30분까지</h1>'+
+ '<p class="hint">먼저 이 한 줄을 자기 말로 바꿔 보세요. 이동 중에는 눈앞에 자료가 없어도 다음 장면을 떠올릴 수 있으면 됩니다.</p>'+
+ '<div class="bridge"><h3>발표 전체를 한 문장으로</h3><p>AI 이야기를 들으러 갔다가 기업들이 데이터를 어떻게 준비하는지 봤고, 돌아와서는 우리가 할 일과 제 역할을 다시 생각하게 됐습니다.</p></div>'+
+ '<section class="part"><h2>1분　순서만 떠올리기</h2><p>대기 줄 → 세 회사 → 대출 두 건 → Context 구성도 → Heroes 무대. 화면을 덮고 다섯 장면을 말해 보세요. 막히면 그 앞 장면부터 다시 이어 봅니다.</p></section>'+
+ '<section class="part"><h2>3분　다섯 질문에 답하기</h2><p>각 장면에서 핵심 한 문장과 사례 하나를 말하세요. 예시를 펼치기 전에 먼저 입으로 꺼내 보는 게 중요합니다.</p>'+steps('quick')+'<p class="fine">오른쪽은 각 구간을 마칠 때의 권장 누적 시간입니다. 장면은 직접 넘기세요.</p>'+button('quick',ico('play')+'3분 요약 연습','btn primary wide')+'</section>'+
+ '<section class="part"><h2>10분　막히는 곳부터 연습하기</h2><ol><li>3분 동안 다섯 장면을 설명하세요.</li><li>5분 동안 6·8·9·10·12장을 한 장에 1분씩 말해 보세요. 핵심과 연결 멘트가 모두 떠올랐는지 표시하세요.</li><li>남은 2분은 막혔던 장만 다시 말하세요. 헷갈린 숫자는 내용을 확인하고 나서 한 번 더 말해 보세요.</li></ol>'+button('focus','다섯 장 집중 테스트 '+ico('right'),'btn wide')+'</section>'+
+ '<section class="part"><h2>연결이 끊기기 쉬운 세 곳</h2><p class="subtext">화면을 넘기기 전에 다음 이야기가 왜 나오는지 한 문장으로 말해 보세요.</p></section>'+
+ [5,7,9].map(i=>'<div class="bridge"><h3>'+two(i+1)+' → '+two(i+2)+'장　'+({5:'사례에서 공통점으로',7:'계산 기준에서 공유로',9:'추진 계획에서 사람으로'})[i]+'</h3><p>'+cards[i].bridge+'</p></div>').join('')+
+ '<section class="part"><h2>30분　처음부터 끝까지 말하기</h2><p>실제 발표자료를 띄워 놓고 휴대폰으로 시간을 확인하세요. 중간에 말이 막혀도 타이머는 그대로 두고, 연결 멘트로 다음 장을 시작합니다.</p>'+steps('full')+
+ '<p class="fine">권장 누적 시간입니다. 본문 28분에 마지막 인사와 여유 시간 2분을 더했습니다. 원본 연습 음성은 29분 50초입니다.</p>'+button('full',ico('clock')+'30분 리허설 시작','btn primary wide')+'</section>'+
+ '<section class="part"><h2>시간이 밀리면</h2><p>첫날 시간표와 AWS 연혁은 한 문장으로 줄이세요. 9장에서는 대출 규정을 찾는 경로 하나만 따라가세요. 11장부터는 내 경험과 역할을 이야기할 시간을 남겨 둡니다.</p></section>'+
+ '<section class="part"><h2>끝나고 한 가지만 고치기</h2><p>어느 장에서 다음 말이 안 나왔는지 표시해 두세요. 다음 연습은 그 장 바로 앞에서 시작하세요. 마지막 질문 뒤에는 한 박자 쉬고 15장에서 인사합니다.</p></section>'+resources()
+}
+function begin(mode){
+ session={mode,at:0,elapsed:0,start:Date.now(),checkpoints:[]};
+ go(mode)
+}
+const elapsed=()=>Math.floor((session.elapsed+(session.start===null?0:Math.max(0,Date.now()-session.start)))/1000);
+function toggleClock(){
+ if(session.start===null)session.start=Date.now();
+ else{session.elapsed+=Math.max(0,Date.now()-session.start);session.start=null}
+ render(false)
+}
+function paintClock(){
+ const el=$('elapsed');
+ if(!el||!session)return;
+ const t=elapsed();
+ el.textContent=clock(t);
+ el.classList.toggle('late',t>=(session.mode==='quick'?180:1800))
+}
+function timed(){
+ const a=session.at,short=session.mode==='quick',n=short?5:14,g=short?a:group(a),s=stories[g],c=cards[a];
+ const lastOne=a===n-1;
+ const checkpoint=short?'이 장면':s.end+'장';
+ const end=g===4?'마무리':range(stories[g+1]);
+ return head(short?'3분 요약':'30분 리허설',two(a+1)+' / '+two(n))+track(n,a)+
+ '<div class="row"><span class="deadline">'+checkpoint+'까지 누적 <b>'+clock(s[session.mode])+'</b></span>'+button('pause',session.start===null?'재개':'일시 정지','chip')+'</div>'+
+ (session.start===null?'<p class="hint">타이머를 잠시 멈췄습니다.</p>':'')+
+ '<section class="cue"><div class="eyebrow">'+(short?range(s):two(a+1)+'장')+'　·　'+s.name+'</div><h1>'+(short?s.ask:c.title)+'</h1>'+
+ tags(short?s.keys:c.keys)+(short?'':'<p class="ask">'+c.ask+'</p>')+
+ button('answer',ico('view')+(openAnswer?'접기':short?'말하기 예시 보기':'말할 내용 보기'),'smallbtn','','aria-expanded="'+openAnswer+'"')+'</section>'+
+ (openAnswer?(short?'<p class="spoken">'+s.say+'</p><div style="height:13px"></div>':answer(a)):'')+
+ (short?bridge(s.end-1):(!openAnswer?bridge(a):''))+
+ '<div class="pager">'+prev('backstep',a-1,'이전')+next('step',a+1,lastOne?'연습 마치기':short?'다음 장면':'다음 장')+'</div>'+
+ (short?'':references(a))+
+ '<p class="fine">'+(lastOne?'마지막 문장 뒤에 잠시 쉬고, 인사를 마치면 시간을 확인하세요.':'시간이 지나도 화면은 자동으로 넘어가지 않습니다.')+'</p>'
+}
+function step(delta){
+ const t=elapsed(),n=session.at,short=session.mode==='quick',g=short?n:group(n);
+ if(delta>0&&(short||n+1===stories[g].end))session.checkpoints[g]=t;
+ if(delta>0&&n===(short?4:13)){
+  session.final=t;session.start=null;session.elapsed=t*1000;
+  go('done');return
+ }
+ session.at=Math.max(0,n+delta);go(session.mode)
+}
+function done(){
+ const short=session.mode==='quick',target=short?180:1800;
+ const diff=session.final-target;
+ return '<div class="eyebrow">'+(short?'3분 요약':'30분 리허설')+' 완료</div><h1 class="bigtime">'+clock(session.final)+'</h1>'+
+ '<p class="subtext">'+(diff===0?'목표 시간에 맞춰 마쳤습니다.':diff>0?'목표보다 '+clock(diff)+' 더 걸렸습니다.':'목표 시간까지 '+clock(-diff)+' 남았습니다.')+'</p>'+
+ '<div class="panel"><h2>다섯 구간을 마친 시간</h2><p class="fine">오른쪽은 실제 누적 시간입니다.</p><ol class="steps">'+stories.map((s,g)=>'<li><span>'+s.name+'<small>권장 '+clock(s[session.mode])+'</small></span><span class="total">'+clock(session.checkpoints[g])+'</span></li>').join('')+'</ol></div>'+
+ '<p class="hint">가장 오래 멈칫한 장면을 골라, 그 직전의 연결 멘트부터 다시 말해 보세요.</p>'+
+ button('test','기억 테스트로 확인하기','btn primary wide')+button(session.mode,'같은 연습 다시 하기','smallbtn wide')
+}
+function startQuiz(ids){
+ if(!ids.length)return go('test');
+ queue=ids.slice();qpos=0;graded=[];go('quiz')
+}
+function shuffle(){
+ const ids=all.slice();
+ for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[j],ids[i]]=[ids[i],ids[j]]}
+ if(ids.every((n,i)=>n===i))ids.reverse();
+ return ids
+}
+function go(mode){
+ screen=mode;openAnswer=false;hint=false;
+ render()
+}
+function showCard(i){
+ if(!isCard(i))return;
+ last=slot=i;save();go('key')
+}
+const screens={home,key:keyword,test:testMenu,quiz,results:scorePage,guide,quick:timed,full:timed,done};
+function render(top=true){
+ const timing=['quick','full'].includes(screen);
+ const active=timing?(screen==='quick'?'home':'guide'):['quiz','results'].includes(screen)?'test':screen;
+ const g=screen==='quiz'?group(queue[qpos]):timing?(screen==='quick'?session.at:group(session.at)):screen==='key'?group(slot):0;
+ app.style.setProperty('--tone',tones[g]);
+ const tool=$('tools');
+ tool.innerHTML=timing?'<div class="tctrl"><span class="timer" id="elapsed" aria-label="경과 시간"></span>'+button('pause',ico(session.start===null?'play':'pause'),'icon','','aria-label="'+(session.start===null?'타이머 재개':'타이머 일시 정지')+'"')+'</div>':
+  screen==='key'?button('home',ico('menu')+'전체 순서','chip'):link(path(0),'발표자료','chip');
+ app.innerHTML=screens[screen]();
+ nav.innerHTML='<div class="navin">'+topics.map(([a,icon,t])=>button(a,ico(icon)+t,'','',a===active?'aria-current="page"':'')).join('')+'</div>';
+ paintClock();
+ const hash='#'+(screen==='key'?'key'+(slot+1):screen==='quiz'||screen==='results'?'test':screen==='home'?'flow':screen==='done'?'guide':screen);
+ if(location.hash!==hash){try{history.replaceState(null,'',hash)}catch(e){}}
+ if(top)window.scrollTo(0,0)
+}
+function route(){
+ const hash=location.hash.slice(1);
+ if(/^key\d+$/.test(hash)&&isCard(+hash.slice(3)-1))showCard(+hash.slice(3)-1);
+ else if(hash==='key')showCard(last);
+ else if(hash==='test'||hash==='guide')go(hash);
+ else if(hash==='quick'||hash==='full')begin(hash);
+ else go('home')
+}
+function action(a,i,el){
+ if(['quick','full'].includes(screen)&&['home','test','key','guide'].includes(a)&&session.start!==null&&elapsed()>=5){
+  if(!window.confirm('진행 중인 연습을 끝내고 이동할까요? 이번 타이머 기록은 남지 않습니다.'))return
+ }
+ switch(a){
+  case 'guide':case 'home':case 'test':go(a);break;
+  case 'key':showCard(last);break;
+  case 'card':showCard(i);break;
+  case 'quick':case 'full':begin(a);break;
+  case 'step':step(1);break;
+  case 'backstep':step(-1);break;
+  case 'pause':toggleClock();break;
+  case 'expand':{
+   const nodes=Array.from(document.querySelectorAll('.clusters details'));
+   const open=nodes.some(d=>!d.open);
+   nodes.forEach(d=>d.open=open);toggleText();break
+  }
+  case 'answer':openAnswer=!openAnswer;render(false);break;
+  case 'hint':hint=true;render(false);break;
+  case 'ordered':startQuiz(all);break;
+  case 'remaining':startQuiz(by(0));break;
+  case 'shuffle':startQuiz(shuffle());break;
+  case 'retry':startQuiz(by(1));break;
+  case 'againset':startQuiz(graded.filter(n=>marks[n]===1));break;
+  case 'single':startQuiz([i]);break;
+  case 'focus':startQuiz([5,7,8,9,11]);break;
+  case 'score':{
+   if(!openAnswer||screen!=='quiz'||![1,2].includes(i))break;
+   const n=queue[qpos];marks[n]=i;graded.push(n);save();
+   if(qpos+1===queue.length){go('results');break}
+   qpos++;go('quiz');break
+  }
+  case 'reset':if(window.confirm('이 브라우저에 저장된 기억 테스트 표시를 모두 지울까요?')){
+    marks=all.map(()=>0);save();render();notify('테스트 기록을 지웠습니다.')
+   }break
+ }
+}
+function toggleText(){
+ const b=document.querySelector('[data-act="expand"]');
+ if(!b)return;
+ const expanded=Array.from(document.querySelectorAll('.clusters details')).every(d=>d.open);
+ b.innerHTML=(expanded?'모두 접기 ':'모두 펼치기 ')+ico('down')
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button[data-act]');
+ if(t&&!t.disabled)action(t.dataset.act,Number(t.dataset.i),t)
+});
+document.addEventListener('toggle',e=>{if(screen==='home'&&e.target.tagName==='DETAILS')toggleText()},true);
+window.addEventListener('hashchange',route);
+document.addEventListener('visibilitychange',paintClock);
+setInterval(paintClock,400);
+route();
+
+</script>
+</body></html>
