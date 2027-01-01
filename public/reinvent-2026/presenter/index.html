@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="ko"><head>
+<link rel="canonical" href="https://lewislim579.github.io/reinvent-2026/presenter/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
 <meta name="theme-color" content="#101018">
-<title>발표자 보기 · AWS re:Invent 2026</title>
+<title>AWS re:Invent 2026 · 발표자 화면</title>
 <style>:root{
  color-scheme:dark;--bg:#0f1016;--raised:#171820;--line:#30313b;--muted:#b1b3c3;--ink:#f5f5fb;--accent:#ffb084;--soft:#23242e;--gap:clamp(20px,2.2vw,48px);
  font:16px/1.5 Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",system-ui,sans-serif;color:var(--ink);background:var(--bg);letter-spacing:-.024em
@@ -174,7 +175,7 @@ dialog article p{font-size:14px;color:var(--muted)}
  #unlock p{margin:8px 0 16px}.tocRow{font-size:14px;padding-inline:14px;grid-template-columns:42px 1fr}
 }
 @media print{body{display:none!important}}
-@media(max-width:830px){#listen{display:none}}</style><meta name="reinvent-edition" content="43"></head>
+</style><meta name="reinvent-edition" content="44"></head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="windows" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-5 0h10M9 11h6m-3-3 3 3-3 3"/></symbol>
@@ -190,14 +191,13 @@ dialog article p{font-size:14px;color:var(--muted)}
 </svg>
 <main id="console">
  <header id="head">
-  <div class="wordmark"><span class="stripe"></span><div><b>AWS re:Invent <em>2026</em></b><span>발표자 보기</span></div></div>
+  <div class="wordmark"><span class="stripe"></span><div><b>AWS re:Invent <em>2026</em></b><span>발표자 화면</span></div></div>
   <div class="stopwatch">
    <div class="clock"><b id="elapsed">00:00</b><span> / 30:00</span></div>
    <button id="start" title="발표 타이머 시작 또는 일시 정지 (R)"><svg><use href="#play"/></svg>시작</button>
    <button id="resetClock" class="icon" aria-label="타이머 초기화" title="타이머 초기화"><svg><use href="#reset"/></svg></button>
   </div>
   <div class="actions">
-   <button id="listen" title="현재 장면부터 녹음 듣기">녹음 듣기</button>
    <button id="guide" class="icon" aria-label="사용법과 단축키" title="사용법과 단축키">?</button>
    <button id="hide" hidden title="발표 화면을 검게 가리거나 다시 표시 (B)" aria-pressed="false"><svg><use href="#eye"/></svg>화면 가리기</button>
    <button id="open" class="primary"><svg><use href="#windows"/></svg><span id="openText">발표 창 열기</span></button>
@@ -229,7 +229,7 @@ dialog article p{font-size:14px;color:var(--muted)}
     <form id="unlock" autocomplete="off">
      <div class="mark"><svg><use href="#lock"/></svg></div>
      <h2>발표자 대본 열기</h2>
-     <p>모바일 대본과 같은 확정본 비밀번호를 입력하세요.<br>대본은 이 창에서만 보입니다.</p>
+     <p>비밀번호를 입력하면 이 창에만 대본이 표시됩니다.<br>두 번째 모니터에는 <b>발표 창 열기</b>로 띄운 장표만 옮겨 주세요.</p>
      <div class="entry"><input type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" id="pass" autocapitalize="off" spellcheck="false" aria-label="확정본 비밀번호" placeholder="비밀번호 4자리" autocomplete="off" required><button id="unlockButton" type="submit" class="primary">열기</button></div>
      <div role="status" id="unlockStatus"></div>
      <button id="seeRefs" class="text" type="button">공개 참고자료 먼저 보기 <svg><use href="#forth"/></svg></button>
@@ -271,7 +271,13 @@ const clock=s=>fmt(Math.floor(s/60))+':'+fmt(Math.floor(s%60));
 const limit=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
 const hashOf=s=>'#s'+(s.i+1)+(s.b?'-'+(s.b+1):'');
 const number=s=>fmt(s.i+1)+(s.count>1?'·'+(s.b+1):'');
-const fromHash=()=>Math.max(0,scenes.findIndex(s=>hashOf(s)===location.hash));
+const fromHash=()=>{
+ const tag=location.hash==='#s11-2'?'#s12':location.hash.replace(/-1$/,'');
+ let n=scenes.findIndex(s=>hashOf(s)===tag);
+ if(n<0)n=scenes.findIndex(s=>hashOf(s)===tag.split('-')[0]);
+ return Math.max(0,n)
+};
+if(!pack.offline&&location.search){try{history.replaceState(null,'',location.pathname+location.hash)}catch{}}
 let pos=fromHash(),notes=null,screenWin=null,tab='script',linked=false,covered=false;
 let fontSize=25,auto=false,scrollToken=0,showFrom=0,started=null,elapsed=0,noticeTimer,connTimer;
 const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
@@ -532,7 +538,7 @@ function go(n,fromAudience=false){
   button.setAttribute('aria-current',i===n?'step':'false');
   $('items').children[i].setAttribute('aria-current',i===n?'step':'false');
  }
- try{if(location.hash!==hashOf(target))history.replaceState(null,'',hashOf(target))}catch{}
+ try{const h=n===0?'':hashOf(target);if(location.hash!==h)history.replaceState(null,'',location.pathname+h)}catch{}
  updateFrames();
  if(!fromAudience&&screenWin&&!screenWin.closed&&linked)send(screenWin,target);
  paint();
@@ -608,7 +614,6 @@ function bind(){
  $('auto').onclick=()=>{auto=!auto;syncScroll()};
  $('minus').onclick=()=>font(-2);$('plus').onclick=()=>font(2);
  $('toc').onclick=showMenu;
- $('listen').onclick=()=>window.open('../practice/?v=43&listen=1'+hashOf(scenes[pos]),'_blank','noopener');
  $('guide').onclick=()=>$('manual').showModal();
  for(const el of document.querySelectorAll('.close'))el.onclick=()=>el.closest('dialog').close();
  for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
